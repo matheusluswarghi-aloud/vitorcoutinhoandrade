@@ -30,7 +30,9 @@ window.OFERTA = {
   // 18/11: a contagem da fase 2 vai até aqui, só os números, sem texto (Matheus: "Bota um timer só. Não precisa de nenhuma
   // cópia... Pra não ser mentira... uma contagem que acaba em... nessa sexta-feira... chegando na sexta, a gente vê o que a
   // gente faz com o timer"). Zerou: a contagem some, sem mensagem; botão, checkout e oferta seguem iguais.
-  TIMER_ATE: "2026-11-20T23:59:59-03:00",
+  // 28/11: o cronômetro volta e conta até o fechamento de verdade, segunda 30/11 às 23h59 (Matheus: "colocar de volta o
+  // cronômetro na página com a data e horário certo"). Os anúncios também param nessa hora (end_time no Meta).
+  TIMER_ATE: "2026-11-30T23:59:59-03:00",
   FORCAR_FASE: 0,
 
   // Acesso extra: os DOIS bônus de urgência acabam à meia-noite de 11/11, os apps vitalícios e o acesso extra (Vitor e Matheus,

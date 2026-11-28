@@ -30,7 +30,7 @@
 <script>(function () { var h = document.documentElement; h.classList.add("pg-video");
   var ok = new URLSearchParams(location.search).get("teste") === "1";
   try { ok = ok || localStorage.getItem("pv_bf26_geral_video_visto") === "1"; } catch (e) {}
-  if (!ok && window.OFERTA.VTURB_PLAYER) h.classList.add("fechada"); })();</script>
+  if (!ok && window.OFERTA.VTURB_PLAYER && 0 > 0) h.classList.add("fechada"); })();</script>
 <link rel="dns-prefetch" href="https://scripts.converteai.net">
 <link rel="dns-prefetch" href="https://cdn.converteai.net">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -795,11 +795,11 @@ fbq('track','PageView');
 })();
 </script>
 <script>
-/* Reveal pelo tempo do vídeo: aos 85 s do player abre a página (botão e o resto). O mesmo desenho do
+/* Reveal pelo tempo do vídeo: aos 0 s do player abre a página (botão e o resto). O mesmo desenho do
    pv-vitalicio-bf26-alunos: displayHiddenElements da VTurb no player:ready e, de reforço, leitura do currentTime de
    1 em 1 s. Sem player em 20 s, abre. */
 (function () {
-  var REVELA_EM = 85, CHAVE = "pv_bf26_geral_video_visto", h = document.documentElement;
+  var REVELA_EM = 0, CHAVE = "pv_bf26_geral_video_visto", h = document.documentElement;
   if (!h.classList.contains("fechada")) return;
   var aberto = false;
   function abre() {

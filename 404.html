@@ -11,7 +11,14 @@
 <script>
 (function () {
   var c = location.pathname.replace(/\/+$/, "").toLowerCase();
-  if (/^\/(pv-bf26|black)-(gp|api|at)-[^\/]+$/.test(c)) location.replace("https://clube.vitorcoutinhoandrade.com" + c + location.search);
+  // 30/11: links numerados da Black do ECG (pv-bf26-ecg-api-N, -gp-N, -bio…) fora da faixa gerada por pv-bf26-ecg/gerar-links.mjs
+  var ecg = c.match(/^\/pv-bf26-ecg-([a-z]+(?:-\d+)?)$/);
+  if (ecg) {
+    var q = new URLSearchParams(location.search), m = ecg[1], p = m.split("-")[0];
+    var padrao = { utm_source: p === "bio" ? "ig" : "whatsapp", utm_medium: p, utm_campaign: "ecg-bf26", utm_content: m };
+    for (var k in padrao) if (!q.get(k)) q.set(k, padrao[k]);
+    location.replace("/pv-bf26-ecg/?" + q.toString());
+  } else if (/^\/(pv-bf26|black)-(gp|api|at)-[^\/]+$/.test(c)) location.replace("https://clube.vitorcoutinhoandrade.com" + c + location.search);
 })();
 </script>
 <style>

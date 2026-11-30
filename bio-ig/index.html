@@ -15,9 +15,13 @@
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
-  var PADRAO = { origem: "bio-ig", utm_source: "ig", utm_medium: "bio", utm_campaign: "black-geral" };
+  // 30/11: troca pronta para a Black do ECG (24h). Só virar com o ok do Matheus: ECG_HOJE = true.
+  var ECG_HOJE = false;
+  var PADRAO = ECG_HOJE
+    ? { utm_source: "ig", utm_medium: "bio", utm_campaign: "ecg-bf26", utm_content: "bio" }
+    : { origem: "bio-ig", utm_source: "ig", utm_medium: "bio", utm_campaign: "black-geral" };
   for (var k in PADRAO) if (!q.get(k)) q.set(k, PADRAO[k]);
-  location.replace("/pv-bf26-geral/?" + q.toString() + location.hash);
+  location.replace((ECG_HOJE ? "/pv-bf26-ecg/?" : "/pv-bf26-geral/?") + q.toString() + location.hash);
 })();
 </script>
 <noscript><meta http-equiv="refresh" content="0; url=/pv-bf26-geral/?origem=bio-ig&amp;utm_source=ig&amp;utm_medium=bio&amp;utm_campaign=black-geral"></noscript>

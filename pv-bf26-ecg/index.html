@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Black Friday · ECG Descomplicado vitalício</title>
+<!--
+ Página de vendas da Black do ECG Descomplicado (30/11/2026, só por 24h). Decisão do Vitor e do Matheus em 28/11 (grupo VSL):
+ domingo 29/11 23h59 a Black geral encerra; segunda 30/11 a comunicação vira só o ECG Descomplicado na condição de Black.
+ Pedido do Matheus (30/11): nada de Clube em lugar nenhum; ordem curso → ECG GO → preço ancorado → depoimentos → Dr. Vitor
+ → perguntas; tarja rolando e cara de Black explícita (exceção dele ao veto de faixa rolando da página da Black).
+ Oferta: pay.hotmart.com/Q105615633U?off=civtlpur (produto 7649305), R$ 794 à vista ou 12x de R$ 79,72, ECG vitalício +
+ ECG GO vitalício. Garantia: 7 dias (warrantyDays do checkout, conferido em 30/11). Fora da Black: R$ 597, 1 ano, sem app.
+ Endereço: https://vitorcoutinhoandrade.com/pv-bf26-ecg/ (GitHub Pages, repo vitorcoutinhoandrade).
+ Links numerados: /pv-bf26-ecg-api-<n> e /pv-bf26-ecg-bio (pastas geradas por gerar-links.mjs; ../404.html cobre o resto).
+ Chegam aqui com utm_content = api-<n> | bio, que vira o sck do checkout: ecg-bf26_api-<n>, ecg-bf26_bio.
+ Sem pop-up: o botão vai direto ao checkout. ?teste=1 não dispara pixel.
+-->
+<meta name="description" content="Só hoje: o ECG Descomplicado vitalício, com todas as atualizações e o app ECG GO incluso.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vitorcoutinhoandrade.com/pv-bf26-ecg/">
+<meta property="og:title" content="Black Friday · ECG Descomplicado vitalício, só hoje">
+<meta property="og:description" content="O curso de eletro do Dr. Vitor para sempre, com o app ECG GO incluso. Até 23h59.">
+<meta property="og:image" content="https://vitorcoutinhoandrade.com/pv-bf26-ecg/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0E0D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fundo:#0F0E0D; --fundo2:#161412; --fundo3:#1D1A17; --fio:#2E2A26;
+  --marfim:#F2ECE4; --cinza:#ADA59C; --cinza2:#7F776F;
+  --vermelho:#D63A2E; --vermelho-h:#BC2F24; --brasa:rgba(214,58,46,.30);
+  /* botão de ação é verde (Matheus, 12/11). Branco sobre #15803D: 5,0:1 */
+  --verde:#15803D; --verde-h:#126B33;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--fundo);overflow-x:hidden;scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
+body{background:var(--fundo);color:var(--marfim);font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%;height:auto;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+img{pointer-events:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--marfim);outline-offset:3px}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.lado{width:100%;max-width:1160px;margin:0 auto;padding:0 20px}
+.estreito{max-width:760px;margin:0 auto;text-align:center}
+h1{font-weight:900;font-size:clamp(32px,8.8vw,62px);line-height:1;letter-spacing:-.045em}
+h2{font-weight:800;font-size:clamp(29px,7.4vw,50px);line-height:1.05;letter-spacing:-.035em}
+.vm{color:var(--vermelho)}
+.nw{white-space:nowrap}
+.texto{font-size:18px;line-height:1.55;color:var(--cinza);margin-top:16px}
+.texto b{color:var(--marfim);font-weight:600}
+.bt{display:block;text-align:center;width:100%;max-width:460px;background:var(--verde);color:#fff;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:-.01em;padding:16px 14px;border-radius:4px;box-shadow:0 18px 40px -16px rgba(21,128,61,.7);transition:background .15s,transform .15s}
+.bt:hover{background:var(--verde-h);transform:translateY(-1px)}
+.depois{margin-top:12px;font-size:15px;line-height:1.45;color:var(--cinza)}
+.depois b{color:var(--marfim);font-weight:700}
+section{padding:76px 0}
+
+/* tarja rolando (pedido do Matheus, 30/11: "bem estilo Lojas Americanas") */
+.tarja{overflow:hidden;background:var(--vermelho);color:#fff;white-space:nowrap;line-height:1;user-select:none;-webkit-user-select:none}
+.tarja .trilho{display:inline-flex;animation:rola 26s linear infinite;will-change:transform}
+.tarja span{flex:none;font-weight:900;font-size:14px;letter-spacing:.12em;text-transform:uppercase;padding:11px 0}
+.tarja span::after{content:"";display:inline-block;width:7px;height:7px;margin:0 18px 2px;background:#fff;transform:rotate(45deg)}
+@keyframes rola{to{transform:translateX(-50%)}}
+.tarja.fita{background:var(--marfim);color:var(--fundo);transform:rotate(-2deg);margin:0 -20px;box-shadow:0 14px 30px -14px rgba(0,0,0,.9)}
+.tarja.fita span::after{background:var(--vermelho)}
+.tarja.fita .trilho{animation-direction:reverse;animation-duration:30s}
+.entre{position:relative;z-index:3;padding:18px 0;overflow:hidden}
+
+/* placar da contagem */
+.placar{display:flex;justify-content:center;align-items:flex-start;gap:6px;--fh:30px}
+.placar .u{display:flex;flex-direction:column;align-items:center;gap:5px}
+.placar .par{display:flex;gap:3px}
+.placar .r{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cinza2);line-height:1}
+.placar .sep{font-weight:800;font-size:calc(var(--fh)*.5);line-height:var(--fh);color:var(--vermelho)}
+.placar .d{display:block;width:calc(var(--fh)*.72);height:var(--fh);line-height:var(--fh);text-align:center;font-weight:800;font-size:calc(var(--fh)*.7);letter-spacing:-.02em;color:var(--marfim);font-variant-numeric:tabular-nums;border-radius:4px;background:linear-gradient(180deg,#2C2824 0 50%,#1F1C19 50%);box-shadow:0 8px 16px -8px rgba(0,0,0,.9)}
+
+/* topo de Black */
+.topo{position:relative;z-index:5;background:linear-gradient(180deg,#1A1311,var(--fundo));border-bottom:1px solid var(--fio)}
+.topo .lado{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+.marca{font-weight:900;font-size:22px;line-height:.95;letter-spacing:-.04em;text-transform:uppercase}
+.marca span{display:inline-block;background:var(--vermelho);color:#fff;padding:3px 6px 1px;margin-right:4px}
+.marca small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--cinza);margin-top:6px}
+.topo .placar{--fh:28px}
+
+/* 1 · primeira dobra */
+.abre{position:relative;padding:20px 0 56px;background:radial-gradient(ellipse 80% 45% at 50% 30%,var(--brasa),transparent 72%);text-align:center}
+.vitrine{position:relative;max-width:460px;margin:0 auto;padding-right:24%}
+.vitrine .curso{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;box-shadow:0 30px 60px -24px rgba(0,0,0,.9)}
+.vitrine .cel{position:absolute;right:0;bottom:-18px;width:34%;border-radius:16px;border:4px solid #050505;background:#050505;box-shadow:0 24px 50px -16px rgba(0,0,0,.95);transform:rotate(4deg);overflow:hidden}
+.vitrine .cel img{width:100%;aspect-ratio:600/1100;object-fit:cover;object-position:top}
+.abre h1{margin-top:38px}
+.abre .sub-t{font-size:17px;line-height:1.5;color:var(--cinza);margin:14px auto 0;max-width:620px}
+.abre .sub-t b{color:var(--marfim);font-weight:600}
+.abre .bt{margin:22px auto 0}
+
+/* 2 · o curso por dentro: área de membros */
+.curso-s{background:var(--fundo2)}
+.plataforma{margin-top:34px;background:#0A0908;border:1px solid var(--fio);border-radius:8px;overflow:hidden}
+.plataforma .barra-p{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--fio)}
+.plataforma .barra-p b{font-weight:800;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+.plataforma .barra-p span{margin-left:auto;font-size:13px;color:var(--cinza2);white-space:nowrap}
+.plataforma .barra-p svg{width:22px;height:22px;flex:none}
+.fileira{padding:22px 0 8px}
+.fileira+.fileira{padding-top:8px}
+.fileira h3{font-weight:800;font-size:20px;letter-spacing:-.02em;padding:0 18px}
+.trilho-c{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,380px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 18px 18px;scroll-padding:0 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.trilho-c::-webkit-scrollbar{display:none}
+.cartao{scroll-snap-align:start;display:flex;flex-direction:column}
+.cartao img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.cartao .barrinha{height:3px;background:var(--fio);border-radius:2px;margin-top:8px;overflow:hidden}
+.cartao .barrinha i{display:block;height:100%;width:0;background:var(--vermelho)}
+.cartao h4{font-weight:800;font-size:19px;line-height:1.2;letter-spacing:-.015em;margin-top:12px}
+.cartao .prom{font-weight:700;font-size:16px;line-height:1.35;color:var(--marfim);margin-top:6px}
+.cartao .desc{font-size:15px;line-height:1.45;color:var(--cinza);margin-top:6px}
+.setas{display:flex;justify-content:flex-end;gap:10px;padding:0 18px 4px}
+.setas button{width:44px;height:44px;border-radius:50%;border:1px solid var(--fio);background:var(--fundo3);color:var(--marfim);font-size:18px;cursor:pointer;font-family:inherit}
+.setas button:hover{border-color:var(--cinza2)}
+.para-sempre{display:grid;gap:12px;max-width:640px;margin:34px auto 0;list-style:none}
+.para-sempre li{position:relative;padding-left:30px;font-size:18px;line-height:1.45;color:var(--cinza)}
+.para-sempre li::before{content:"+";position:absolute;left:4px;top:-2px;font-weight:900;font-size:24px;color:var(--vermelho)}
+.para-sempre li b{color:var(--marfim);font-weight:700}
+
+/* 3 · ECG GO */
+.app .grade{display:grid;gap:36px;align-items:center;margin-top:36px}
+.tela{position:relative;width:min(300px,64vw);margin:0 auto;border-radius:30px;border:9px solid #050505;background:#050505;box-shadow:0 40px 80px -30px rgba(0,0,0,.95),0 0 0 1px #2A2622;overflow:hidden}
+.tela video{width:100%;aspect-ratio:540/1168;object-fit:cover;background:#F5EFE7}
+.passos{list-style:none;counter-reset:p;max-width:520px;margin:0 auto}
+.passos li{counter-increment:p;position:relative;padding:18px 0 18px 54px;border-top:1px solid var(--fio);cursor:pointer;transition:opacity .3s}
+.passos li:last-child{border-bottom:1px solid var(--fio)}
+.passos li::before{content:"0" counter(p);position:absolute;left:0;top:16px;font-weight:900;font-size:30px;line-height:1;letter-spacing:-.04em;color:var(--fio);transition:color .3s}
+.passos li h3{font-weight:800;font-size:20px;line-height:1.25;letter-spacing:-.015em}
+.passos li p{font-size:16px;line-height:1.45;color:var(--cinza);margin-top:4px}
+.passos li.ver::before{color:var(--vermelho)}
+.app .nota{max-width:620px;margin:30px auto 0;text-align:center;font-size:16px;color:var(--cinza)}
+.app .nota b{color:var(--marfim)}
+
+/* 4 · preço */
+.fecha{text-align:center;background:radial-gradient(ellipse 80% 50% at 50% 40%,rgba(214,58,46,.16),transparent 72%)}
+.oferta{margin:30px auto 0;max-width:580px;padding:26px 18px 30px;border:1px solid var(--fio);border-radius:8px;background:var(--fundo3);text-align:left}
+.ancora{list-style:none;border-bottom:1px solid var(--fio)}
+.ancora li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:baseline;padding:14px 0;border-top:1px solid var(--fio)}
+.ancora li:first-child{border-top:0;padding-top:0}
+.ancora b{font-weight:700;font-size:17px;line-height:1.3}
+.ancora span{grid-column:1/-1;font-size:15px;color:var(--cinza)}
+.ancora em{font-style:normal;font-weight:800;font-size:18px;white-space:nowrap}
+.ancora .total b{color:var(--cinza)}
+.ancora .total s{font-weight:900;font-size:22px;color:var(--marfim);text-decoration-color:var(--vermelho);text-decoration-thickness:3px;white-space:nowrap}
+.oferta .rotulo{font-weight:800;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--vermelho);margin-top:24px;text-align:center}
+.oferta .parc{font-weight:900;font-size:clamp(40px,12vw,62px);line-height:1;letter-spacing:-.05em;margin-top:8px;text-align:center}
+.oferta .parc small{font-size:.42em;letter-spacing:-.02em;font-weight:800;margin-right:.14em}
+.oferta .vista{font-weight:700;font-size:19px;margin-top:10px;text-align:center}
+.leva{list-style:none;margin:24px 0 0;display:grid;gap:10px}
+.leva li{position:relative;padding-left:28px;font-size:17px;line-height:1.4;color:var(--marfim)}
+.leva li::before{content:"";position:absolute;left:2px;top:6px;width:12px;height:7px;border-left:3px solid var(--verde);border-bottom:3px solid var(--verde);transform:rotate(-45deg)}
+.leva li span{color:var(--cinza)}
+.oferta .bt{margin:26px auto 0;max-width:none}
+.oferta .gar{font-size:15px;color:var(--cinza);margin-top:12px;text-align:center}
+.fecha .placar{--fh:44px;margin-top:34px}
+.fecha .quando{font-size:16px;color:var(--cinza);margin-top:14px}
+.fecha .quando b{color:var(--marfim)}
+
+/* 5 · depoimentos */
+.prova-a{background:var(--fundo2)}
+.depos{margin-top:30px}
+.depos .trilho-c{grid-auto-columns:100%;align-items:center;padding:4px 0 8px;scroll-padding:0;gap:20px}
+.conversa{scroll-snap-align:center;display:flex;gap:10px;align-items:flex-start;max-width:560px;width:100%;margin:0 auto;text-align:left}
+.conversa .av{flex:0 0 40px;height:40px;border-radius:50%;background:#3A3530;color:var(--marfim);display:grid;place-items:center;font-weight:800;font-size:18px}
+.conversa .av svg{width:22px;height:22px;fill:var(--marfim);opacity:.85}
+.conversa .col{flex:1;min-width:0;display:grid;gap:6px}
+.balao{position:relative;background:#22201D;border-radius:4px 12px 12px 12px;padding:10px 14px 22px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.balao+.balao{border-radius:12px}
+.balao p{font-size:17px;line-height:1.42;color:var(--marfim)}
+.balao p.quem-d{font-size:14px;line-height:1.3;margin-bottom:4px;color:var(--cinza)}
+.balao p.quem-d b{color:#F08A7E;font-weight:700;margin-right:8px;font-size:15px}
+.balao time{position:absolute;right:12px;bottom:6px;font-size:12px;color:var(--cinza2)}
+.depos .setas{justify-content:center;padding:0;margin-top:18px}
+
+/* 6 · Dr. Vitor: foto no azul do próprio fundo e o perfil do Instagram atrás dele (modelo da pc-bf26-v1) */
+.prova{position:relative;padding:0 0 84px;background:#070B11}
+.prova .foto{position:relative;margin:0 -20px;aspect-ratio:1/1.12;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+.prova .foto>img{position:absolute;top:44px;right:-3%;width:82%;height:auto}
+.prova .foto>.base{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 12%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 12%);mask-composite:intersect}
+.prova .foto>.frente{z-index:2}
+.perfil{position:absolute;z-index:1;left:12px;top:calc(28px + 28vw);display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;background:#141821;border:1px solid #272D39;border-radius:16px;box-shadow:0 24px 50px -24px rgba(0,0,0,.9)}
+.perfil .av{flex:none;width:46px;height:46px;border-radius:50%;padding:2.5px;background:conic-gradient(from 200deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5,#962FBF,#D62976,#FEDA75)}
+.perfil .av img{width:100%;height:100%;border-radius:50%;border:2.5px solid #141821;object-fit:cover}
+.perfil .txt{display:flex;flex-direction:column;gap:3px;min-width:0;line-height:1.15;white-space:nowrap}
+.perfil .txt em{font-style:normal;font-size:12.5px;color:#9AA3B2}
+.perfil .txt b{font-weight:800;font-size:16px;letter-spacing:-.01em;color:#F4F6FA}
+.perfil .selo{flex:none;width:20px;height:20px;margin-left:8px}
+.prova .quem{position:relative;z-index:3;margin-top:-30px;text-align:center}
+.prova .quem p.texto{color:#B4BCC9}
+.prova .quem p.texto b{color:#F4F6FA}
+.numeros{display:grid;gap:12px;margin-top:28px}
+.numeros div{display:grid;gap:6px;padding:20px 22px;border:1px solid rgba(242,236,228,.13);border-radius:10px;background:rgba(242,236,228,.035);text-align:left}
+.numeros b{font-weight:900;font-size:40px;line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.numeros span{font-size:16px;line-height:1.35;color:var(--cinza)}
+
+/* 7 · perguntas */
+.perguntas .lista{max-width:700px;margin:34px auto 0}
+.perguntas details{border-top:1px solid var(--fio)}
+.perguntas details:last-child{border-bottom:1px solid var(--fio)}
+.perguntas summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 2px;font-weight:700;font-size:18px;line-height:1.35}
+.perguntas summary::-webkit-details-marker{display:none}
+.perguntas summary::after{content:"+";font-weight:400;font-size:28px;color:var(--cinza2);transition:transform .2s;flex:none}
+.perguntas details[open] summary::after{transform:rotate(45deg)}
+.perguntas details p{padding:0 2px 22px;color:var(--cinza);font-size:17px}
+.perguntas .final{margin-top:40px}
+.perguntas .final .bt{margin:0 auto}
+
+footer{padding:30px 24px calc(110px + env(safe-area-inset-bottom));border-top:1px solid var(--fio);font-size:14px;color:var(--cinza2);text-align:center}
+
+/* barra fixa */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(15,14,13,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--fio);padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.75,.2,1)}
+.barra.ver{transform:none}
+.barra .lado{display:flex;align-items:center;gap:12px;padding:0}
+.barra .info{flex:none;font-size:12px;line-height:1.25;color:var(--cinza);text-align:center}
+.barra .info b{display:block;font-weight:800;font-size:17px;color:var(--marfim);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.barra .bt{max-width:none;padding:13px 10px;font-size:15px;box-shadow:none}
+
+/* acabou o prazo com a página aberta: some a contagem */
+.encerrado .placar,.encerrado .barra .info,.encerrado .fecha .quando{display:none}
+
+@media (min-width:600px){
+  .bt{font-size:20px;padding:20px 16px}
+  .oferta{padding:36px 40px 40px}
+  .fecha .placar{--fh:58px;gap:9px}
+  .tarja span{font-size:16px;padding:13px 0}
+}
+@media (min-width:900px){
+  section{padding:108px 0}
+  .lado{padding:0 24px}
+  .marca{font-size:26px}
+  .topo .placar{--fh:34px}
+  .abre{padding:44px 0 92px;text-align:left;background:radial-gradient(ellipse 50% 60% at 70% 45%,var(--brasa),transparent 70%)}
+  .abre .grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+  .abre .texto-abre{order:-1}
+  .vitrine{max-width:none}
+  .abre h1{margin-top:0;font-size:clamp(46px,4.6vw,62px)}
+  .abre .sub-t{margin-left:0;font-size:19px}
+  .abre .bt{margin:30px 0 0}
+  .plataforma .barra-p{padding:16px 26px}
+  .fileira h3{padding:0 26px}
+  .trilho-c{padding:14px 26px 20px;scroll-padding:0 26px;grid-auto-columns:340px}
+  .setas{padding:0 26px 4px}
+  .app .grade{grid-template-columns:auto 1fr;gap:72px;max-width:980px;margin-left:auto;margin-right:auto}
+  .tela{width:320px}
+  .passos{margin:0}
+  .passos.vivo li{opacity:.5}
+  .passos.vivo li.ver{opacity:1}
+  .prova{padding:108px 0}
+  .prova .lado{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+  .prova .foto{margin:0;aspect-ratio:4/4.6}
+  .prova .foto>img{top:0;right:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+  .perfil{top:26%;left:0;gap:12px;padding:10px 14px 10px 10px}
+  .perfil .av{width:54px;height:54px}.perfil .txt em{font-size:14px}.perfil .txt b{font-size:19px}.perfil .selo{width:24px;height:24px}
+  .prova .quem{margin-top:0;text-align:left}
+  .numeros{grid-template-columns:repeat(3,1fr)}
+  .numeros div{padding:20px}
+  .numeros b{font-size:34px}
+  .barra .info{text-align:left;font-size:13px}
+  .barra .bt{width:auto;margin-left:auto;padding:16px 34px}
+  .barra .lado{max-width:900px;padding:0 24px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tarja .trilho{animation:none}.barra,.passos li{transition:none}}
+</style>
+<!-- Meta Pixel: os mesmos dois das outras páginas do domínio. PageView ao abrir; InitiateCheckout no clique do botão, sem dado
+     pessoal. Só no domínio do Vitor e fora de ?teste=1. -->
+<script>
+if (/(^|\.)vitorcoutinhoandrade\.com$/.test(location.hostname) && new URLSearchParams(location.search).get("teste") !== "1") {
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1165898412096025');
+fbq('init','1742493520573514');
+fbq('track','PageView');
+}
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1165898412096025&ev=PageView&noscript=1"><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1742493520573514&ev=PageView&noscript=1"></noscript>
+</head>
+<body>
+<div class="tarja" aria-hidden="true"><div class="trilho" data-tarja="Black Friday|Só hoje, até 23h59|ECG Descomplicado vitalício|App ECG GO incluso|12x de R$ 79,72"></div></div>
+<header class="topo"><div class="lado">
+  <p class="marca"><span>Black</span>Friday<small>ECG Descomplicado</small></p>
+  <div class="placar" data-placar role="timer" aria-label="Tempo até o fim da condição de Black Friday, hoje às 23h59"></div>
+</div></header>
+
+<main>
+<!-- 1 · primeira dobra -->
+<div class="abre"><div class="lado"><div class="grade">
+  <div class="vitrine">
+    <img class="curso" src="../img/produto.webp" width="1200" height="800" alt="ECG Descomplicado, o curso de eletro do Dr. Vitor Coutinho" fetchpriority="high" draggable="false">
+    <div class="cel"><img src="img/tela-simulado.webp" width="600" height="1298" alt="Tela do app ECG GO com o plantão simulado do dia" draggable="false"></div>
+  </div>
+  <div class="texto-abre">
+    <h1>O ECG Descomplicado, <span class="vm">vitalício.</span></h1>
+    <p class="sub-t">Só hoje, na Black Friday: o curso de eletro do Dr. Vitor <b>para sempre</b>, com todas as atualizações e o <b>app ECG GO incluso</b>. O eletro chega, o paciente está na sua frente, e você sabe o que fazer, sem chamar ninguém para confirmar.</p>
+    <a class="bt ir" id="bt-abre" href="#oferta">Quero o ECG vitalício com o app</a>
+    <p class="depois"><b>12x de R$ 79,72</b> ou R$ 794 à vista. Só até 23h59 de hoje.</p>
+  </div>
+</div></div></div>
+
+<!-- 2 · o curso por dentro -->
+<section class="curso-s" id="curso"><div class="lado">
+  <div class="estreito">
+    <h2>Por dentro do <span class="vm nw">ECG Descomplicado</span></h2>
+    <p class="texto">Cinco módulos e uma sequência só, percorrida em todo traçado, do contexto do paciente aos segmentos. Você repete até ela virar automática, como dirigir.</p>
+  </div>
+
+  <div class="plataforma">
+    <div class="barra-p">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#D63A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 13h4l2-5 3 10 3-14 2 9h6"/></svg>
+      <b>ECG Descomplicado</b><span>Área de membros</span>
+    </div>
+    <div class="fileira">
+      <h3>Módulos</h3>
+      <div class="trilho-c" id="t-mod">
+        <article class="cartao"><img src="../img/modulo-1.webp" width="1200" height="675" alt="Módulo 1, Fundamentos do ECG" loading="lazy" draggable="false"><div class="barrinha"><i></i></div><h4>Fundamentos do ECG</h4><p class="prom">Você para de reconhecer pedaços e passa a ler o eletro inteiro.</p><p class="desc">13 aulas do zero: como o traçado se forma e a sequência de leitura que você vai usar em todo eletro.</p></article>
+        <article class="cartao"><img src="../img/modulo-2.webp" width="1200" height="675" alt="Módulo 2, Treinamento inicial" loading="lazy" draggable="false"><div class="barrinha"><i></i></div><h4>Treinamento inicial</h4><p class="prom">Você lê sozinho antes de ver a resposta.</p><p class="desc">10 eletros reais. Você analisa, decide e só depois acompanha o raciocínio completo, passo a passo.</p></article>
+        <article class="cartao"><img src="../img/modulo-3.webp" width="1200" height="675" alt="Módulo 3, Armadilhas que fazem você errar" loading="lazy" draggable="false"><div class="barrinha"><i></i></div><h4>Armadilhas que fazem você errar</h4><p class="prom">Não caia no eletro que engana.</p><p class="desc">Eletrodo trocado que parece infarto, tremor que parece fibrilação atrial: os traçados que pegam quem lê com pressa.</p></article>
+        <article class="cartao"><img src="../img/modulo-4.webp" width="1200" height="675" alt="Módulo 4, ECG na prática clínica" loading="lazy" draggable="false"><div class="barrinha"><i></i></div><h4>ECG na prática clínica</h4><p class="prom">Comece pelo paciente, não pelo papel.</p><p class="desc">O eletro guiado pela queixa: dor torácica, síncope, dispneia. O que procurar primeiro em cada uma.</p></article>
+        <article class="cartao"><img src="../img/modulo-5.webp" width="1200" height="675" alt="Módulo 5, Treinamento avançado com ECGs de plantão" loading="lazy" draggable="false"><div class="barrinha"><i></i></div><h4>Treinamento avançado: ECGs de plantão</h4><p class="prom">A sequência vira reflexo.</p><p class="desc">Mais de 30 eletros de plantão comentados, para repetir a leitura até ela sair sozinha.</p></article>
+      </div>
+      <div class="setas" data-alvo="t-mod"><button type="button" data-dir="-1" aria-label="Módulo anterior">←</button><button type="button" data-dir="1" aria-label="Próximo módulo">→</button></div>
+    </div>
+    <div class="fileira">
+      <h3>Bônus</h3>
+      <div class="trilho-c" id="t-bonus">
+        <article class="cartao"><img src="../img/bonus-preceptoria.webp" width="1200" height="675" alt="PreceptorIA ECG" loading="lazy" draggable="false"><h4>PreceptorIA ECG</h4><p class="prom">Um preceptor de eletro no seu bolso, 24 horas por dia.</p><p class="desc">Uma IA treinada no método do Dr. Vitor para tirar sua dúvida de eletro na hora, até de madrugada.</p></article>
+        <article class="cartao"><img src="../img/bonus-checklist.webp" width="1200" height="675" alt="Checklist de interpretação do ECG" loading="lazy" draggable="false"><h4>Checklist da sequência</h4><p class="prom">A ordem de leitura inteira numa folha.</p><p class="desc">Para conferir passo a passo, com o eletro na mão, sem pular etapa.</p></article>
+        <article class="cartao"><img src="../img/bonus-pdf-bolso.webp" width="1200" height="675" alt="PDF de bolso do ECG" loading="lazy" draggable="false"><h4>PDF de bolso</h4><p class="prom">O guia de consulta rápida no celular.</p><p class="desc">Para abrir na hora em que o eletro chega e bater o olho no que importa.</p></article>
+      </div>
+      <div class="setas" data-alvo="t-bonus"><button type="button" data-dir="-1" aria-label="Bônus anterior">←</button><button type="button" data-dir="1" aria-label="Próximo bônus">→</button></div>
+    </div>
+  </div>
+
+  <ul class="para-sempre">
+    <li><b>Acesso vitalício</b> ao curso inteiro, só para quem entrar hoje.</li>
+    <li><b>Todas as atualizações futuras</b> do ECG Descomplicado entram para você, sem pagar nada a mais.</li>
+  </ul>
+</div></section>
+
+<!-- 3 · ECG GO -->
+<section class="app" id="app"><div class="lado">
+  <div class="estreito">
+    <h2>E junto, o app <span class="vm nw">ECG GO</span></h2>
+    <p class="texto">O curso ensina a sequência. O <b>ECG GO</b> põe você para usar essa sequência todo dia, no celular, com eletro real e poucos minutos de treino. É onde a sequência vira reflexo, antes do próximo plantão. E hoje ele vem junto, vitalício.</p>
+  </div>
+  <div class="grade">
+    <div class="tela"><video id="video-app" src="img/ecg-go-na-pratica.mp4" poster="img/ecg-go-poster.webp" muted playsinline loop preload="none" width="540" height="1168" aria-label="O app ECG GO em uso: o simulado do dia, um caso de dor torácica, a revisão dos erros e o atalho pela queixa"></video></div>
+    <ol class="passos" id="passos">
+      <li data-de="0"><h3>Todo dia, 10 eletros novos</h3><p>Um plantão simulado por dia, do básico ao desafio, passando por dor torácica e arritmia. Uns 15 minutos. Amanhã vêm outros.</p></li>
+      <li data-de="6.3"><h3>Caso de verdade, com a explicação na hora</h3><p>Cada eletro chega com o paciente: idade, queixa, pressão. Você amplia o traçado, responde e vê na hora por que acertou ou errou.</p></li>
+      <li data-de="19.6"><h3>O que você erra volta para você</h3><p>O app guarda os eletros que você errou, com o que você marcou e o que era, para você revisar até fixar.</p></li>
+      <li data-de="25.4"><h3>No plantão de verdade, ele vai junto</h3><p>Com o eletro na mão, o atalho pela queixa faz as perguntas que não podem passar. Se algum alarme disparar, aparece a orientação inicial.</p></li>
+    </ol>
+  </div>
+  <p class="nota">Sozinho, o ECG GO custa <b>R$ 997 por ano</b>. Hoje ele vem <b>vitalício</b>, junto com o curso.</p>
+</div></section>
+
+<div class="entre" aria-hidden="true"><div class="tarja fita"><div class="trilho" data-tarja="Só hoje|Curso vitalício|App vitalício|Todas as atualizações|Acaba às 23h59"></div></div></div>
+
+<!-- 4 · preço com ancoragem -->
+<section class="fecha" id="oferta"><div class="lado">
+  <div class="estreito">
+    <h2>Só hoje, vitalício e com o app.</h2>
+    <div class="oferta">
+      <ul class="ancora">
+        <li><b>ECG Descomplicado fora da Black</b><em>R$ 597</em><span>1 ano de acesso, sem o app</span></li>
+        <li><b>App ECG GO, vendido sozinho</b><em>R$ 997</em><span>por ano</span></li>
+        <li class="total"><b>Os dois separados, por um ano</b><s>R$ 1.594</s></li>
+      </ul>
+      <p class="rotulo">Na Black Friday, só hoje</p>
+      <p class="parc"><small>12x de</small>R$ 79,72</p>
+      <p class="vista">ou R$ 794 à vista</p>
+      <ul class="leva">
+        <li>ECG Descomplicado <b>vitalício</b>, os 5 módulos</li>
+        <li>Todas as atualizações futuras do curso</li>
+        <li>App ECG GO <b>vitalício</b> <span>(R$ 997 por ano, vendido sozinho)</span></li>
+        <li>PreceptorIA ECG, checklist da sequência e PDF de bolso</li>
+      </ul>
+      <a class="bt ir" href="#oferta">Quero o ECG vitalício com o app</a>
+      <p class="gar">Pix ou cartão · 7 dias de garantia</p>
+    </div>
+    <div class="placar" data-placar role="timer" aria-label="Tempo até o fim da condição de Black Friday"></div>
+    <p class="quando">A condição acaba <b>hoje, às 23h59</b>. Depois, o curso volta para R$ 597 por um ano, sem o app.</p>
+  </div>
+</div></section>
+
+<!-- 5 · depoimentos (alunos do ECG Descomplicado, prints do WhatsApp mandados pelo Caitto em 13/11; 07-entregaveis/black-plantonista/depoimentos) -->
+<section class="prova-a"><div class="lado">
+  <div class="estreito">
+    <h2>O que dizem os alunos do <span class="nw">ECG Descomplicado</span></h2>
+  </div>
+  <div class="depos">
+    <div class="trilho-c" id="t-depo">
+      <figure class="conversa"><span class="av">A</span><div class="col"><div class="balao"><p class="quem-d"><b>Argenis</b><span>Pós-graduação de cardiologia, trabalha na emergência</span></p><p>O melhor curso de ECG que fiz até agora, adoro a metodologia do Dr Vitor</p><time>11:28</time></div><div class="balao"><p>Tenho evoluído muito na interpretação do ECG, tenho pós-graduação de cardiologia e trabalho na emergência e me ajuda muito as dicas e metodologia do doutor Vitor</p><time>16:15</time></div></div></figure>
+      <figure class="conversa"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/></svg></span><div class="col"><div class="balao"><p class="quem-d"><b>Aluno do Dr. Vitor</b></p><p>A aula de vocês me atentou pra isso, que eu tô seguindo aquele passo a passo, então a primeira coisa, quando eu peguei o eletro e bati, foi ver se a configuração tava correta.
+Pedi pra eles acertarem lá, que é o eletro que fica no andar.
+Obrigado aí, cara, a aula é sensacional.</p><time>18:15</time></div></div></figure>
+      <figure class="conversa"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/></svg></span><div class="col"><div class="balao"><p class="quem-d"><b>Aluna do Dr. Vitor</b></p><p>Estou simplesmente adorando.
+Sempre tive bastante dúvidas em ECG.
+Sabe... tem tanta coisa que passei a entender agora... por que ninguém me explicou assim antes????
+Na minha época de faculdade, a gente recorria ao livro do Dubin (uma época que nem internet tinha).
+Dr. Vitor colocou tudo que o livro trazia, porém de um jeito tão mais prático, coerente e didático, que fez toda a diferença no entendimento e aprendizado.
+O curso é simplesmente sensacional.</p><time>18:48</time></div></div></figure>
+      <figure class="conversa"><span class="av">A</span><div class="col"><div class="balao"><p class="quem-d"><b>Alceu A.</b></p><p>Já tinha uma boa noção de ECG mas não tinha a diretriz que o curso está me dando. Está valendo cada centavo.</p><time>08:14</time></div></div></figure>
+      <figure class="conversa"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/></svg></span><div class="col"><div class="balao"><p class="quem-d"><b>Aluna do Dr. Vitor</b><span>Professora há mais de 30 anos</span></p><p>Amando.</p><time>11:15</time></div><div class="balao"><p>Estou apaixonada pela forma que o Dr. Vitor transmite o conhecimento. Faz parecer muito fácil. Didática maravilhosa!</p><time>11:22</time></div></div></figure>
+      <figure class="conversa"><span class="av">F</span><div class="col"><div class="balao"><p class="quem-d"><b>Frederico</b></p><p>O curso é muito bom</p><time>17:10</time></div><div class="balao"><p>Bastante prático</p><time>17:10</time></div><div class="balao"><p>E direcionado</p><time>17:10</time></div><div class="balao"><p>Ainda não terminei de ver</p><time>17:10</time></div><div class="balao"><p>Mas até aonde eu vi</p><time>17:10</time></div><div class="balao"><p>Vem ajudando bastante no dia a dia de plantão</p><time>17:10</time></div></div></figure>
+      <figure class="conversa"><span class="av">C</span><div class="col"><div class="balao"><p class="quem-d"><b>Cesar</b></p><p>O curso de ECG é organizado, direto e contempla um raciocínio clínico frente ao traçado do ECG. A análise sistemática que é ensinada ajuda demais também. O curso é muito bom, vale muito a pena!</p><time>19:00</time></div></div></figure>
+      <figure class="conversa"><span class="av">J</span><div class="col"><div class="balao"><p class="quem-d"><b>Jonas</b></p><p>Gostei muito do curso, didático, conteúdo altamente relevante para a prática diária. Até o momento muito satisfeito, já me ajudando na minha prática diária a rotina de interpretação do ECG</p><time>16:56</time></div></div></figure>
+      <figure class="conversa"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/></svg></span><div class="col"><div class="balao"><p class="quem-d"><b>Aluno do Dr. Vitor</b></p><p>Estou no módulo 4, já posso adiantar que o curso é fantástico, a didática do Dr é excepcional! Pena não ter realizado ele antes kkkk.</p><time>16:27</time></div></div></figure>
+      <figure class="conversa"><span class="av">A</span><div class="col"><div class="balao"><p class="quem-d"><b>André</b></p><p>Curso é muito bom principalmente no método de ensino dinâmico. Muito interessante a clínica, o ECG e seguir uma rotina de olhar o eletro antes.</p><time>14:50</time></div><div class="balao"><p>Explicação bem didática tb do Vitor. Que mesmo aparecendo coisas mais complexas no início, não atropela o conceito básico que está sendo ensinado no momento</p><time>14:51</time></div></div></figure>
+      <figure class="conversa"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/></svg></span><div class="col"><div class="balao"><p class="quem-d"><b>Aluno do Dr. Vitor</b></p><p>Olha, ainda tô no primeiro módulo.
+Contudo, estou amando tudo.
+Tudo feito com muito carinho e altíssima qualidade. Padrão elevadíssimo.
+Curso diferenciado mesmo.</p><time>20:08</time></div><div class="balao"><p>Curso alto padrão ✅
+Diferenciado ✅
+Alta qualidade ✅
+Dr Vitor é acessível ✅
+Plataforma excelente ✅</p><time>20:16</time></div></div></figure>
+    </div>
+    <div class="setas" data-alvo="t-depo"><button type="button" data-dir="-1" aria-label="Depoimento anterior">←</button><button type="button" data-dir="1" aria-label="Próximo depoimento">→</button></div>
+  </div>
+</div></section>
+
+<!-- 6 · Dr. Vitor -->
+<section class="prova"><div class="lado">
+  <div class="foto">
+    <img class="base" src="../pc-bf26-v1/img/prova-vitor.webp" width="1400" height="2100" alt="Dr. Vitor Coutinho de jaleco do Hospital Albert Einstein" loading="lazy" draggable="false">
+    <div class="perfil" aria-hidden="true"><span class="av"><img src="../pc-bf26-v1/img/avatar-vitor.webp" width="200" height="200" alt="" loading="lazy" draggable="false"></span><span class="txt"><em>@vitorcoutinhoandrade</em><b>Dr. Vitor Coutinho Andrade</b></span><svg class="selo" viewBox="0 0 40 40" aria-hidden="true"><path fill="#0095F6" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Z"/><path fill="#fff" d="M17.2 27.6 10.6 21l2.6-2.6 4 4 9.6-9.6 2.6 2.6z"/></svg></div>
+    <img class="frente" src="../pc-bf26-v1/img/prova-vitor-recorte.webp" width="1400" height="2101" alt="" loading="lazy" draggable="false">
+  </div>
+  <div class="quem">
+    <h2>Prazer, eu sou o <span class="nw">Dr. Vitor.</span></h2>
+    <p class="texto">Sou cardiologista, <b>doutor em Cardiologia pela USP</b>, e passei pelo InCor, pelo Hospital Albert Einstein e pela Beneficência Portuguesa. Foram <b>dez anos de emergência</b>.</p>
+    <p class="texto">Hoje sou professor de emergências cardiológicas. O ECG Descomplicado é o jeito que eu ensino eletro: a mesma sequência em todo traçado, até ela sair sozinha quando o eletro chega na sua mão.</p>
+    <div class="numeros">
+      <div><b>+600</b><span>alunos descomplicando o plantão</span></div>
+      <div><b>10 anos</b><span>de emergência</span></div>
+      <div><b>USP</b><span>doutorado em Cardiologia</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 7 · perguntas -->
+<section class="perguntas"><div class="lado">
+  <div class="estreito"><h2>Algumas perguntas</h2></div>
+  <div class="lista">
+    <details><summary>Por quanto tempo tenho acesso?</summary><p>Entrando hoje, para sempre: o curso é vitalício, com todas as atualizações, e o ECG GO também. Fora da Black, o ECG Descomplicado é vendido com 1 ano de acesso e sem o app.</p></details>
+    <details><summary>Preciso saber eletro para começar?</summary><p>Não. O primeiro módulo começa do zero e monta a sequência de leitura passo a passo. Se você já lê o básico, a sequência organiza o que você sabe e os eletros reais e as armadilhas vêm logo depois.</p></details>
+    <details><summary>O que é o ECG GO e como eu entro?</summary><p>É o app de treino de eletro do Dr. Vitor. Ele abre no navegador do celular, em ecg-go.com, sem baixar nada da loja, e você entra com o e-mail da compra.</p></details>
+    <details><summary>Quando começo?</summary><p>Assim que o pagamento é aprovado, o acesso chega no seu e-mail. No Pix e no cartão, é na hora.</p></details>
+    <details><summary>O curso é para mim?</summary><p>Ele foi feito para o médico que recebe eletro no plantão, formado há pouco ou há muitos anos. Se você é estudante, pode entrar, sabendo que o foco é o plantão.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Se achar que não é para você, peça o reembolso dentro desse prazo e o valor volta inteiro.</p></details>
+    <details><summary>Até quando vale essa condição?</summary><p>Até hoje, 30/11, às 23h59. Depois disso, o curso volta para R$ 597 por 1 ano, e o ECG GO volta a custar R$ 997 por ano à parte.</p></details>
+  </div>
+  <div class="final"><a class="bt ir" href="#oferta">Quero o ECG vitalício com o app</a></div>
+</div></section>
+</main>
+
+<footer>Instituto VC de Ensino Médico LTDA · CNPJ 62.218.072/0001-67 · Ubá/MG</footer>
+
+<div class="barra" id="barra" aria-hidden="true"><div class="lado"><p class="info">Acaba em<b id="barra-t">--:--:--</b></p><a class="bt ir" href="#oferta" tabindex="-1">Quero o ECG vitalício</a></div></div>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const aqui = new URLSearchParams(location.search), TESTE = aqui.get("teste") === "1";
+  const dois = k => String(k).padStart(2, "0");
+
+  // ---------- checkout: oferta civtlpur com a origem no sck ----------
+  // sck = ecg-bf26_<marca>: api-9, bio (links numerados), fb-<id do anúncio> (Meta) ou pagina (sem origem).
+  const CHECKOUT = "https://pay.hotmart.com/Q105615633U?off=civtlpur";
+  const FIM = new Date("2026-11-30T23:59:59-03:00").getTime();
+  const u = new URL(CHECKOUT);
+  const UTMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  u.searchParams.set("src", "pv-bf26-ecg");
+  u.searchParams.set("utm_campaign", "ecg-bf26");
+  UTMS.forEach(k => { const v = aqui.get(k); if (v) u.searchParams.set(k, v.slice(0, 200)); });
+  const marca = (aqui.get("utm_content") || aqui.get("origem") || "").toLowerCase();
+  let sck = "ecg-bf26_pagina";
+  if (/^[a-z]+(-\d+)?$/.test(marca)) sck = "ecg-bf26_" + marca;
+  const doMeta = /^(fb|facebook|ig|instagram|meta)$/i.test(aqui.get("utm_source") || "") && /\|\d+$/.test(aqui.get("utm_content") || "");
+  if (doMeta) {
+    const id = t => ((t || "").match(/\|(\d{6,25})\s*$/) || [])[1] || "";
+    const anuncio = id(aqui.get("utm_content")), conjunto = id(aqui.get("utm_medium"));
+    sck = "ecg-bf26_fb" + (anuncio ? "-" + anuncio : "");
+    if (conjunto) u.searchParams.set("xcod", "ecg-bf26_cj-" + conjunto);
+  }
+  if (aqui.get("sck")) sck = aqui.get("sck").slice(0, 200);
+  u.searchParams.set("sck", sck);
+  const LINK = u.toString();
+  document.querySelectorAll("a.ir").forEach(a => { a.href = LINK; });
+  // pixel antes de sair (a Hotmart abre na mesma aba)
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a.ir");
+    if (!a || typeof fbq !== "function" || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    fbq("track", "InitiateCheckout", { content_name: "ECG Descomplicado vitalício + ECG GO", content_ids: ["7649305"], value: 794, currency: "BRL" });
+    setTimeout(() => { location.href = LINK; }, 300);
+  });
+
+  // ---------- tarjas: o texto se repete o bastante para nunca sobrar buraco ----------
+  document.querySelectorAll("[data-tarja]").forEach(t => {
+    const meio = t.dataset.tarja.split("|").map(s => `<span>${s}</span>`).join("");
+    t.innerHTML = meio.repeat(4) + meio.repeat(4);
+  });
+
+  // ---------- carrosséis: rolagem lateral com setas (a altura não muda: todos os cartões ficam montados) ----------
+  document.querySelectorAll(".setas[data-alvo]").forEach(s => {
+    const t = $(s.dataset.alvo);
+    s.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      const passo = t.firstElementChild.getBoundingClientRect().width + 14;
+      const fim = t.scrollLeft + t.clientWidth >= t.scrollWidth - 4;
+      if (+b.dataset.dir > 0 && fim) t.scrollTo({ left: 0, behavior: calmo ? "auto" : "smooth" });
+      else if (+b.dataset.dir < 0 && t.scrollLeft < 4) t.scrollTo({ left: t.scrollWidth, behavior: calmo ? "auto" : "smooth" });
+      else t.scrollBy({ left: passo * +b.dataset.dir, behavior: calmo ? "auto" : "smooth" });
+    }));
+  });
+
+  // ---------- o app em uso: toca mudo só quando aparece na tela; o passo em destaque acompanha o vídeo ----------
+  const v = $("video-app"), passos = [...$("passos").children];
+  v.muted = true;
+  const marcas = passos.map(li => +li.dataset.de);
+  const marca2 = () => { let k = 0; marcas.forEach((m, i) => { if (v.currentTime >= m) k = i; }); passos.forEach((li, i) => li.classList.toggle("ver", i === k)); };
+  v.addEventListener("timeupdate", marca2);
+  v.addEventListener("play", () => $("passos").classList.add("vivo"));
+  passos.forEach((li, i) => li.addEventListener("click", () => { v.currentTime = marcas[i] + 0.05; v.play().catch(() => {}); marca2(); }));
+  new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!calmo) v.play().catch(() => {}); } else v.pause(); }, { threshold: 0.35 }).observe(v);
+
+  // ---------- contagem até 23h59 de 30/11 ----------
+  const UNID = [["horas", 3600], ["min", 60], ["seg", 1]];
+  const placas = [...document.querySelectorAll("[data-placar]")].map(box => {
+    box.innerHTML = UNID.map((un, i) => (i ? '<span class="sep" aria-hidden="true">:</span>' : "") +
+      `<div class="u"><div class="par"><span class="d"></span><span class="d"></span></div><span class="r">${un[0]}</span></div>`).join("");
+    return [...box.querySelectorAll(".d")];
+  });
+  const barraT = $("barra-t");
+  function conta() {
+    const t = Math.floor(Math.max(0, FIM - Date.now()) / 1000);
+    document.documentElement.classList.toggle("encerrado", t === 0);
+    const h = Math.min(Math.floor(t / 3600), 99), m = Math.floor(t % 3600 / 60), s = t % 60;
+    const dig = dois(h) + dois(m) + dois(s);
+    placas.forEach(ds => ds.forEach((el, i) => { if (el.textContent !== dig[i]) el.textContent = dig[i]; }));
+    barraT.textContent = [h, m, s].map(dois).join(":");
+  }
+  conta(); setInterval(conta, 1000);
+
+  addEventListener("contextmenu", e => { if (e.target.closest("figure,.vitrine,.cartao,.tela,.foto")) e.preventDefault(); });
+  addEventListener("dragstart", e => { if (e.target.closest && e.target.closest("img,figure,video")) e.preventDefault(); });
+
+  // ---------- barra fixa: aparece quando o botão da primeira dobra sai por cima; some sobre o bloco do preço ----------
+  const barra = $("barra");
+  let passou = false, noPreco = false;
+  const mostra = () => { const vv = passou && !noPreco; barra.classList.toggle("ver", vv); barra.setAttribute("aria-hidden", !vv); };
+  new IntersectionObserver(es => { passou = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; mostra(); }).observe($("bt-abre"));
+  new IntersectionObserver(es => { noPreco = es[0].isIntersecting; mostra(); }, { threshold: 0.25 }).observe($("oferta"));
+})();
+</script>
+</body>
+</html>

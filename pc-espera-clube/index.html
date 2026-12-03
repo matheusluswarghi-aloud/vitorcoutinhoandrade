@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Lista de espera · Clube do Plantonista</title>
+<!--
+ Lista de espera do Clube do Plantonista (03/12/2026). Combinado no grupo VSL em 02/12: quem pede o Clube recebe esta
+ página; quem insistir em entrar é atendido no X1. O link na bio fica ao lado do ECG Descomplicado aberto (links-bio-ig/).
+ Sem data, preço nem contador. Identidade "Jornal à noite" das páginas do Clube (só Schibsted Grotesk, CTA verde).
+ O formulário grava no Supabase coutinho-dados pela função lista_espera_clube_salvar (tabela lista_espera_clube;
+ SQL em 07-entregaveis/clube-lista-espera/001_lista_espera.sql). Para ler: select * from lista_espera_clube_conferir;
+ Fora do domínio do Vitor (prévia local) nada grava; com ?teste=1 grava marcado como teste e nenhum pixel dispara.
+ Endereço a divulgar: clube.vitorcoutinhoandrade.com/pc-espera-clube/ (rewrite da Vercel link-checkout-vitor; caminhos relativos).
+-->
+<meta name="description" content="O Clube do Plantonista reúne os cursos de emergência do Dr. Vitor Coutinho, a comunidade de casos e os aplicativos. Entre na lista de espera da próxima turma.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://clube.vitorcoutinhoandrade.com/pc-espera-clube/">
+<meta property="og:title" content="Lista de espera · Clube do Plantonista">
+<meta property="og:description" content="A próxima turma abre em breve. Quem está na lista fica sabendo primeiro.">
+<meta property="og:image" content="https://vitorcoutinhoandrade.com/pc-espera-clube/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0E0D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fundo:#0F0E0D; --fundo2:#161412; --fundo3:#1D1A17; --fio:#2E2A26;
+  --marfim:#F2ECE4; --cinza:#ADA59C; --cinza2:#7F776F;
+  --vermelho:#D63A2E; --brasa:rgba(214,58,46,.30);
+  /* botão de ação é verde (Matheus, 12/11). Branco sobre #15803D: 5,0:1 */
+  --verde:#15803D; --verde-h:#126B33;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--fundo);overflow-x:hidden;scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
+body{background:var(--fundo);color:var(--marfim);font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--marfim);outline-offset:3px}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.lado{width:100%;max-width:1160px;margin:0 auto;padding:0 20px}
+.estreito{max-width:760px;margin:0 auto;text-align:center}
+h1{font-weight:900;font-size:clamp(34px,9.4vw,64px);line-height:1;letter-spacing:-.045em}
+h2{font-weight:800;font-size:clamp(30px,7.6vw,52px);line-height:1.05;letter-spacing:-.035em}
+.vm{color:var(--vermelho)}
+.texto{font-size:18px;line-height:1.55;color:var(--cinza);margin-top:18px}
+.texto b{color:var(--marfim);font-weight:600}
+.bt{display:block;text-align:center;width:100%;max-width:460px;background:var(--verde);color:#fff;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:-.01em;padding:17px 14px;border-radius:4px;box-shadow:0 18px 40px -16px rgba(21,128,61,.7);transition:background .15s,transform .15s}
+.bt:hover{background:var(--verde-h);transform:translateY(-1px)}
+.depois{margin-top:12px;font-size:15px;line-height:1.45;color:var(--cinza)}
+section{padding:80px 0}
+
+/* 1 · primeira dobra */
+.abre{position:relative;padding:12px 0 56px;background:radial-gradient(ellipse 80% 40% at 50% 30%,var(--brasa),transparent 72%);text-align:center}
+.abre .hero{margin:0 -20px}
+.abre .hero img{width:100%;aspect-ratio:1/.62;object-fit:cover;object-position:50% 12%;-webkit-mask-image:linear-gradient(180deg,#000 74%,transparent 100%);mask-image:linear-gradient(180deg,#000 74%,transparent 100%)}
+.abre .texto-abre{position:relative;margin-top:-26px}
+.abre .sub-t{font-size:17px;line-height:1.5;color:var(--cinza);margin:14px auto 0;max-width:620px}
+.abre .sub-t b{color:var(--marfim);font-weight:600}
+.abre .bt{margin:24px auto 0}
+
+/* 2 · o que tem dentro */
+.dentro{background:var(--fundo2);overflow:hidden}
+.dentro .caixa{margin:30px 0 0 -6%;width:112%;max-width:none}
+.pilha{list-style:none;max-width:760px;margin:26px auto 0;border-top:1px solid var(--fio)}
+.pilha li{padding:22px 0;border-bottom:1px solid var(--fio)}
+.pilha h3{font-weight:800;font-size:21px;line-height:1.25;letter-spacing:-.02em}
+.pilha .promessa{font-weight:600;font-size:18px;line-height:1.4;color:var(--marfim);margin-top:6px}
+.pilha .desc{font-size:16px;line-height:1.5;color:var(--cinza);margin-top:6px}
+
+/* 3 · quem é */
+.quem .grade{display:grid;gap:32px;align-items:center}
+.quem figure img{width:100%;aspect-ratio:4/4.2;object-fit:cover;object-position:50% 25%;border-radius:4px}
+.quem .texto-quem{text-align:center}
+.quem p.texto+p.texto{margin-top:14px}
+
+/* 4 · fecho */
+.fecho{background:var(--fundo2);text-align:center}
+.fecho .bt{margin:30px auto 0}
+
+footer{padding:30px 24px calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--fio);font-size:14px;color:var(--cinza2);text-align:center}
+
+@media (min-width:900px){
+  .bt{font-size:19px;padding:20px 16px}
+  section{padding:112px 0}
+  .lado{padding:0 24px}
+  .abre{padding:20px 0 72px;background:radial-gradient(ellipse 46% 60% at 72% 46%,var(--brasa),transparent 70%)}
+  .abre .grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;min-height:min(calc(100vh - 60px),680px)}
+  .abre .texto-abre{text-align:left;order:-1;margin-top:0;max-width:540px;z-index:2}
+  .abre h1{font-size:clamp(48px,4.7vw,64px)}
+  .abre .sub-t{margin-left:0;font-size:19px}
+  .abre .bt{margin:30px 0 0}
+  .abre .hero{margin:0 0 0 16px}
+  .abre .hero img{aspect-ratio:1200/943;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
+  .dentro .caixa{width:100%;max-width:960px;margin:44px auto 0}
+  .quem .grade{grid-template-columns:.8fr 1.2fr;gap:64px;max-width:1000px;margin:0 auto}
+  .quem .texto-quem{text-align:left}
+}
+
+/* pop-up da lista: o mesmo desenho do pop-up das páginas do Clube */
+.insc{position:fixed;left:0;right:0;top:0;height:100%;z-index:200;display:flex;align-items:flex-start;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:rgba(8,7,6,.82);overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s}
+.insc[hidden]{display:none}
+.insc.ver{opacity:1;visibility:visible;transition:opacity .18s}
+html.travado,html.travado body{overflow:hidden}
+.insc .caixa-i{position:relative;width:100%;max-width:460px;margin:2vh auto auto;background:var(--fundo2);border:1px solid var(--fio);border-radius:4px;padding:26px 20px 22px;transform:translateY(10px);transition:transform .18s}
+.insc.ver .caixa-i{transform:none}
+.insc h2{font-size:23px;line-height:1.22;font-weight:800;letter-spacing:-.02em;text-align:center;padding:0 30px}
+.insc .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:none;color:var(--cinza);font-size:26px;line-height:1;cursor:pointer;font-family:inherit}
+.insc form{margin-top:18px;display:flex;flex-direction:column;gap:14px}
+.insc label,.insc legend{display:block;font-size:15px;font-weight:600;color:var(--cinza);margin-bottom:6px}
+.insc .in{display:block;width:100%;background:var(--fundo3);border:1px solid var(--fio);border-radius:4px;color:var(--marfim);font:500 17px/1.3 "Schibsted Grotesk",system-ui,sans-serif;padding:15px 14px;outline:0;transition:border-color .15s;-webkit-appearance:none;appearance:none}
+.insc .in:focus{border-color:var(--cinza2)}
+.insc .tel{position:relative}
+.insc .tel>.in{padding-left:104px}
+.insc .ddi{position:absolute;left:1px;top:1px;bottom:1px;display:flex;align-items:center;gap:7px;padding:0 10px 0 13px;background:none;border:0;border-right:1px solid var(--fio);color:var(--marfim);font:500 16px "Schibsted Grotesk",system-ui,sans-serif;cursor:pointer;z-index:2}
+.insc .ddi img{border-radius:2px;display:block;object-fit:cover}
+.insc .ddi i{font-style:normal;font-size:10px;color:var(--cinza)}
+.insc .paises{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--fundo3);border:1px solid var(--fio);border-radius:4px;padding:8px;z-index:10;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.insc .paises .in{margin:0 0 6px;padding:11px 12px;font-size:16px;background:var(--fundo2)}
+.insc .paises ul{list-style:none;max-height:min(240px,36dvh);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.insc .paises li{display:flex;align-items:center;gap:10px;padding:10px;border-radius:4px;cursor:pointer;font-size:15px}
+.insc .paises li:hover,.insc .paises li:active{background:rgba(255,255,255,.06)}
+.insc .paises li span{flex:1}
+.insc .paises li b{font-weight:500;color:var(--cinza)}
+.insc fieldset{border:0}
+.insc .opcoes{display:grid;gap:8px}
+.insc .op{position:relative;display:flex;align-items:center;gap:12px;margin:0;padding:13px 14px;background:var(--fundo3);border:1px solid var(--fio);border-radius:4px;font-size:16px;font-weight:500;line-height:1.3;color:var(--marfim);cursor:pointer;transition:border-color .15s}
+.insc .op input{position:absolute;opacity:0;pointer-events:none}
+.insc .op::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--cinza2);transition:border-color .15s,box-shadow .15s}
+.insc .op:has(input:checked){border-color:var(--verde)}
+.insc .op:has(input:checked)::before{border-color:var(--verde);box-shadow:inset 0 0 0 4px var(--fundo3),inset 0 0 0 9px var(--verde)}
+.insc .op:has(input:focus-visible){outline:2px solid var(--marfim);outline-offset:2px}
+.insc .erro{font-size:15px;line-height:1.4;color:#F08A7E}
+.insc .erro[hidden]{display:none}
+.insc button.bt{border:0;cursor:pointer;font-family:inherit;max-width:none;margin-top:4px;font-size:19px;padding:18px 14px}
+.insc .nota{font-size:14px;line-height:1.4;color:var(--cinza2);text-align:center;margin-top:-4px}
+.insc .ok{text-align:center;padding:8px 4px 4px}
+.insc .ok[hidden],.insc form[hidden]{display:none}
+.insc .ok .marca{width:52px;height:52px;margin:0 auto 16px;border-radius:50%;background:var(--verde);display:grid;place-items:center}
+.insc .ok .marca::after{content:"";width:18px;height:10px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.insc .ok h2{padding:0}
+.insc .ok p{font-size:17px;line-height:1.5;color:var(--cinza);margin-top:12px}
+.insc .ok .ecg{margin-top:26px;padding-top:18px;border-top:1px solid var(--fio);font-size:15px}
+.insc .ok .ecg a{color:var(--marfim);font-weight:600;text-underline-offset:3px}
+@media (min-width:600px){.insc{align-items:center}.insc .caixa-i{margin:auto;padding:34px 32px 28px}.insc h2{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.insc,.insc .caixa-i,.bt{transition:none}}
+</style>
+<!-- Meta Pixel: os mesmos dois das outras páginas do domínio. Só PageView (sem Lead, para não somar no CPL de nenhuma captação).
+     Só dispara no domínio do Vitor e fora de ?teste=1. -->
+<script>
+if (/(^|\.)vitorcoutinhoandrade\.com$/.test(location.hostname) && new URLSearchParams(location.search).get("teste") !== "1") {
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1165898412096025');
+fbq('init','1742493520573514');
+fbq('track','PageView');
+}
+</script>
+</head>
+<body>
+<main>
+<!-- 1 · primeira dobra -->
+<div class="abre"><div class="lado"><div class="grade">
+  <figure class="hero"><img src="img/hero-caixas.webp" srcset="img/hero-caixas.webp 1200w, img/hero-caixas-2x.webp 2000w" sizes="(min-width:900px) 54vw, 100vw" width="1200" height="943" alt="Dr. Vitor Coutinho de jaleco, no meio dos cursos do Clube do Plantonista" fetchpriority="high" draggable="false"></figure>
+  <div class="texto-abre">
+    <h1>A próxima turma do Clube do Plantonista abre <span class="vm">em breve.</span></h1>
+    <p class="sub-t">As matrículas fecharam no fim da campanha de Black Friday. Deixe seu nome na <b>lista de espera</b> e receba o aviso no WhatsApp antes de todo mundo.</p>
+    <a class="bt" href="#lista" data-popup>Quero entrar na lista de espera</a>
+    <p class="depois">Leva menos de um minuto e não custa nada.</p>
+  </div>
+</div></div></div>
+
+<!-- 2 · o que é o Clube -->
+<section class="dentro"><div class="lado">
+  <div class="estreito">
+    <h2>Tudo o que o plantão pede, num lugar só.</h2>
+    <p class="texto">O <b>Clube do Plantonista</b> é uma plataforma em que cada módulo é um curso inteiro de emergência. Junto vêm uma comunidade para discutir casos comigo, dois aplicativos e os guias de bolso do plantão.</p>
+  </div>
+  <img class="caixa" src="img/caixa-completa-15.webp" srcset="img/caixa-completa-15.webp 1200w, img/caixa-completa-15-2x.webp 2000w" sizes="(min-width:900px) 960px, 112vw" width="1200" height="933" alt="As capas dos cursos e aplicativos do Clube do Plantonista" loading="lazy" draggable="false">
+  <ul class="pilha">
+    <li><h3>Comunidade do Plantonista</h3><p class="promessa">Nunca mais fique sozinho com um caso difícil no plantão.</p><p class="desc">Pegou um eletro estranho ou um caso que tirou seu sono? Manda no grupo e discute a conduta comigo e com quem vive o mesmo plantão que você.</p></li>
+    <li><h3>Os cursos de emergência</h3><p class="promessa">Entre em qualquer plantão sabendo o que fazer.</p><p class="desc">Cada módulo é um curso: ECG Descomplicado, taquiarritmias, bradiarritmias, dor torácica, insuficiência cardíaca, crise hipertensiva, emergências neurológicas, drogas vasoativas, antiarrítmicos, ACLS, intubação, Plantão Seguro e POCUS na emergência.</p></li>
+    <li><h3>App ECG GO</h3><p class="promessa">Treine eletro no celular e chegue afiado em todo plantão.</p><p class="desc">Plantão simulado com eletros reais, poucos minutos por dia. A leitura vira automática antes de o caso chegar.</p></li>
+    <li><h3>App Dose Certa</h3><p class="promessa">A dose certa na sua mão em segundos, sem fazer conta com o paciente na sua frente.</p><p class="desc">Escolha a medicação, informe o peso e o app mostra como preparar e quanto programar na bomba. Vasoativas, antiarrítmicos e sedação para intubação.</p></li>
+    <li><h3>Kit de Bolso do Plantonista</h3><p class="promessa">Os guias de consulta rápida do plantão, na palma da mão.</p><p class="desc">Checklist do plantão seguro, sequência do ECG, doses de intubação, drogas vasoativas e doses na emergência, no celular.</p></li>
+  </ul>
+</div></section>
+
+<!-- 3 · quem é: quem chega pela bio ainda pode não conhecer o Dr. Vitor -->
+<section class="quem"><div class="lado"><div class="grade">
+  <figure><img src="img/quem-vitor.webp" width="1200" height="1800" alt="Dr. Vitor Coutinho no consultório" loading="lazy" draggable="false"></figure>
+  <div class="texto-quem">
+    <h2>Prazer, eu sou o <span style="white-space:nowrap">Dr. Vitor.</span></h2>
+    <p class="texto">Sou cardiologista, doutor em Cardiologia pela USP, e passei pelo InCor, pelo Hospital Albert Einstein e pela Beneficência Portuguesa. Foram dez anos de emergência.</p>
+    <p class="texto">Hoje sou professor de emergências cardiológicas. No Clube do Plantonista eu junto tudo o que ensino sobre plantão num lugar só.</p>
+  </div>
+</div></div></section>
+
+<!-- 4 · fecho -->
+<section class="fecho" id="lista"><div class="lado"><div class="estreito">
+  <h2>Quem está na lista fica sabendo primeiro.</h2>
+  <p class="texto">O Clube abre em turmas. Quando a próxima abrir, o aviso chega no seu WhatsApp antes de sair em qualquer outro lugar.</p>
+  <a class="bt" href="#lista" data-popup>Quero entrar na lista de espera</a>
+</div></div></section>
+</main>
+
+<footer>Instituto VC de Ensino Médico LTDA · CNPJ 62.218.072/0001-67 · Ubá/MG</footer>
+
+<!-- pop-up da lista de espera -->
+<div class="insc" id="insc" role="dialog" aria-modal="true" aria-labelledby="insc-t" hidden>
+  <div class="caixa-i">
+    <button type="button" class="x" id="insc-x" aria-label="Fechar">×</button>
+    <form id="insc-f" novalidate>
+      <h2 id="insc-t">Entre na lista de espera do Clube do Plantonista</h2>
+      <div><label for="i-nome">Nome</label><input class="in" id="i-nome" name="nome" autocomplete="name" autocapitalize="words" maxlength="120" required></div>
+      <div><label for="i-whats">WhatsApp</label>
+        <div class="tel">
+          <button type="button" class="ddi" id="i-ddi" aria-haspopup="listbox" aria-expanded="false" aria-controls="i-paises"><img id="i-flag" src="https://flagcdn.com/w40/br.png" width="22" height="16" alt="" draggable="false"><span id="i-cod">+55</span><i aria-hidden="true">▾</i></button>
+          <input class="in" id="i-whats" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="(11) 99999-9999" required>
+          <div class="paises" id="i-paises" hidden>
+            <input class="in" id="i-busca" type="search" placeholder="Buscar país" autocomplete="off" aria-label="Buscar país">
+            <ul id="i-lista" role="listbox" aria-label="Países"></ul>
+          </div>
+        </div>
+      </div>
+      <div><label for="i-email">E-mail</label><input class="in" id="i-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" maxlength="200" required></div>
+      <fieldset>
+        <legend>Qual é o seu momento hoje?</legend>
+        <div class="opcoes">
+          <label class="op"><input type="radio" name="momento" value="estudante">Estudante</label>
+          <label class="op"><input type="radio" name="momento" value="recem-formado">Recém-formado</label>
+          <label class="op"><input type="radio" name="momento" value="linha-de-frente">Médico em UPA, PS, SAMU ou UTI</label>
+          <label class="op"><input type="radio" name="momento" value="ambulatorio">Médico de ambulatório ou consultório</label>
+          <label class="op"><input type="radio" name="momento" value="outro">Outro</label>
+        </div>
+      </fieldset>
+      <p class="erro" id="insc-erro" role="alert" hidden></p>
+      <button class="bt" type="submit" id="insc-bt">Entrar na lista de espera</button>
+      <p class="nota">Só o aviso da próxima turma. Nada de spam.</p>
+    </form>
+    <div class="ok" id="insc-ok" hidden tabindex="-1">
+      <div class="marca" aria-hidden="true"></div>
+      <h2>Pronto, seu nome está na lista.</h2>
+      <p>Quando a próxima turma do Clube do Plantonista abrir, o aviso chega no seu WhatsApp antes de todo mundo.</p>
+      <p class="ecg">Enquanto isso, o ECG Descomplicado está com matrículas abertas. <a id="link-ecg" href="https://vitorcoutinhoandrade.com/vsl/?utm_source=lista-espera&amp;utm_medium=obrigado&amp;utm_campaign=espera-clube&amp;utm_content=pc-espera-clube">Conhecer o curso</a></p>
+    </div>
+  </div>
+</div>
+<script src="paises.js" defer></script>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const aqui = new URLSearchParams(location.search), TESTE = aqui.get("teste") === "1";
+  const NO_AR = /(^|\.)vitorcoutinhoandrade\.com$/.test(location.hostname); // prévia local não grava
+  const SUPA = "https://hzpekxhdosiyovimgwfe.supabase.co", SUPA_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh6cGVreGhkb3NpeW92aW1nd2ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMDgwMzEsImV4cCI6MjEwNTg4NDAzMX0.G0Hmx_MzX3CF_PuqEQd5g9hlwWATrd3Z8s18i-iF0n8";
+  const UTMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  const API_PAIS = "https://raio-x-plantao.vercel.app/api/pais"; // país pelo IP, o mesmo das páginas da Black
+  const insc = $("insc"), fI = $("insc-f"), ok = $("insc-ok"), erroI = $("insc-erro"), whats = $("i-whats"), btDdi = $("i-ddi"), caixaP = $("i-paises"), busca = $("i-busca"), listaP = $("i-lista");
+  const BR = { nome: "Brasil", cod: "br", num: 55 };
+  let ddi = BR, ultimoFoco = null, indo = false;
+
+  // imagem não se pega (regra fixa das páginas)
+  document.addEventListener("contextmenu", e => { if (e.target.closest("img, figure")) e.preventDefault(); });
+  document.addEventListener("dragstart", e => { if (e.target.closest("img")) e.preventDefault(); });
+
+  // ---------- WhatsApp com seletor de país ----------
+  const bandeira = c => `https://flagcdn.com/w40/${c}.png`;
+  const semAcento = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const escH = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const mascara = (v, d0) => {
+    const cru = String(v || ""), k = String(d0.num);
+    let d = cru.replace(/\D/g, "");
+    if ((cru.trim().startsWith("+") || (d0.num === 55 && d.length > 11)) && d.startsWith(k)) d = d.slice(k.length);
+    if (d0.num !== 55) return d.slice(0, 15);
+    d = d.replace(/^0+/, ""); if (d.length > 11 && d.startsWith("55")) d = d.slice(2);
+    d = d.slice(0, 11);
+    return d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
+  };
+  const poeDdi = (novo, limpar) => {
+    ddi = novo; $("i-flag").src = bandeira(ddi.cod); $("i-cod").textContent = "+" + ddi.num;
+    btDdi.setAttribute("aria-label", `Código do país: ${ddi.nome} +${ddi.num}`);
+    whats.placeholder = ddi.num === 55 ? "(11) 99999-9999" : "Número com código de área";
+    if (limpar) whats.value = "";
+  };
+  let paisIp = null;
+  const acharPais = () => paisIp || (paisIp = fetch(API_PAIS).then(r => r.json()).then(j => j.pais || "").catch(() => ""));
+  const desenhaP = (filtro = "") => {
+    if (typeof PAISES === "undefined") return;
+    const q2 = filtro.trim(), dig = /^[+\d]/.test(q2) ? q2.replace(/\D/g, "") : null, fl = semAcento(q2);
+    listaP.innerHTML = PAISES.filter(([nm, , k]) => dig !== null ? String(k).startsWith(dig) : semAcento(nm).includes(fl))
+      .map(([nm, cod, k]) => `<li role="option" data-c="${cod}"><img src="${bandeira(cod)}" width="22" height="16" alt="" loading="lazy" draggable="false"><span>${escH(nm)}</span><b>+${k}</b></li>`).join("");
+  };
+  const abreP = sim => {
+    caixaP.hidden = !sim; btDdi.setAttribute("aria-expanded", sim);
+    if (!sim) return;
+    busca.value = ""; desenhaP(); caixaP.scrollIntoView({ block: "nearest" });
+    if (!matchMedia("(pointer:coarse)").matches) setTimeout(() => busca.focus(), 50);
+  };
+  const escolheP = li => { const x = PAISES.find(p => p[1] === li.dataset.c); poeDdi({ nome: x[0], cod: x[1], num: x[2] }, true); abreP(false); whats.focus(); };
+  btDdi.onclick = () => abreP(caixaP.hidden);
+  busca.oninput = () => desenhaP(busca.value);
+  busca.onkeydown = e => {
+    if (e.key === "Enter") { e.preventDefault(); const li = listaP.querySelector("li"); if (li) escolheP(li); }
+    else if (e.key === "Escape") { e.stopPropagation(); abreP(false); btDdi.focus(); }
+  };
+  listaP.onclick = e => { const li = e.target.closest("li"); if (li) escolheP(li); };
+  whats.oninput = () => { whats.value = mascara(whats.value, ddi); };
+
+  // o teclado do celular encolhe a área visível: o pop-up acompanha a altura que sobra
+  const vv = window.visualViewport;
+  const ajustaAltura = () => { if (vv) { insc.style.height = vv.height + "px"; insc.style.top = vv.offsetTop + "px"; } };
+  if (vv) { vv.addEventListener("resize", ajustaAltura); vv.addEventListener("scroll", ajustaAltura); }
+  fI.addEventListener("focusin", e => { if (e.target.matches(".in")) setTimeout(() => e.target.scrollIntoView({ block: "center", behavior: "smooth" }), 250); });
+
+  // ---------- abrir e fechar ----------
+  function abrir(a) {
+    ultimoFoco = a; erroI.hidden = true;
+    if (!whats.value) acharPais().then(cod => {
+      const x = cod && typeof PAISES !== "undefined" && PAISES.find(p => p[1] === cod);
+      if (x && !whats.value) poeDdi({ nome: x[0], cod: x[1], num: x[2] });
+    });
+    insc.hidden = false; ajustaAltura();
+    void insc.offsetWidth; insc.classList.add("ver");
+    document.documentElement.classList.add("travado");
+    if (!ok.hidden) ok.focus({ preventScroll: true });
+    else if (!matchMedia("(pointer:coarse)").matches) setTimeout(() => fI.nome.focus(), 60);
+  }
+  function fechar() {
+    insc.classList.remove("ver"); abreP(false);
+    document.documentElement.classList.remove("travado");
+    setTimeout(() => { if (!insc.classList.contains("ver")) insc.hidden = true; }, 200);
+    if (ultimoFoco) ultimoFoco.focus({ preventScroll: true });
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[data-popup]");
+    if (a) { e.preventDefault(); abrir(a); return; }
+    if (!caixaP.hidden && !e.target.closest(".paises, .ddi")) abreP(false);
+  });
+  $("insc-x").onclick = fechar;
+  insc.addEventListener("click", e => { if (e.target === insc) fechar(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && insc.classList.contains("ver")) fechar(); });
+
+  // ---------- envio ----------
+  const falha = (msg, campo) => { erroI.textContent = msg; erroI.hidden = false; if (campo) campo.focus(); };
+  fI.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (indo) return;
+    erroI.hidden = true;
+    const nome = fI.nome.value.trim().replace(/\s+/g, " "), email = fI.email.value.trim().toLowerCase();
+    const num = ddi.num === 55 ? whats.value.replace(/\D/g, "").replace(/^0+/, "").replace(/^55(?=\d{10,11}$)/, "") : whats.value.replace(/\D/g, "");
+    const momento = (fI.querySelector("input[name=momento]:checked") || {}).value || "";
+    if (nome.length < 2) return falha("Escreva o seu nome.", fI.nome);
+    if (ddi.num === 55 ? !/^[1-9]\d(9\d{8}|[2-8]\d{7})$/.test(num) : num.length < 6) return falha(ddi.num === 55 ? "Coloque o WhatsApp com DDD." : "Confira o número do WhatsApp.", whats);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return falha("Confira o e-mail.", fI.email);
+    if (!momento) return falha("Escolha o seu momento hoje.", fI.querySelector("input[name=momento]"));
+    indo = true; $("insc-bt").textContent = "Enviando…";
+
+    const utm = {}; UTMS.forEach(k => { if (aqui.get(k)) utm[k] = aqui.get(k); });
+    const corpo = { d: { nome, email, whatsapp: String(ddi.num) + num, momento, utm, src: aqui.get("src") || aqui.get("origem") || "",
+      url: location.origin + location.pathname, referrer: document.referrer, fbclid: aqui.get("fbclid") || "", teste: TESTE } };
+    let gravou = !NO_AR; // na prévia local, finge que gravou
+    if (NO_AR) {
+      try {
+        const r = await fetch(SUPA + "/rest/v1/rpc/lista_espera_clube_salvar", {
+          method: "POST", body: JSON.stringify(corpo),
+          headers: { apikey: SUPA_ANON, authorization: "Bearer " + SUPA_ANON, "content-type": "application/json" },
+        });
+        gravou = r.ok && (await r.json()) === true;
+      } catch (err) { gravou = false; }
+    }
+    indo = false; $("insc-bt").textContent = "Entrar na lista de espera";
+    if (!gravou) return falha("Não conseguimos salvar agora. Confira a internet e toque de novo.");
+    fI.hidden = true; ok.hidden = false; ok.focus({ preventScroll: true });
+    insc.scrollTop = 0;
+  });
+})();
+</script>
+</body>
+</html>

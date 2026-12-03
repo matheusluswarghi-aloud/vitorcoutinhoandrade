@@ -2,13 +2,26 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Black do Plantonista · Dr. Vitor Coutinho</title>
-<!-- Endereço antigo da página (28/10). Encaminha para o link principal, levando as UTMs. -->
-<script>location.replace("/pc-bf26/" + location.search + location.hash);</script>
-<noscript><meta http-equiv="refresh" content="0; url=/pc-bf26/"></noscript>
-<style>html,body{background:#0F0E0D;color:#ADA59C;font-family:system-ui,sans-serif;text-align:center;padding:40px 20px}a{color:#F2ECE4}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Clube do Plantonista</title>
+<!-- 03/12/2026: o Clube fechou depois da Black (Matheus: "para ninguém conseguir acessar uma página de vendas e comprar").
+     Esta página agora leva para a lista de espera, com a origem em src=redir-aula e nas UTMs (as que chegaram ficam).
+     A página antiga está no histórico do git (antes do commit desta troca) e as imagens seguem nesta pasta.
+     Para reabrir, restaure o index.html antigo com git. -->
+<script>
+(function () {
+  var s = "aula", q = new URLSearchParams(location.search);
+  q.set("src", "redir-" + s);
+  if (!q.get("utm_source")) { q.set("utm_source", "redirect"); q.set("utm_medium", "vitorcoutinhoandrade"); q.set("utm_campaign", "bf26-encerrada"); }
+  if (!q.get("utm_content")) q.set("utm_content", s);
+  location.replace("https://clube.vitorcoutinhoandrade.com/pc-espera-clube/?" + q.toString());
+})();
+</script>
+<meta http-equiv="refresh" content="0;url=https://clube.vitorcoutinhoandrade.com/pc-espera-clube/?src=redir-aula&amp;utm_source=redirect&amp;utm_medium=vitorcoutinhoandrade&amp;utm_campaign=bf26-encerrada&amp;utm_content=aula">
+<style>body{margin:0;min-height:100vh;background:#0F0E0D}</style>
 </head>
-<body><p><a href="/pc-bf26/">Black do Plantonista · Dr. Vitor Coutinho</a></p></body>
+<body>
+<noscript><p style="font:18px/1.5 system-ui,sans-serif;color:#F2ECE4;text-align:center;padding:40px 16px"><a style="color:#F2ECE4" href="https://clube.vitorcoutinhoandrade.com/pc-espera-clube/?src=redir-aula&amp;utm_source=redirect&amp;utm_medium=vitorcoutinhoandrade&amp;utm_campaign=bf26-encerrada&amp;utm_content=aula">Entrar na lista de espera do Clube do Plantonista</a></p></noscript>
+</body>
 </html>

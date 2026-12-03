@@ -2,31 +2,26 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Black do Plantonista · Dr. Vitor Coutinho</title>
-<!--
- Link principal da captação da Black aberta (anúncio, bio, e-mail). Sorteia uma das versões da página e manda
- o visitante para /pc-bf26-vN/, levando query (UTMs) e hash. Quem volta cai sempre na mesma versão.
- Para ligar uma versão nova: crie a pasta pc-bf26-vN/ e dê peso a ela aqui. Peso 0 = fora do sorteio.
--->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Clube do Plantonista</title>
+<!-- 03/12/2026: o Clube fechou depois da Black (Matheus: "para ninguém conseguir acessar uma página de vendas e comprar").
+     Esta página agora leva para a lista de espera, com a origem em src=redir-pc-bf26 e nas UTMs (as que chegaram ficam).
+     A página antiga está no histórico do git (antes do commit desta troca) e as imagens seguem nesta pasta.
+     Para reabrir, restaure o index.html antigo com git. -->
 <script>
 (function () {
-  var PESOS = { v1: 1, v2: 0, v3: 0 };
-  var CHAVE = "pc-bf26-versao", v = null;
-  try { v = localStorage.getItem(CHAVE); } catch (e) {}
-  if (!v || !PESOS[v]) {
-    var total = 0, k; for (k in PESOS) total += PESOS[k];
-    var r = Math.random() * total;
-    for (k in PESOS) { if (PESOS[k] && (r -= PESOS[k]) < 0) { v = k; break; } }
-    v = v || "v1";
-    try { localStorage.setItem(CHAVE, v); } catch (e) {}
-  }
-  location.replace("/pc-bf26-" + v + "/" + location.search + location.hash);
+  var s = "pc-bf26", q = new URLSearchParams(location.search);
+  q.set("src", "redir-" + s);
+  if (!q.get("utm_source")) { q.set("utm_source", "redirect"); q.set("utm_medium", "vitorcoutinhoandrade"); q.set("utm_campaign", "bf26-encerrada"); }
+  if (!q.get("utm_content")) q.set("utm_content", s);
+  location.replace("https://clube.vitorcoutinhoandrade.com/pc-espera-clube/?" + q.toString());
 })();
 </script>
-<noscript><meta http-equiv="refresh" content="0; url=/pc-bf26-v1/"></noscript>
-<style>html,body{background:#0F0E0D;color:#ADA59C;font-family:system-ui,sans-serif;text-align:center;padding:40px 20px}a{color:#F2ECE4}</style>
+<meta http-equiv="refresh" content="0;url=https://clube.vitorcoutinhoandrade.com/pc-espera-clube/?src=redir-pc-bf26&amp;utm_source=redirect&amp;utm_medium=vitorcoutinhoandrade&amp;utm_campaign=bf26-encerrada&amp;utm_content=pc-bf26">
+<style>body{margin:0;min-height:100vh;background:#0F0E0D}</style>
 </head>
-<body><p><a href="/pc-bf26-v1/">Black do Plantonista · Dr. Vitor Coutinho</a></p></body>
+<body>
+<noscript><p style="font:18px/1.5 system-ui,sans-serif;color:#F2ECE4;text-align:center;padding:40px 16px"><a style="color:#F2ECE4" href="https://clube.vitorcoutinhoandrade.com/pc-espera-clube/?src=redir-pc-bf26&amp;utm_source=redirect&amp;utm_medium=vitorcoutinhoandrade&amp;utm_campaign=bf26-encerrada&amp;utm_content=pc-bf26">Entrar na lista de espera do Clube do Plantonista</a></p></noscript>
+</body>
 </html>

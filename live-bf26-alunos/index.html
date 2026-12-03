@@ -2,24 +2,26 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Aulão Plantão Descomplicado · Especial Black Friday Alunos</title>
-<!--
- Link da live dos alunos (04/11, 20h) para os grupos. Leva para a transmissão não listada no YouTube
- (canal Vitor Coutinho Andrade). As tags og são o que o WhatsApp mostra na prévia: a imagem é a thumb da live.
--->
-<meta property="og:type" content="video.other">
-<meta property="og:url" content="https://vitorcoutinhoandrade.com/live-bf26-alunos/">
-<meta property="og:title" content="Aulão Plantão Descomplicado · Especial Black Friday Alunos">
-<meta property="og:description" content="Hoje, 04/11, às 20h. Ao vivo e fechado para os alunos do Dr. Vitor Coutinho. Ative o lembrete.">
-<meta property="og:image" content="https://vitorcoutinhoandrade.com/live-bf26-alunos/thumb.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="720">
-<meta name="twitter:card" content="summary_large_image">
-<script>location.replace("https://www.youtube.com/live/fIyecsl0HRc");</script>
-<noscript><meta http-equiv="refresh" content="0; url=https://www.youtube.com/live/fIyecsl0HRc"></noscript>
-<style>html,body{background:#0F0E0D;color:#ADA59C;font-family:system-ui,sans-serif;text-align:center;padding:40px 20px}a{color:#F2ECE4}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Clube do Plantonista</title>
+<!-- 03/12/2026: o Clube fechou depois da Black (Matheus: "para ninguém conseguir acessar uma página de vendas e comprar").
+     Esta página agora leva para a lista de espera, com a origem em src=redir-live-bf26-alunos e nas UTMs (as que chegaram ficam).
+     A página antiga está no histórico do git (antes do commit desta troca) e as imagens seguem nesta pasta.
+     Para reabrir, restaure o index.html antigo com git. -->
+<script>
+(function () {
+  var s = "live-bf26-alunos", q = new URLSearchParams(location.search);
+  q.set("src", "redir-" + s);
+  if (!q.get("utm_source")) { q.set("utm_source", "redirect"); q.set("utm_medium", "vitorcoutinhoandrade"); q.set("utm_campaign", "bf26-encerrada"); }
+  if (!q.get("utm_content")) q.set("utm_content", s);
+  location.replace("https://clube.vitorcoutinhoandrade.com/pc-espera-clube/?" + q.toString());
+})();
+</script>
+<meta http-equiv="refresh" content="0;url=https://clube.vitorcoutinhoandrade.com/pc-espera-clube/?src=redir-live-bf26-alunos&amp;utm_source=redirect&amp;utm_medium=vitorcoutinhoandrade&amp;utm_campaign=bf26-encerrada&amp;utm_content=live-bf26-alunos">
+<style>body{margin:0;min-height:100vh;background:#0F0E0D}</style>
 </head>
-<body><p><a href="https://www.youtube.com/live/fIyecsl0HRc">Aulão Plantão Descomplicado · Especial Black Friday Alunos</a></p></body>
+<body>
+<noscript><p style="font:18px/1.5 system-ui,sans-serif;color:#F2ECE4;text-align:center;padding:40px 16px"><a style="color:#F2ECE4" href="https://clube.vitorcoutinhoandrade.com/pc-espera-clube/?src=redir-live-bf26-alunos&amp;utm_source=redirect&amp;utm_medium=vitorcoutinhoandrade&amp;utm_campaign=bf26-encerrada&amp;utm_content=live-bf26-alunos">Entrar na lista de espera do Clube do Plantonista</a></p></noscript>
+</body>
 </html>

@@ -19,6 +19,15 @@
     for (var k in padrao) if (!q.get(k)) q.set(k, padrao[k]);
     location.replace("/pv-bf26-ecg/?" + q.toString());
   } else if (/^\/(pv-bf26|black)-(gp|api|at)-[^\/]+$/.test(c)) location.replace("https://clube.vitorcoutinhoandrade.com" + c + location.search);
+  // 03/12/2026: o Clube fechou depois da Black. Qualquer outro endereço da Black do Clube (pv-bf26-*, pc-bf26-*, black-*,
+  // recado-bf26-*, clube-*) vai para a lista de espera, com o caminho em src e utm_content. A Black do ECG fica acima.
+  else if (/^\/(pv-bf26|pc-bf26|ob-bf26|live-bf26|black|recado-bf26|clube)(-|\/|$)/.test(c)) {
+    var s = c.split("/")[1], q2 = new URLSearchParams(location.search);
+    q2.set("src", "redir-" + s);
+    if (!q2.get("utm_source")) { q2.set("utm_source", "redirect"); q2.set("utm_medium", "vitorcoutinhoandrade"); q2.set("utm_campaign", "bf26-encerrada"); }
+    if (!q2.get("utm_content")) q2.set("utm_content", s);
+    location.replace("https://clube.vitorcoutinhoandrade.com/pc-espera-clube/?" + q2.toString());
+  }
 })();
 </script>
 <style>
@@ -29,6 +38,6 @@ a{color:var(--acento)}
 </style>
 </head>
 <body>
-<p>Página não encontrada. <a href="https://vitorcoutinhoandrade.com/pv-bf26-geral/">Ver a Black do Plantonista</a></p>
+<p>Página não encontrada. <a href="https://vitorcoutinhoandrade.com/vsl/">Conhecer o ECG Descomplicado</a></p>
 </body>
 </html>

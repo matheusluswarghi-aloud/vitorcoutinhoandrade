@@ -9,6 +9,8 @@
  Lista de espera do Clube do Plantonista (03/12/2026). Combinado no grupo VSL em 02/12: quem pede o Clube recebe esta
  página; quem insistir em entrar é atendido no X1. O link na bio fica ao lado do ECG Descomplicado aberto (links-bio-ig/).
  Sem data, preço nem contador. Identidade "Jornal à noite" das páginas do Clube (só Schibsted Grotesk, CTA verde).
+ 03/12, ajustes do Matheus: nenhuma menção à campanha anterior, sem texto embaixo do botão, a página termina na seção
+ "Tudo o que o plantão pede", com os mockups dos apps e da área de membros (fonte em 07-entregaveis/clube-lista-espera/mockups/).
  O formulário grava no Supabase coutinho-dados pela função lista_espera_clube_salvar (tabela lista_espera_clube;
  SQL em 07-entregaveis/clube-lista-espera/001_lista_espera.sql). Para ler: select * from lista_espera_clube_conferir;
  Fora do domínio do Vitor (prévia local) nada grava; com ?teste=1 grava marcado como teste e nenhum pixel dispara.
@@ -27,6 +29,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
+  color-scheme:dark;
   --fundo:#0F0E0D; --fundo2:#161412; --fundo3:#1D1A17; --fio:#2E2A26;
   --marfim:#F2ECE4; --cinza:#ADA59C; --cinza2:#7F776F;
   --vermelho:#D63A2E; --brasa:rgba(214,58,46,.30);
@@ -51,7 +54,6 @@ h2{font-weight:800;font-size:clamp(30px,7.6vw,52px);line-height:1.05;letter-spac
 .texto b{color:var(--marfim);font-weight:600}
 .bt{display:block;text-align:center;width:100%;max-width:460px;background:var(--verde);color:#fff;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:-.01em;padding:17px 14px;border-radius:4px;box-shadow:0 18px 40px -16px rgba(21,128,61,.7);transition:background .15s,transform .15s}
 .bt:hover{background:var(--verde-h);transform:translateY(-1px)}
-.depois{margin-top:12px;font-size:15px;line-height:1.45;color:var(--cinza)}
 section{padding:80px 0}
 
 /* 1 · primeira dobra */
@@ -65,22 +67,14 @@ section{padding:80px 0}
 
 /* 2 · o que tem dentro */
 .dentro{background:var(--fundo2);overflow:hidden}
-.dentro .caixa{margin:30px 0 0 -6%;width:112%;max-width:none}
-.pilha{list-style:none;max-width:760px;margin:26px auto 0;border-top:1px solid var(--fio)}
-.pilha li{padding:22px 0;border-bottom:1px solid var(--fio)}
-.pilha h3{font-weight:800;font-size:21px;line-height:1.25;letter-spacing:-.02em}
-.pilha .promessa{font-weight:600;font-size:18px;line-height:1.4;color:var(--marfim);margin-top:6px}
-.pilha .desc{font-size:16px;line-height:1.5;color:var(--cinza);margin-top:6px}
 
-/* 3 · quem é */
-.quem .grade{display:grid;gap:32px;align-items:center}
-.quem figure img{width:100%;aspect-ratio:4/4.2;object-fit:cover;object-position:50% 25%;border-radius:4px}
-.quem .texto-quem{text-align:center}
-.quem p.texto+p.texto{margin-top:14px}
+.mock{margin:34px auto 0;max-width:520px}
+.mock img{width:100%}
+.mock.larga{max-width:760px;margin-top:22px}
+.mock figcaption{margin-top:10px;text-align:center;font-size:15px;line-height:1.4;color:var(--cinza)}
+.dentro .bt{margin:40px auto 0}
 
-/* 4 · fecho */
-.fecho{background:var(--fundo2);text-align:center}
-.fecho .bt{margin:30px auto 0}
+
 
 footer{padding:30px 24px calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--fio);font-size:14px;color:var(--cinza2);text-align:center}
 
@@ -96,9 +90,6 @@ footer{padding:30px 24px calc(30px + env(safe-area-inset-bottom));border-top:1px
   .abre .bt{margin:30px 0 0}
   .abre .hero{margin:0 0 0 16px}
   .abre .hero img{aspect-ratio:1200/943;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
-  .dentro .caixa{width:100%;max-width:960px;margin:44px auto 0}
-  .quem .grade{grid-template-columns:.8fr 1.2fr;gap:64px;max-width:1000px;margin:0 auto}
-  .quem .texto-quem{text-align:left}
 }
 
 /* pop-up da lista: o mesmo desenho do pop-up das páginas do Clube */
@@ -169,44 +160,23 @@ fbq('track','PageView');
   <figure class="hero"><img src="img/hero-caixas.webp" srcset="img/hero-caixas.webp 1200w, img/hero-caixas-2x.webp 2000w" sizes="(min-width:900px) 54vw, 100vw" width="1200" height="943" alt="Dr. Vitor Coutinho de jaleco, no meio dos cursos do Clube do Plantonista" fetchpriority="high" draggable="false"></figure>
   <div class="texto-abre">
     <h1>A próxima turma do Clube do Plantonista abre <span class="vm">em breve.</span></h1>
-    <p class="sub-t">As matrículas fecharam no fim da campanha de Black Friday. Deixe seu nome na <b>lista de espera</b> e receba o aviso no WhatsApp antes de todo mundo.</p>
+    <p class="sub-t">As matrículas estão fechadas. Entre na <b>lista de espera</b> e receba o aviso no WhatsApp quando abrirem novas vagas.</p>
     <a class="bt" href="#lista" data-popup>Quero entrar na lista de espera</a>
-    <p class="depois">Leva menos de um minuto e não custa nada.</p>
   </div>
 </div></div></div>
 
 <!-- 2 · o que é o Clube -->
-<section class="dentro"><div class="lado">
+<section class="dentro" id="lista"><div class="lado">
   <div class="estreito">
     <h2>Tudo o que o plantão pede, num lugar só.</h2>
     <p class="texto">O <b>Clube do Plantonista</b> é uma plataforma em que cada módulo é um curso inteiro de emergência. Junto vêm uma comunidade para discutir casos comigo, dois aplicativos e os guias de bolso do plantão.</p>
   </div>
-  <img class="caixa" src="img/caixa-completa-15.webp" srcset="img/caixa-completa-15.webp 1200w, img/caixa-completa-15-2x.webp 2000w" sizes="(min-width:900px) 960px, 112vw" width="1200" height="933" alt="As capas dos cursos e aplicativos do Clube do Plantonista" loading="lazy" draggable="false">
-  <ul class="pilha">
-    <li><h3>Comunidade do Plantonista</h3><p class="promessa">Nunca mais fique sozinho com um caso difícil no plantão.</p><p class="desc">Pegou um eletro estranho ou um caso que tirou seu sono? Manda no grupo e discute a conduta comigo e com quem vive o mesmo plantão que você.</p></li>
-    <li><h3>Os cursos de emergência</h3><p class="promessa">Entre em qualquer plantão sabendo o que fazer.</p><p class="desc">Cada módulo é um curso: ECG Descomplicado, taquiarritmias, bradiarritmias, dor torácica, insuficiência cardíaca, crise hipertensiva, emergências neurológicas, drogas vasoativas, antiarrítmicos, ACLS, intubação, Plantão Seguro e POCUS na emergência.</p></li>
-    <li><h3>App ECG GO</h3><p class="promessa">Treine eletro no celular e chegue afiado em todo plantão.</p><p class="desc">Plantão simulado com eletros reais, poucos minutos por dia. A leitura vira automática antes de o caso chegar.</p></li>
-    <li><h3>App Dose Certa</h3><p class="promessa">A dose certa na sua mão em segundos, sem fazer conta com o paciente na sua frente.</p><p class="desc">Escolha a medicação, informe o peso e o app mostra como preparar e quanto programar na bomba. Vasoativas, antiarrítmicos e sedação para intubação.</p></li>
-    <li><h3>Kit de Bolso do Plantonista</h3><p class="promessa">Os guias de consulta rápida do plantão, na palma da mão.</p><p class="desc">Checklist do plantão seguro, sequência do ECG, doses de intubação, drogas vasoativas e doses na emergência, no celular.</p></li>
-  </ul>
-</div></section>
-
-<!-- 3 · quem é: quem chega pela bio ainda pode não conhecer o Dr. Vitor -->
-<section class="quem"><div class="lado"><div class="grade">
-  <figure><img src="img/quem-vitor.webp" width="1200" height="1800" alt="Dr. Vitor Coutinho no consultório" loading="lazy" draggable="false"></figure>
-  <div class="texto-quem">
-    <h2>Prazer, eu sou o <span style="white-space:nowrap">Dr. Vitor.</span></h2>
-    <p class="texto">Sou cardiologista, doutor em Cardiologia pela USP, e passei pelo InCor, pelo Hospital Albert Einstein e pela Beneficência Portuguesa. Foram dez anos de emergência.</p>
-    <p class="texto">Hoje sou professor de emergências cardiológicas. No Clube do Plantonista eu junto tudo o que ensino sobre plantão num lugar só.</p>
-  </div>
-</div></div></section>
-
-<!-- 4 · fecho -->
-<section class="fecho" id="lista"><div class="lado"><div class="estreito">
-  <h2>Quem está na lista fica sabendo primeiro.</h2>
-  <p class="texto">O Clube abre em turmas. Quando a próxima abrir, o aviso chega no seu WhatsApp antes de sair em qualquer outro lugar.</p>
+  <figure class="mock"><img src="img/mockup-apps.webp" srcset="img/mockup-apps.webp 800w, img/mockup-apps-2x.webp 1400w" sizes="(min-width:900px) 520px, 92vw" width="800" height="823" alt="Os aplicativos ECG GO e Dose Certa abertos no celular" loading="lazy" draggable="false">
+    <figcaption>ECG GO e Dose Certa, no seu celular.</figcaption></figure>
+  <figure class="mock larga"><img src="img/mockup-area.webp" srcset="img/mockup-area.webp 800w, img/mockup-area-2x.webp 1400w" sizes="(min-width:900px) 760px, 100vw" width="800" height="592" alt="A área de membros do Clube do Plantonista num tablet, com as trilhas de cada curso" loading="lazy" draggable="false">
+    <figcaption>Cada trilha é um curso, na área do Clube.</figcaption></figure>
   <a class="bt" href="#lista" data-popup>Quero entrar na lista de espera</a>
-</div></div></section>
+</div></section>
 </main>
 
 <footer>Instituto VC de Ensino Médico LTDA · CNPJ 62.218.072/0001-67 · Ubá/MG</footer>
@@ -246,7 +216,7 @@ fbq('track','PageView');
     <div class="ok" id="insc-ok" hidden tabindex="-1">
       <div class="marca" aria-hidden="true"></div>
       <h2>Pronto, seu nome está na lista.</h2>
-      <p>Quando a próxima turma do Clube do Plantonista abrir, o aviso chega no seu WhatsApp antes de todo mundo.</p>
+      <p>Quando abrirem novas vagas no Clube do Plantonista, o aviso chega no seu WhatsApp.</p>
       <p class="ecg">Enquanto isso, o ECG Descomplicado está com matrículas abertas. <a id="link-ecg" href="https://vitorcoutinhoandrade.com/vsl/?utm_source=lista-espera&amp;utm_medium=obrigado&amp;utm_campaign=espera-clube&amp;utm_content=pc-espera-clube">Conhecer o curso</a></p>
     </div>
   </div>
@@ -260,7 +230,7 @@ fbq('track','PageView');
   const NO_AR = /(^|\.)vitorcoutinhoandrade\.com$/.test(location.hostname); // prévia local não grava
   const SUPA = "https://hzpekxhdosiyovimgwfe.supabase.co", SUPA_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh6cGVreGhkb3NpeW92aW1nd2ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMDgwMzEsImV4cCI6MjEwNTg4NDAzMX0.G0Hmx_MzX3CF_PuqEQd5g9hlwWATrd3Z8s18i-iF0n8";
   const UTMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
-  const API_PAIS = "https://raio-x-plantao.vercel.app/api/pais"; // país pelo IP, o mesmo das páginas da Black
+  const API_PAIS = "https://raio-x-plantao.vercel.app/api/pais"; // país pelo IP
   const insc = $("insc"), fI = $("insc-f"), ok = $("insc-ok"), erroI = $("insc-erro"), whats = $("i-whats"), btDdi = $("i-ddi"), caixaP = $("i-paises"), busca = $("i-busca"), listaP = $("i-lista");
   const BR = { nome: "Brasil", cod: "br", num: 55 };
   let ddi = BR, ultimoFoco = null, indo = false;

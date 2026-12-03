@@ -18,10 +18,11 @@
     var padrao = { utm_source: p === "bio" ? "ig" : "whatsapp", utm_medium: p, utm_campaign: "ecg-bf26", utm_content: m };
     for (var k in padrao) if (!q.get(k)) q.set(k, padrao[k]);
     location.replace("/pv-bf26-ecg/?" + q.toString());
-  } else if (/^\/(pv-bf26|black)-(gp|api|at)-[^\/]+$/.test(c)) location.replace("https://clube.vitorcoutinhoandrade.com" + c + location.search);
-  // 03/12/2026: o Clube fechou depois da Black. Qualquer outro endereço da Black do Clube (pv-bf26-*, pc-bf26-*, black-*,
+  } else if (/^\/((pv-bf26|black)-(gp|api|at)-[^\/]+|black-[a-z]+)$/.test(c)) location.replace("https://clube.vitorcoutinhoandrade.com" + c + location.search);
+  // 03/12/2026: o Clube fechou depois da Black. Atalho de checkout (/black-*) segue para o clube., que manda à Hotmart.
+  // Qualquer outro endereço de página da Black do Clube (pv-bf26-*, pc-bf26-*,
   // recado-bf26-*, clube-*) vai para a lista de espera, com o caminho em src e utm_content. A Black do ECG fica acima.
-  else if (/^\/(pv-bf26|pc-bf26|ob-bf26|live-bf26|black|recado-bf26|clube)(-|\/|$)/.test(c)) {
+  else if (/^\/(pv-bf26|pc-bf26|ob-bf26|live-bf26|recado-bf26|clube)(-|\/|$)/.test(c)) {
     var s = c.split("/")[1], q2 = new URLSearchParams(location.search);
     q2.set("src", "redir-" + s);
     if (!q2.get("utm_source")) { q2.set("utm_source", "redirect"); q2.set("utm_medium", "vitorcoutinhoandrade"); q2.set("utm_campaign", "bf26-encerrada"); }

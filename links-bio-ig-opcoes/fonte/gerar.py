@@ -209,7 +209,7 @@ v4 = HEAD.format(titulo='Opção 4 · Papel claro', css=v4css) + f'''<div class=
 SELO = '<svg viewBox="0 0 40 40" width="20" height="20" aria-label="Verificado"><path d="M20 1.5 L24.8 5.6 L31 5.1 L32.5 11.2 L37.9 14.5 L35.3 20.2 L37.9 25.9 L32.5 29.2 L31 35.3 L24.8 34.8 L20 38.9 L15.2 34.8 L9 35.3 L7.5 29.2 L2.1 25.9 L4.7 20.2 L2.1 14.5 L7.5 11.2 L9 5.1 L15.2 5.6 Z" fill="#1d9bf0"/><path d="M12.8 20.4 L17.9 25.4 L27.6 15.2" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ECG5_T, ECG5_S = 'Curso ECG Descomplicado', 'Domine o eletro e nunca mais fique inseguro sozinho no plantão.'
 CL5_T = 'Lista de espera –<br>Clube do Plantonista'  # quebra fixa depois do travessão (Matheus, 04/12)
-CL5_S = 'Cursos de conduta na emergência e uma comunidade exclusiva comigo.'
+CL5_S = 'Todos os meus cursos de conduta na emergência, junto com uma comunidade fechada de plantonistas.'
 v5css = BASE + '''
 body{background:#0F0E0D;color:#F2ECE4}
 .capa{position:relative;padding:46px 20px 34px;text-align:center;overflow:hidden}

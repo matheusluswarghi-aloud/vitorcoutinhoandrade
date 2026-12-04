@@ -7,6 +7,8 @@ L = {
  'ecg': 'https://vitorcoutinhoandrade.com/vsl/?' + U + 'ecg-descomplicado',
  'clube': 'https://clube.vitorcoutinhoandrade.com/pc-espera-clube/?' + U + 'lista-espera-clube',
  'area': 'https://hotmart.com/pt-br/club/vitor-coutinho?' + U + 'area-de-membros',
+ # v5 (04/12, Matheus): a /vsl/ é a página fechada do tráfego; na bio vai a página aberta /v9 (outro time; refazer depois)
+ 'ecg5': 'https://drvitorcoutinhoandrade.com.br/v9?' + U + 'ecg-descomplicado',
 }
 NOME = 'Dr. Vitor Coutinho Andrade'
 QUEM = 'Cardiologista, doutor pela USP. Dez anos de emergência, ensinando o que o plantão cobra.'
@@ -241,7 +243,7 @@ v5 = HEAD.format(titulo='Opção 5 · Versão final', css=v5css) + f'''<header c
   <div class="pn">Dr. Vitor Coutinho {SELO}</div><div class="pu">@vitorcoutinhoandrade</div>
 </header>
 <main>
-  <a class="it" href="{L['ecg']}"><span class="th">{img('t-ecg.webp','ECG Descomplicado')}</span><span><b>{ECG5_T}</b><span>{ECG5_S}</span></span><i class="seta"></i></a>
+  <a class="it" href="{L['ecg5']}"><span class="th">{img('t-ecg.webp','ECG Descomplicado')}</span><span><b>{ECG5_T}</b><span>{ECG5_S}</span></span><i class="seta"></i></a>
   <a class="cl" href="{L['clube']}"><figure class="mock"><img class="area" src="../img/mk-area.webp" srcset="../img/mk-area.webp 700w, ../img/mk-area-2x.webp 1200w" sizes="(max-width:460px) 85vw, 400px" alt="Área de membros do Clube do Plantonista" draggable="false"><img class="apps" src="../img/mk-apps.webp" srcset="../img/mk-apps.webp 700w, ../img/mk-apps-2x.webp 1200w" sizes="(max-width:460px) 40vw, 190px" alt="Aplicativos ECG GO e Dose Certa" draggable="false"></figure>
     <span class="rod"><span><b>{CL5_T}</b><span>{CL5_S}</span></span><i class="seta"></i></span></a>
   <a class="aluno" href="{L['area']}">Já é aluno? <b>Entrar na área de membros</b></a>

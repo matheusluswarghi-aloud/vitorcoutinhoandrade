@@ -282,3 +282,71 @@ cmp_ = HEAD.format(titulo='Links da bio · opções', css=cmp_css) + '''<header>
 ''' for i, (k, t, d) in enumerate(OP)) + '</div>\n</body></html>\n'
 open(os.path.join(R, 'index.html'), 'w').write(cmp_)
 print('ok')
+
+# ---------- Página real: vitorcoutinhoandrade.com/links-bio-ig/ (v5 aprovada pelo Matheus em 04/12) ----------
+# Mesmo corpo da v5, com o cabeçalho da página real (título, og, Pixel) e o script que repassa UTMs de outro canal.
+# Indexável (sem noindex, pedido de 04/12). Imagens em links-bio-ig/img/ (copiadas da pasta de opções).
+import shutil
+REAL = os.path.join(os.path.dirname(R), 'links-bio-ig')
+os.makedirs(os.path.join(REAL, 'img'), exist_ok=True)
+for f in ['vitor-ig.webp', 't-ecg.webp', 'mk-area.webp', 'mk-area-2x.webp', 'mk-apps.webp', 'mk-apps-2x.webp', 'cen-emergencia-monitor-vermelho.webp']:
+    shutil.copyfile(os.path.join(R, 'img', f), os.path.join(REAL, 'img', f))
+corpo = v5.split('<body>\n', 1)[1].split('<footer>', 1)[0].replace('../img/', 'img/')
+corpo = corpo.replace('<img src="img/vitor-ig.webp"', '<img src="img/vitor-ig.webp" width="120" height="120" fetchpriority="high"')
+for k, nome in [('ecg5', 'ecg-descomplicado'), ('clube', 'lista-espera-clube'), ('area', 'area-de-membros')]:
+    corpo = corpo.replace(f'href="{L[k]}"', f'data-utm="{nome}" href="{L[k]}"')
+assert corpo.count('data-utm=') == 3
+css_real = v5css.replace('url(../img/', 'url(img/')
+real = f'''<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dr. Vitor Coutinho · links</title>
+<!--
+ Página de links da bio do Instagram do Vitor. Gerada por links-bio-ig-opcoes/fonte/gerar.py (não editar à mão).
+ Versão 04/12/2026: a v5 aprovada pelo Matheus ("pode publicar a pagina da do linktree"), no lugar da de 03/12.
+ Quem troca a bio é o Vitor. Cada link leva utm_source=ig, utm_medium=bio, utm_campaign=links-bio-ig e utm_content com o
+ nome do link. Se o endereço desta página vier com utm_source/utm_medium/utm_campaign (outro canal), eles passam para os links.
+ O ECG vai para a página aberta drvitorcoutinhoandrade.com.br/v9 (outro time; a /vsl/ é a página fechada do tráfego).
+-->
+<meta name="description" content="Os cursos do Dr. Vitor Coutinho Andrade, cardiologista: Curso ECG Descomplicado e a lista de espera do Clube do Plantonista.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vitorcoutinhoandrade.com/links-bio-ig/">
+<meta property="og:title" content="Dr. Vitor Coutinho Andrade">
+<meta property="og:description" content="Curso ECG Descomplicado e a lista de espera do Clube do Plantonista.">
+<meta property="og:image" content="https://vitorcoutinhoandrade.com/links-bio-ig/img/og.jpg">
+<meta name="theme-color" content="#0F0E0D">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>{css_real}</style>
+<!-- Meta Pixel: os mesmos dois das outras páginas do domínio, só PageView. Só no domínio do Vitor e fora de ?teste=1. -->
+<script>
+if (/(^|\\.)vitorcoutinhoandrade\\.com$/.test(location.hostname) && new URLSearchParams(location.search).get("teste") !== "1") {{
+!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1165898412096025');
+fbq('init','1742493520573514');
+fbq('track','PageView');
+}}
+</script>
+</head>
+<body>
+{corpo}<footer>Instituto VC de Ensino Médico LTDA · CNPJ 62.218.072/0001-67 · Ubá/MG</footer>
+<script>
+(function () {{
+  // outro canal (story, destaque, link direto com UTM): source, medium e campaign da página passam para os links
+  var q = new URLSearchParams(location.search);
+  ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) {{
+    var v = q.get(k); if (!v) return;
+    document.querySelectorAll("a[data-utm]").forEach(function (a) {{ var u = new URL(a.href); u.searchParams.set(k, v); a.href = u.toString(); }});
+  }});
+  document.addEventListener("contextmenu", function (e) {{ if (e.target.closest("img, figure")) e.preventDefault(); }});
+}})();
+</script>
+</body>
+</html>
+'''
+open(os.path.join(REAL, 'index.html'), 'w').write(real)
+print('real ok')

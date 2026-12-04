@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>ECG Descomplicado · Dr. Vitor Coutinho</title>
+<!--
+ Página de vendas aberta do ECG Descomplicado, para o link da bio do Instagram (04/12/2026).
+ Substitui a drvitorcoutinhoandrade.com.br/v9 (provisória, feita pela M4) como destino do card do curso em
+ /links-bio-ig/. Só vira destino da bio com o ok do Matheus.
+ Página completa desde o primeiro segundo (decisão de 29/09: página completa só faz sentido no link da bio).
+ Player VTurb próprio, duplicado da Lead 1 (memória utm-bio-instagram: frente isolada nasce com player duplicado,
+ não só com UTM), para a venda da bio não cair no teste A/B das leads.
+ Oferta conferida no checkout em 04/12: pay.hotmart.com/C106144381E (produto 7877715), R$ 597 à vista ou 12x de R$ 61,74,
+ 7 dias de garantia, Pix e cartão. 1 ano de acesso, sem o app.
+ Checkout: src=pv-ecg-bio, sck=ecg-bio_<utm_content> (ou ecg-bio_pagina), UTMs repassadas; sem UTM, entra ig/bio/pv-ecg-bio.
+ ?teste=1 não dispara pixel.
+-->
+<meta name="description" content="O curso de eletro do Dr. Vitor Coutinho, cardiologista pela USP. Domine o eletro e nunca mais fique inseguro sozinho no plantão.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vitorcoutinhoandrade.com/pv-ecg-bio/">
+<meta property="og:title" content="ECG Descomplicado · Dr. Vitor Coutinho">
+<meta property="og:description" content="Domine o eletro e nunca mais fique inseguro sozinho no plantão.">
+<meta property="og:image" content="https://vitorcoutinhoandrade.com/img/produto.webp">
+<meta name="theme-color" content="#0F0E0D">
+<link rel="preload" href="https://scripts.converteai.net/135cfe07-108d-4275-a884-f7567ee21964/players/6acff5495197debecd38e344/v4/player.js" as="script">
+<link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">
+<link rel="dns-prefetch" href="https://cdn.converteai.net">
+<link rel="dns-prefetch" href="https://images.converteai.net">
+<link rel="dns-prefetch" href="https://m3u8.vturb.net">
+<link rel="preconnect" href="https://scripts.converteai.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fundo:#0F0E0D; --fundo2:#161412; --fundo3:#1D1A17; --fio:#2E2A26;
+  --marfim:#F2ECE4; --cinza:#ADA59C; --cinza2:#7F776F;
+  --vermelho:#D63A2E; --brasa:rgba(214,58,46,.28);
+  /* botão de ação é verde (Matheus, 12/11). Branco sobre #15803D: 5,0:1 */
+  --verde:#15803D; --verde-h:#126B33;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--fundo);scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
+body{background:var(--fundo);color:var(--marfim);font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--marfim);outline-offset:3px}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.lado{width:100%;max-width:1160px;margin:0 auto;padding:0 20px}
+.estreito{max-width:760px;margin:0 auto;text-align:center}
+h1{font-weight:900;font-size:clamp(30px,8.2vw,58px);line-height:1.02;letter-spacing:-.04em}
+h2{font-weight:800;font-size:clamp(29px,7.4vw,50px);line-height:1.05;letter-spacing:-.035em}
+.vm{color:var(--vermelho)}
+.nw{white-space:nowrap}
+.texto{font-size:18px;line-height:1.55;color:var(--cinza);margin-top:16px}
+.texto b{color:var(--marfim);font-weight:600}
+.bt{display:block;text-align:center;width:100%;max-width:460px;background:var(--verde);color:#fff;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:-.01em;padding:17px 14px;border-radius:4px;box-shadow:0 18px 40px -16px rgba(21,128,61,.7);transition:background .15s,transform .15s}
+.bt:hover{background:var(--verde-h);transform:translateY(-1px)}
+.depois{margin-top:12px;font-size:15px;line-height:1.45;color:var(--cinza)}
+.depois b{color:var(--marfim);font-weight:700}
+section{padding:76px 0}
+
+/* topo: só a assinatura */
+.topo{border-bottom:1px solid var(--fio)}
+.topo .lado{display:flex;align-items:center;justify-content:center;gap:10px;padding-top:12px;padding-bottom:12px}
+.topo svg{width:22px;height:22px;flex:none}
+.topo p{font-size:14px;line-height:1.2;color:var(--cinza)}
+.topo p b{color:var(--marfim);font-weight:800;letter-spacing:-.01em}
+
+/* 1 · primeira dobra: frase, vídeo, botão */
+.abre{padding:22px 0 60px;background:radial-gradient(ellipse 80% 42% at 50% 34%,var(--brasa),transparent 72%);text-align:center}
+.abre h1{max-width:720px;margin:0 auto}
+.abre .sub-t{font-size:17px;line-height:1.5;color:var(--cinza);margin:12px auto 0;max-width:560px}
+.abre .sub-t b{color:var(--marfim);font-weight:600}
+.video{width:100%;max-width:360px;margin:22px auto 0;border-radius:6px;overflow:hidden;background:#000;box-shadow:0 30px 60px -24px rgba(0,0,0,.95),0 0 0 1px var(--fio)}
+.abre .bt{margin:24px auto 0}
+
+/* 2 · o problema e a virada */
+.virada{background:var(--fundo2)}
+.depois-do{list-style:none;display:grid;gap:12px;max-width:620px;margin:34px auto 0;text-align:left}
+.depois-do li{position:relative;padding:16px 18px 16px 50px;background:var(--fundo3);border:1px solid var(--fio);border-radius:6px;font-size:17px;line-height:1.45;color:var(--marfim)}
+.depois-do li::before{content:"";position:absolute;left:20px;top:22px;width:12px;height:7px;border-left:3px solid var(--verde);border-bottom:3px solid var(--verde);transform:rotate(-45deg)}
+
+/* 3 · o curso por dentro: área de membros */
+.plataforma{margin-top:34px;background:#0A0908;border:1px solid var(--fio);border-radius:8px;overflow:hidden}
+.plataforma .barra-p{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--fio)}
+.plataforma .barra-p b{font-weight:800;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+.plataforma .barra-p span{margin-left:auto;font-size:13px;color:var(--cinza2);white-space:nowrap}
+.plataforma .barra-p svg{width:22px;height:22px;flex:none}
+.fileira{padding:22px 0 8px}
+.fileira+.fileira{padding-top:8px}
+.fileira h3{font-weight:800;font-size:20px;letter-spacing:-.02em;padding:0 18px}
+.trilho-c{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,380px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 18px 18px;scroll-padding:0 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.trilho-c::-webkit-scrollbar{display:none}
+.cartao{scroll-snap-align:start;display:flex;flex-direction:column}
+.cartao img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.cartao h4{font-weight:800;font-size:19px;line-height:1.2;letter-spacing:-.015em;margin-top:12px}
+.cartao .prom{font-weight:700;font-size:16px;line-height:1.35;color:var(--marfim);margin-top:6px}
+.cartao .desc{font-size:15px;line-height:1.45;color:var(--cinza);margin-top:6px}
+.setas{display:flex;justify-content:flex-end;gap:10px;padding:0 18px 4px}
+.setas button{width:44px;height:44px;border-radius:50%;border:1px solid var(--fio);background:var(--fundo3);color:var(--marfim);font-size:18px;cursor:pointer;font-family:inherit}
+.setas button:hover{border-color:var(--cinza2)}
+
+/* 4 · depoimentos */
+.prova-a{background:var(--fundo2)}
+.depos{margin-top:30px}
+.depos .trilho-c{grid-auto-columns:100%;align-items:center;padding:4px 0 8px;scroll-padding:0;gap:20px}
+.conversa{scroll-snap-align:center;display:flex;gap:10px;align-items:flex-start;max-width:560px;width:100%;margin:0 auto;text-align:left}
+.conversa .av{flex:0 0 40px;height:40px;border-radius:50%;background:#3A3530;color:var(--marfim);display:grid;place-items:center;font-weight:800;font-size:18px}
+.conversa .av svg{width:22px;height:22px;fill:var(--marfim);opacity:.85}
+.conversa .col{flex:1;min-width:0;display:grid;gap:6px}
+.balao{position:relative;background:#22201D;border-radius:4px 12px 12px 12px;padding:10px 14px 22px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.balao+.balao{border-radius:12px}
+.balao p{font-size:17px;line-height:1.42;color:var(--marfim)}
+.balao p.quem-d{font-size:14px;line-height:1.3;margin-bottom:4px;color:var(--cinza)}
+.balao p.quem-d b{color:#F08A7E;font-weight:700;margin-right:8px;font-size:15px}
+.balao time{position:absolute;right:12px;bottom:6px;font-size:12px;color:var(--cinza2)}
+.depos .setas{justify-content:center;padding:0;margin-top:18px}
+
+/* 5 · Dr. Vitor (modelo da pv-bf26-ecg) */
+.prova{position:relative;padding:0 0 84px;background:#070B11}
+.prova .foto{position:relative;margin:0 -20px;aspect-ratio:1/1.12;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+.prova .foto>img{position:absolute;top:44px;right:-3%;width:82%;height:auto}
+.prova .foto>.base{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 12%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 12%);mask-composite:intersect}
+.prova .foto>.frente{z-index:2}
+.perfil{position:absolute;z-index:1;left:12px;top:calc(28px + 28vw);display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;background:#141821;border:1px solid #272D39;border-radius:16px;box-shadow:0 24px 50px -24px rgba(0,0,0,.9)}
+.perfil .av{flex:none;width:46px;height:46px;border-radius:50%;padding:2.5px;background:conic-gradient(from 200deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5,#962FBF,#D62976,#FEDA75)}
+.perfil .av img{width:100%;height:100%;border-radius:50%;border:2.5px solid #141821;object-fit:cover}
+.perfil .txt{display:flex;flex-direction:column;gap:3px;min-width:0;line-height:1.15;white-space:nowrap}
+.perfil .txt em{font-style:normal;font-size:12.5px;color:#9AA3B2}
+.perfil .txt b{font-weight:800;font-size:16px;letter-spacing:-.01em;color:#F4F6FA}
+.perfil .selo{flex:none;width:20px;height:20px;margin-left:8px}
+.prova .quem{position:relative;z-index:3;margin-top:-30px;text-align:center}
+.prova .quem p.texto{color:#B4BCC9}
+.prova .quem p.texto b{color:#F4F6FA}
+.numeros{display:grid;gap:12px;margin-top:28px}
+.numeros div{display:grid;gap:6px;padding:20px 22px;border:1px solid rgba(242,236,228,.13);border-radius:10px;background:rgba(242,236,228,.035);text-align:left}
+.numeros b{font-weight:900;font-size:40px;line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.numeros span{font-size:16px;line-height:1.35;color:var(--cinza)}
+
+/* 6 · preço */
+.fecha{text-align:center;background:radial-gradient(ellipse 80% 50% at 50% 40%,rgba(214,58,46,.16),transparent 72%)}
+.oferta{margin:30px auto 0;max-width:580px;padding:24px 18px 30px;border:1px solid var(--fio);border-radius:8px;background:var(--fundo3);text-align:left}
+.oferta .capa-p{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+.leva{list-style:none;margin:24px 0 0;display:grid;gap:10px}
+.leva li{position:relative;padding-left:28px;font-size:17px;line-height:1.4;color:var(--marfim)}
+.leva li::before{content:"";position:absolute;left:2px;top:6px;width:12px;height:7px;border-left:3px solid var(--verde);border-bottom:3px solid var(--verde);transform:rotate(-45deg)}
+.leva li span{color:var(--cinza)}
+.ancora{margin-top:26px;padding-top:20px;border-top:1px solid var(--fio);font-size:16px;line-height:1.45;color:var(--cinza);text-align:center}
+.ancora b{color:var(--marfim);font-weight:700}
+.oferta .parc{font-weight:900;font-size:clamp(40px,12vw,62px);line-height:1;letter-spacing:-.05em;margin-top:18px;text-align:center}
+.oferta .parc small{font-size:.42em;letter-spacing:-.02em;font-weight:800;margin-right:.14em}
+.oferta .vista{font-weight:700;font-size:19px;margin-top:10px;text-align:center}
+.oferta .bt{margin:26px auto 0;max-width:none}
+.oferta .gar{font-size:15px;color:var(--cinza);margin-top:12px;text-align:center}
+.selo-g{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;max-width:580px;margin:26px auto 0;padding:18px;border:1px solid var(--fio);border-radius:8px;text-align:left}
+.selo-g i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:2px solid var(--marfim);font-style:normal;font-weight:900;font-size:24px;line-height:.9;letter-spacing:-.04em;text-align:center}
+.selo-g i small{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.selo-g p{font-size:16px;line-height:1.45;color:var(--cinza)}
+.selo-g p b{color:var(--marfim);font-weight:700}
+
+/* 7 · perguntas */
+.perguntas .lista{max-width:700px;margin:34px auto 0}
+.perguntas details{border-top:1px solid var(--fio)}
+.perguntas details:last-child{border-bottom:1px solid var(--fio)}
+.perguntas summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 2px;font-weight:700;font-size:18px;line-height:1.35}
+.perguntas summary::-webkit-details-marker{display:none}
+.perguntas summary::after{content:"+";font-weight:400;font-size:28px;color:var(--cinza2);transition:transform .2s;flex:none}
+.perguntas details[open] summary::after{transform:rotate(45deg)}
+.perguntas details p{padding:0 2px 22px;color:var(--cinza);font-size:17px}
+.perguntas .final{margin-top:40px}
+.perguntas .final .bt{margin:0 auto}
+
+footer{padding:30px 24px calc(110px + env(safe-area-inset-bottom));border-top:1px solid var(--fio);font-size:14px;color:var(--cinza2);text-align:center}
+
+/* barra fixa */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(15,14,13,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--fio);padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.75,.2,1)}
+.barra.ver{transform:none}
+.barra .lado{display:flex;align-items:center;gap:12px;padding:0}
+.barra .info{flex:none;font-size:12px;line-height:1.25;color:var(--cinza);text-align:center}
+.barra .info b{display:block;font-weight:800;font-size:17px;color:var(--marfim);letter-spacing:-.01em}
+.barra .bt{max-width:none;padding:13px 10px;font-size:15px;box-shadow:none}
+
+@media (min-width:600px){
+  .bt{font-size:20px;padding:20px 16px}
+  .oferta{padding:36px 40px 40px}
+}
+@media (min-width:900px){
+  section{padding:108px 0}
+  .lado{padding:0 24px}
+  .abre{padding:44px 0 92px}
+  .abre .grade{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;text-align:left}
+  .abre h1{margin:0;font-size:clamp(44px,4.4vw,58px)}
+  .abre .sub-t{margin-left:0;font-size:19px}
+  .abre .bt{margin:30px 0 0}
+  .video{margin:0 auto;max-width:380px}
+  .plataforma .barra-p{padding:16px 26px}
+  .fileira h3{padding:0 26px}
+  .trilho-c{padding:14px 26px 20px;scroll-padding:0 26px;grid-auto-columns:340px}
+  .setas{padding:0 26px 4px}
+  .prova{padding:108px 0}
+  .prova .lado{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+  .prova .foto{margin:0;aspect-ratio:4/4.6}
+  .prova .foto>img{top:0;right:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+  .perfil{top:26%;left:0;gap:12px;padding:10px 14px 10px 10px}
+  .perfil .av{width:54px;height:54px}.perfil .txt em{font-size:14px}.perfil .txt b{font-size:19px}.perfil .selo{width:24px;height:24px}
+  .prova .quem{margin-top:0;text-align:left}
+  .numeros{grid-template-columns:repeat(3,1fr)}
+  .numeros div{padding:20px}
+  .numeros b{font-size:34px}
+  .barra .info{text-align:left;font-size:13px}
+  .barra .bt{width:auto;margin-left:auto;padding:16px 34px}
+  .barra .lado{max-width:900px;padding:0 24px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.barra{transition:none}}
+</style>
+<!-- Meta Pixel: os mesmos dois da pv-bf26-ecg (que foi destino da bio). PageView ao abrir; InitiateCheckout no clique do botão
+     da página, sem dado pessoal. Só no domínio do Vitor e fora de ?teste=1. O player duplicado não tem pixel. -->
+<script>
+if (/(^|\.)vitorcoutinhoandrade\.com$/.test(location.hostname) && new URLSearchParams(location.search).get("teste") !== "1") {
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1165898412096025');
+fbq('init','1742493520573514');
+fbq('track','PageView');
+}
+</script>
+</head>
+<body>
+<header class="topo"><div class="lado">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#D63A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 13h4l2-5 3 10 3-14 2 9h6"/></svg>
+  <p><b>ECG Descomplicado</b> · Dr. Vitor Coutinho</p>
+</div></header>
+
+<main>
+<!-- 1 · primeira dobra -->
+<div class="abre"><div class="lado"><div class="grade">
+  <div class="texto-abre">
+    <h1>Domine o eletro e nunca mais fique inseguro <span class="vm">sozinho no&nbsp;plantão.</span></h1>
+    <p class="sub-t">O curso de eletro do Dr. Vitor Coutinho, cardiologista com doutorado pela USP. <b>Dê o play</b> e veja como ele ensina.</p>
+    <a class="bt ir so-largo" href="#oferta">Quero o ECG Descomplicado</a>
+    <p class="depois so-largo"><b>12x de R$ 61,74</b> ou R$ 597 à vista · 7 dias de garantia</p>
+  </div>
+  <div>
+    <div class="video">
+      <!-- Player VTurb próprio da bio (conta ECG), duplicado da Lead 1. Fora do teste A/B das leads. -->
+      <vturb-smartplayer id="vid-6acff5495197debecd38e344" style="display:block;margin:0 auto;width:100%;"><div class="vturb-player-placeholder" style="position:relative;width:100%;padding:177.78% 0 0;z-index:0;background-color:black;"></div></vturb-smartplayer>
+      <script>var s=document.createElement("script"); s.src="https://scripts.converteai.net/135cfe07-108d-4275-a884-f7567ee21964/players/6acff5495197debecd38e344/v4/player.js", s.async=!0,document.head.appendChild(s);</script>
+    </div>
+    <a class="bt ir so-cel" id="bt-abre" href="#oferta">Quero o ECG Descomplicado</a>
+    <p class="depois so-cel"><b>12x de R$ 61,74</b> ou R$ 597 à vista · 7 dias de garantia</p>
+  </div>
+</div></div></div>
+
+<!-- 2 · o problema e a virada -->
+<section class="virada"><div class="lado">
+  <div class="estreito">
+    <h2>O que falta não é conteúdo. <span class="vm">É sequência.</span></h2>
+    <p class="texto">Você já reconhece as alterações mais comuns. Já viu aula, PDF, resumo, vídeo no YouTube. E mesmo assim, quando o eletro chega na sua mão no meio do plantão, bate a dúvida: <b>por onde eu começo?</b></p>
+    <p class="texto">A faculdade ensinou o que cada achado significa. Ninguém ensinou em que ordem olhar. No ECG Descomplicado, você aprende a ler todo eletro na mesma sequência, do paciente aos segmentos, e repete até ela sair sozinha. Como aprender a dirigir: repetiu, virou automático.</p>
+  </div>
+  <ul class="depois-do">
+    <li>O eletro chega e você sabe exatamente por onde começar.</li>
+    <li>Você para de mandar foto do traçado para alguém confirmar.</li>
+    <li>Você pega o eletro que engana antes de cair nele.</li>
+    <li>Você para de torcer para o eletro vir normal.</li>
+  </ul>
+</div></section>
+
+<!-- 3 · o curso por dentro -->
+<section id="curso"><div class="lado">
+  <div class="estreito">
+    <h2>Por dentro do <span class="vm nw">ECG Descomplicado</span></h2>
+    <p class="texto">Mais de 80 aulas, do zero ao eletro de plantão comentado. Acesso imediato e no seu ritmo.</p>
+  </div>
+
+  <div class="plataforma">
+    <div class="barra-p">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#D63A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 13h4l2-5 3 10 3-14 2 9h6"/></svg>
+      <b>ECG Descomplicado</b><span>Área de membros</span>
+    </div>
+    <div class="fileira">
+      <h3>Módulos</h3>
+      <div class="trilho-c" id="t-mod">
+        <article class="cartao"><img src="../img/modulo-1.webp" width="1200" height="675" alt="Módulo 1, Fundamentos do ECG" loading="lazy" draggable="false"><h4>Fundamentos do ECG</h4><p class="prom">Você para de reconhecer pedaços e passa a ler o eletro inteiro.</p><p class="desc">Do zero: como o traçado se forma e a sequência de leitura que você vai usar em todo eletro.</p></article>
+        <article class="cartao"><img src="../img/modulo-2.webp" width="1200" height="675" alt="Módulo 2, Treinamento inicial" loading="lazy" draggable="false"><h4>Treinamento inicial</h4><p class="prom">Você lê sozinho antes de ver a resposta.</p><p class="desc">Eletros reais. Você analisa, decide e só depois acompanha o raciocínio completo, passo a passo.</p></article>
+        <article class="cartao"><img src="../img/modulo-3.webp" width="1200" height="675" alt="Módulo 3, Armadilhas que fazem você errar" loading="lazy" draggable="false"><h4>Armadilhas que fazem você errar</h4><p class="prom">Não caia no eletro que engana.</p><p class="desc">Eletrodo trocado que parece infarto, tremor que parece fibrilação atrial: os traçados que pegam quem lê com pressa.</p></article>
+        <article class="cartao"><img src="../img/modulo-4.webp" width="1200" height="675" alt="Módulo 4, ECG na prática clínica" loading="lazy" draggable="false"><h4>ECG na prática clínica</h4><p class="prom">Comece pelo paciente, não pelo papel.</p><p class="desc">O eletro guiado pela queixa: dor torácica, síncope, dispneia. O que procurar primeiro em cada uma.</p></article>
+        <article class="cartao"><img src="../img/modulo-5.webp" width="1200" height="675" alt="Módulo 5, Treinamento avançado com ECGs de plantão" loading="lazy" draggable="false"><h4>Treinamento avançado: ECGs de plantão</h4><p class="prom">A sequência vira reflexo.</p><p class="desc">Dezenas de eletros de plantão comentados, sem saber antes o diagnóstico, para repetir a leitura até ela sair sozinha.</p></article>
+      </div>
+      <div class="setas" data-alvo="t-mod"><button type="button" data-dir="-1" aria-label="Módulo anterior">←</button><button type="button" data-dir="1" aria-label="Próximo módulo">→</button></div>
+    </div>
+    <div class="fileira">
+      <h3>Bônus</h3>
+      <div class="trilho-c" id="t-bonus">
+        <article class="cartao"><img src="../img/bonus-preceptoria.webp" width="1200" height="675" alt="PreceptorIA ECG" loading="lazy" draggable="false"><h4>PreceptorIA ECG</h4><p class="prom">Um preceptor de eletro no seu bolso, 24 horas por dia.</p><p class="desc">Uma IA treinada no método do Dr. Vitor para tirar sua dúvida de eletro na hora, até de madrugada.</p></article>
+        <article class="cartao"><img src="../img/bonus-checklist.webp" width="1200" height="675" alt="Checklist de interpretação do ECG" loading="lazy" draggable="false"><h4>Checklist da sequência</h4><p class="prom">A ordem de leitura inteira numa folha.</p><p class="desc">Para conferir passo a passo, com o eletro na mão, sem pular etapa.</p></article>
+        <article class="cartao"><img src="../img/bonus-pdf-bolso.webp" width="1200" height="675" alt="PDF de bolso do ECG" loading="lazy" draggable="false"><h4>PDF de bolso</h4><p class="prom">O guia de consulta rápida no celular.</p><p class="desc">Para abrir na hora em que o eletro chega e bater o olho no que importa.</p></article>
+      </div>
+      <div class="setas" data-alvo="t-bonus"><button type="button" data-dir="-1" aria-label="Bônus anterior">←</button><button type="button" data-dir="1" aria-label="Próximo bônus">→</button></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 4 · depoimentos (alunos do ECG Descomplicado, prints do WhatsApp mandados pelo Caitto em 13/11; os mesmos da pv-bf26-ecg) -->
+<section class="prova-a"><div class="lado">
+  <div class="estreito">
+    <h2>O que dizem os alunos do <span class="nw">ECG Descomplicado</span></h2>
+  </div>
+  <div class="depos">
+    <div class="trilho-c" id="t-depo">
+      <figure class="conversa"><span class="av">A</span><div class="col"><div class="balao"><p class="quem-d"><b>Argenis</b><span>Pós-graduação de cardiologia, trabalha na emergência</span></p><p>O melhor curso de ECG que fiz até agora, adoro a metodologia do Dr Vitor</p><time>11:28</time></div><div class="balao"><p>Tenho evoluído muito na interpretação do ECG, tenho pós-graduação de cardiologia e trabalho na emergência e me ajuda muito as dicas e metodologia do doutor Vitor</p><time>16:15</time></div></div></figure>
+      <figure class="conversa"><span class="av">F</span><div class="col"><div class="balao"><p class="quem-d"><b>Frederico</b></p><p>O curso é muito bom</p><time>17:10</time></div><div class="balao"><p>Bastante prático</p><time>17:10</time></div><div class="balao"><p>E direcionado</p><time>17:10</time></div><div class="balao"><p>Ainda não terminei de ver</p><time>17:10</time></div><div class="balao"><p>Mas até aonde eu vi</p><time>17:10</time></div><div class="balao"><p>Vem ajudando bastante no dia a dia de plantão</p><time>17:10</time></div></div></figure>
+      <figure class="conversa"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/></svg></span><div class="col"><div class="balao"><p class="quem-d"><b>Aluno do Dr. Vitor</b></p><p>A aula de vocês me atentou pra isso, que eu tô seguindo aquele passo a passo, então a primeira coisa, quando eu peguei o eletro e bati, foi ver se a configuração tava correta.
+Pedi pra eles acertarem lá, que é o eletro que fica no andar.
+Obrigado aí, cara, a aula é sensacional.</p><time>18:15</time></div></div></figure>
+      <figure class="conversa"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/></svg></span><div class="col"><div class="balao"><p class="quem-d"><b>Aluna do Dr. Vitor</b></p><p>Estou simplesmente adorando.
+Sempre tive bastante dúvidas em ECG.
+Sabe... tem tanta coisa que passei a entender agora... por que ninguém me explicou assim antes????
+Na minha época de faculdade, a gente recorria ao livro do Dubin (uma época que nem internet tinha).
+Dr. Vitor colocou tudo que o livro trazia, porém de um jeito tão mais prático, coerente e didático, que fez toda a diferença no entendimento e aprendizado.
+O curso é simplesmente sensacional.</p><time>18:48</time></div></div></figure>
+      <figure class="conversa"><span class="av">A</span><div class="col"><div class="balao"><p class="quem-d"><b>Alceu A.</b></p><p>Já tinha uma boa noção de ECG mas não tinha a diretriz que o curso está me dando. Está valendo cada centavo.</p><time>08:14</time></div></div></figure>
+      <figure class="conversa"><span class="av">C</span><div class="col"><div class="balao"><p class="quem-d"><b>Cesar</b></p><p>O curso de ECG é organizado, direto e contempla um raciocínio clínico frente ao traçado do ECG. A análise sistemática que é ensinada ajuda demais também. O curso é muito bom, vale muito a pena!</p><time>19:00</time></div></div></figure>
+      <figure class="conversa"><span class="av">J</span><div class="col"><div class="balao"><p class="quem-d"><b>Jonas</b></p><p>Gostei muito do curso, didático, conteúdo altamente relevante para a prática diária. Até o momento muito satisfeito, já me ajudando na minha prática diária a rotina de interpretação do ECG</p><time>16:56</time></div></div></figure>
+      <figure class="conversa"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/></svg></span><div class="col"><div class="balao"><p class="quem-d"><b>Aluna do Dr. Vitor</b><span>Professora há mais de 30 anos</span></p><p>Amando.</p><time>11:15</time></div><div class="balao"><p>Estou apaixonada pela forma que o Dr. Vitor transmite o conhecimento. Faz parecer muito fácil. Didática maravilhosa!</p><time>11:22</time></div></div></figure>
+      <figure class="conversa"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/></svg></span><div class="col"><div class="balao"><p class="quem-d"><b>Aluno do Dr. Vitor</b></p><p>Estou no módulo 4, já posso adiantar que o curso é fantástico, a didática do Dr é excepcional! Pena não ter realizado ele antes kkkk.</p><time>16:27</time></div></div></figure>
+      <figure class="conversa"><span class="av">A</span><div class="col"><div class="balao"><p class="quem-d"><b>André</b></p><p>Curso é muito bom principalmente no método de ensino dinâmico. Muito interessante a clínica, o ECG e seguir uma rotina de olhar o eletro antes.</p><time>14:50</time></div><div class="balao"><p>Explicação bem didática tb do Vitor. Que mesmo aparecendo coisas mais complexas no início, não atropela o conceito básico que está sendo ensinado no momento</p><time>14:51</time></div></div></figure>
+    </div>
+    <div class="setas" data-alvo="t-depo"><button type="button" data-dir="-1" aria-label="Depoimento anterior">←</button><button type="button" data-dir="1" aria-label="Próximo depoimento">→</button></div>
+  </div>
+</div></section>
+
+<!-- 5 · Dr. Vitor -->
+<section class="prova"><div class="lado">
+  <div class="foto">
+    <img class="base" src="../pc-bf26-v1/img/prova-vitor.webp" width="1400" height="2100" alt="Dr. Vitor Coutinho de jaleco do Hospital Albert Einstein" loading="lazy" draggable="false">
+    <div class="perfil" aria-hidden="true"><span class="av"><img src="../pc-bf26-v1/img/avatar-vitor.webp" width="200" height="200" alt="" loading="lazy" draggable="false"></span><span class="txt"><em>@vitorcoutinhoandrade</em><b>Dr. Vitor Coutinho Andrade</b></span><svg class="selo" viewBox="0 0 40 40" aria-hidden="true"><path fill="#0095F6" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Z"/><path fill="#fff" d="M17.2 27.6 10.6 21l2.6-2.6 4 4 9.6-9.6 2.6 2.6z"/></svg></div>
+    <img class="frente" src="../pc-bf26-v1/img/prova-vitor-recorte.webp" width="1400" height="2101" alt="" loading="lazy" draggable="false">
+  </div>
+  <div class="quem">
+    <h2>Prazer, eu sou o <span class="nw">Dr. Vitor.</span></h2>
+    <p class="texto">Sou cardiologista, <b>doutor em Cardiologia pela USP</b>, e passei pelo InCor, pelo Hospital Albert Einstein e pela Beneficência Portuguesa. Foram <b>dez anos de emergência</b>.</p>
+    <p class="texto">Hoje sou professor de emergências cardiológicas. O ECG Descomplicado é o jeito que eu ensino eletro: a mesma sequência em todo traçado, até ela sair sozinha quando o eletro chega na sua mão.</p>
+    <div class="numeros">
+      <div><b>+600</b><span>alunos descomplicando o plantão</span></div>
+      <div><b>10 anos</b><span>de emergência</span></div>
+      <div><b>USP</b><span>doutorado em Cardiologia</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 6 · preço -->
+<section class="fecha" id="oferta"><div class="lado">
+  <div class="estreito">
+    <h2>Comece hoje. O próximo eletro <span class="nw">é seu.</span></h2>
+    <div class="oferta">
+      <img class="capa-p" src="../img/produto.webp" width="1200" height="800" alt="ECG Descomplicado, o curso de eletro do Dr. Vitor Coutinho" loading="lazy" draggable="false">
+      <ul class="leva">
+        <li>Mais de 80 aulas, do zero ao eletro de plantão</li>
+        <li>Eletros reais para ler antes de ver a resposta</li>
+        <li>PreceptorIA ECG, checklist da sequência e PDF de bolso</li>
+        <li>1 ano de acesso <span>(acesso imediato)</span></li>
+      </ul>
+      <p class="ancora">Um curso presencial de eletro sai de <b>R$ 1.500 a R$ 3.000</b>. O ECG Descomplicado custa menos da metade de um plantão.</p>
+      <p class="parc"><small>12x de</small>R$ 61,74</p>
+      <p class="vista">ou R$ 597 à vista</p>
+      <a class="bt ir" href="#oferta">Quero o ECG Descomplicado</a>
+      <p class="gar">Pix ou cartão · acesso na hora</p>
+    </div>
+    <div class="selo-g">
+      <i>7<small>dias</small></i>
+      <p><b>Garantia de 7 dias.</b> Entre, assista às aulas e, se achar que não é para você, peça o reembolso dentro do prazo. O valor volta inteiro.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 7 · perguntas -->
+<section class="perguntas"><div class="lado">
+  <div class="estreito"><h2>Algumas perguntas</h2></div>
+  <div class="lista">
+    <details><summary>Preciso saber eletro para começar?</summary><p>Não. O primeiro módulo começa do zero e monta a sequência de leitura passo a passo. Se você já lê o básico, a sequência organiza o que você sabe, e os eletros reais e as armadilhas vêm logo depois.</p></details>
+    <details><summary>O curso é para mim?</summary><p>Ele foi feito para o médico que recebe eletro no plantão, formado há pouco ou há muitos anos. Se você é estudante, pode entrar, sabendo que o foco é o plantão.</p></details>
+    <details><summary>Quando começo?</summary><p>Assim que o pagamento é aprovado, o acesso chega no seu e-mail. No Pix e no cartão, é na hora.</p></details>
+    <details><summary>Por quanto tempo tenho acesso?</summary><p>1 ano, para assistir no seu ritmo e voltar às aulas quantas vezes quiser.</p></details>
+    <details><summary>Posso tirar dúvida?</summary><p>Pode. A PreceptorIA ECG, treinada no método do Dr. Vitor, responde sua dúvida de eletro a qualquer hora, até de madrugada.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Se achar que não é para você, peça o reembolso dentro desse prazo e o valor volta inteiro.</p></details>
+  </div>
+  <div class="final"><a class="bt ir" href="#oferta">Quero o ECG Descomplicado</a></div>
+</div></section>
+</main>
+
+<footer>Instituto VC de Ensino Médico LTDA · CNPJ 62.218.072/0001-67 · Ubá/MG</footer>
+
+<div class="barra" id="barra" aria-hidden="true"><div class="lado"><p class="info">ECG Descomplicado<b>12x de R$ 61,74</b></p><a class="bt ir" href="#oferta" tabindex="-1">Quero o curso</a></div></div>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const aqui = new URLSearchParams(location.search);
+
+  // ---------- checkout: o mesmo da VSL (C106144381E), com a origem no sck ----------
+  // sck = ecg-bio_<utm_content> (ex.: ecg-bio_ecg-descomplicado, vindo da /links-bio-ig/) ou ecg-bio_pagina.
+  const CHECKOUT = "https://pay.hotmart.com/C106144381E?bid=1792015972965";
+  const u = new URL(CHECKOUT);
+  const UTMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  const PADRAO = { utm_source: "ig", utm_medium: "bio", utm_campaign: "pv-ecg-bio" };
+  u.searchParams.set("src", "pv-ecg-bio");
+  UTMS.forEach(k => { const v = aqui.get(k) || PADRAO[k]; if (v) u.searchParams.set(k, v.slice(0, 200)); });
+  const marca = (aqui.get("utm_content") || "").toLowerCase();
+  let sck = /^[a-z0-9]+(-[a-z0-9]+)*$/.test(marca) && marca.length <= 40 ? "ecg-bio_" + marca : "ecg-bio_pagina";
+  if (aqui.get("sck")) sck = aqui.get("sck").slice(0, 200);
+  u.searchParams.set("sck", sck);
+  const LINK = u.toString();
+  document.querySelectorAll("a.ir").forEach(a => { a.href = LINK; });
+  // pixel antes de sair (a Hotmart abre na mesma aba)
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a.ir");
+    if (!a || typeof fbq !== "function" || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    fbq("track", "InitiateCheckout", { content_name: "ECG Descomplicado", content_ids: ["7877715"], value: 597, currency: "BRL" });
+    setTimeout(() => { location.href = LINK; }, 300);
+  });
+
+  // ---------- botão da primeira dobra: abaixo do vídeo no celular, ao lado do título na tela larga ----------
+  const largo = matchMedia("(min-width: 900px)");
+  const lado = () => {
+    document.querySelectorAll(".so-largo").forEach(el => { el.hidden = !largo.matches; });
+    document.querySelectorAll(".so-cel").forEach(el => { el.hidden = largo.matches; });
+  };
+  lado(); largo.addEventListener("change", lado);
+
+  // ---------- carrosséis: rolagem lateral com setas (a altura não muda: todos os cartões ficam montados) ----------
+  document.querySelectorAll(".setas[data-alvo]").forEach(s => {
+    const t = $(s.dataset.alvo);
+    s.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      const passo = t.firstElementChild.getBoundingClientRect().width + 14;
+      const fim = t.scrollLeft + t.clientWidth >= t.scrollWidth - 4;
+      if (+b.dataset.dir > 0 && fim) t.scrollTo({ left: 0, behavior: calmo ? "auto" : "smooth" });
+      else if (+b.dataset.dir < 0 && t.scrollLeft < 4) t.scrollTo({ left: t.scrollWidth, behavior: calmo ? "auto" : "smooth" });
+      else t.scrollBy({ left: passo * +b.dataset.dir, behavior: calmo ? "auto" : "smooth" });
+    }));
+  });
+
+  addEventListener("contextmenu", e => { if (e.target.closest("figure,.cartao,.foto,.oferta img")) e.preventDefault(); });
+  addEventListener("dragstart", e => { if (e.target.closest && e.target.closest("img,figure")) e.preventDefault(); });
+
+  // ---------- barra fixa: aparece depois da primeira dobra; some sobre o bloco do preço ----------
+  const barra = $("barra");
+  let passou = false, noPreco = false;
+  const mostra = () => { const vv = passou && !noPreco; barra.classList.toggle("ver", vv); barra.setAttribute("aria-hidden", !vv); };
+  new IntersectionObserver(es => { passou = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; mostra(); }).observe(document.querySelector(".abre"));
+  new IntersectionObserver(es => { noPreco = es[0].isIntersecting; mostra(); }, { threshold: 0.25 }).observe($("oferta"));
+})();
+</script>
+</body>
+</html>

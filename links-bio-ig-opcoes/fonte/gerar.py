@@ -201,13 +201,60 @@ v4 = HEAD.format(titulo='Opção 4 · Papel claro', css=v4css) + f'''<div class=
 </main>
 ''' + FIM
 
+# ---------- 5 · Versão final (04/12, Matheus juntou pedaços das 4) ----------
+# Topo = opção 1 com a foto atual do Instagram, nome + selo azul do cabeçalho dos posts e o fundo da opção 3.
+# Itens = lista da opção 2 no formato da opção 4 (capa à esquerda, botãozinho à direita), capas sem o rosto do Vitor.
+SELO = '<svg viewBox="0 0 40 40" width="20" height="20" aria-label="Verificado"><path d="M20 1.5 L24.8 5.6 L31 5.1 L32.5 11.2 L37.9 14.5 L35.3 20.2 L37.9 25.9 L32.5 29.2 L31 35.3 L24.8 34.8 L20 38.9 L15.2 34.8 L9 35.3 L7.5 29.2 L2.1 25.9 L4.7 20.2 L2.1 14.5 L7.5 11.2 L9 5.1 L15.2 5.6 Z" fill="#1d9bf0"/><path d="M12.8 20.4 L17.9 25.4 L27.6 15.2" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+ECG5_T, ECG5_S = 'Curso ECG Descomplicado', 'Domine o eletro e nunca mais dependa de alguém para confirmar.'
+CL5_S = 'As trilhas de emergência, o ECG GO, o Dose Certa e a comunidade num lugar só. Matrículas fechadas: entre na lista de espera.'
+v5css = BASE + '''
+body{background:#0F0E0D;color:#F2ECE4}
+.capa{position:relative;padding:46px 20px 34px;text-align:center;overflow:hidden}
+.capa::before{content:"";position:absolute;inset:0;background:url(../img/cen-emergencia-monitor-vermelho.webp) 30% 45%/cover}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,13,.5),rgba(15,14,13,.62) 45%,#0F0E0D 100%)}
+.capa>*{position:relative;z-index:1}
+.av{width:108px;height:108px;margin:0 auto;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px rgba(242,236,228,.9),0 18px 36px -12px rgba(0,0,0,.8)}
+.av img{width:100%;height:100%;object-fit:cover}
+.pn{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:6px;font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:22px;line-height:1.15;color:#fff}
+.pn svg{flex:none}
+.pu{margin-top:3px;font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;font-size:15.5px;color:#a9b3bd}
+main{max-width:460px;margin:0 auto;padding:0 16px 26px;display:grid;gap:12px}
+.it{display:grid;grid-template-columns:72px 1fr 44px;gap:14px;align-items:center;padding:10px 12px 10px 10px;background:#181614;border:1px solid #2A2622;border-radius:6px;color:inherit;text-decoration:none}
+.th{width:72px;height:104px;border-radius:4px;overflow:hidden;background:#120F0D}
+.th img{width:100%;height:100%;object-fit:cover}
+.it b,.cl b{display:block;font-weight:800;font-size:18px;line-height:1.15;letter-spacing:-.015em}
+.it span span,.cl span span{display:block;margin-top:5px;font-size:14.5px;line-height:1.4;color:#B5ADA4;text-wrap:pretty}
+.seta{width:44px;height:44px;border-radius:4px;background:#15803D;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px -14px rgba(21,128,61,.9)}
+.seta::after{content:"";width:9px;height:9px;border:solid #fff;border-width:2.4px 2.4px 0 0;transform:rotate(45deg);margin-left:-3px}
+.cl{display:block;background:#181614;border:1px solid #2A2622;border-radius:6px;overflow:hidden;color:inherit;text-decoration:none}
+.mock{position:relative;padding:22px 10px 12px;background:radial-gradient(ellipse 75% 70% at 45% 45%,rgba(214,58,46,.3),transparent 72%) #120F0D}
+.mock .area{width:88%}
+.mock .apps{position:absolute;right:2px;bottom:6px;width:42%}
+.cl .rod{display:grid;grid-template-columns:1fr 44px;gap:14px;align-items:center;padding:14px 12px 14px 16px}
+.aluno{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px;padding:14px;border:1px solid #2A2622;border-radius:6px;font-size:15.5px;color:#B5ADA4;text-decoration:none}
+.aluno b{color:#F2ECE4;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#7F776F}
+footer{color:#7F776F;border-top:1px solid #2A2622}
+'''
+v5 = HEAD.format(titulo='Opção 5 · Versão final', css=v5css) + f'''<header class="capa">
+  <figure class="av">{img('vitor-ig.webp', 'Dr. Vitor Coutinho')}</figure>
+  <div class="pn">Dr. Vitor Coutinho {SELO}</div><div class="pu">@vitorcoutinhoandrade</div>
+</header>
+<main>
+  <a class="it" href="{L['ecg']}"><span class="th">{img('t-ecg.webp','ECG Descomplicado')}</span><span><b>{ECG5_T}</b><span>{ECG5_S}</span></span><i class="seta"></i></a>
+  <a class="cl" href="{L['clube']}"><figure class="mock"><img class="area" src="../img/mk-area.webp" srcset="../img/mk-area.webp 700w, ../img/mk-area-2x.webp 1200w" sizes="(max-width:460px) 85vw, 400px" alt="Área de membros do Clube do Plantonista" draggable="false"><img class="apps" src="../img/mk-apps.webp" srcset="../img/mk-apps.webp 700w, ../img/mk-apps-2x.webp 1200w" sizes="(max-width:460px) 40vw, 190px" alt="Aplicativos ECG GO e Dose Certa" draggable="false"></figure>
+    <span class="rod"><span><b>{CL_T}</b><span>{CL5_S}</span></span><i class="seta"></i></span></a>
+  <a class="aluno" href="{L['area']}">Já é aluno? <b>Entrar na área de membros</b></a>
+</main>
+''' + FIM
+
 OP = [
  ('v1', 'Cards com capa', 'Linktree clássico: foto redonda, cada link num card com imagem grande, título e botão verde.'),
  ('v2', 'Lista com miniatura', 'Vitor recortado no topo e links compactos, cada um com uma capa pequena e a seta verde.'),
  ('v3', 'Capa de revista', 'Vitor grande abrindo a página e cards altos com a imagem de fundo e o texto por cima.'),
  ('v4', 'Papel claro', 'A mesma ideia em fundo claro: cards brancos, capa ao lado do texto, aluno num link discreto.'),
+ ('v5', 'Versão final', 'Topo da 1 com a foto do Instagram e o selo, fundo da 3, lista da 2 no formato da 4, Clube com mockup.'),
 ]
-for (k, _, _), html in zip(OP, [v1, v2, v3, v4]):
+for (k, _, _), html in zip(OP, [v1, v2, v3, v4, v5]):
     os.makedirs(os.path.join(R, k), exist_ok=True)
     open(os.path.join(R, k, 'index.html'), 'w').write(html)
 
@@ -224,8 +271,8 @@ header p{margin-top:6px;font-size:15px;color:#ADA59C}
 .tela{margin-top:10px;height:760px;border-radius:22px;overflow:hidden;border:6px solid #050505;box-shadow:0 20px 40px -20px #000;background:#000}
 .tela iframe{width:100%;height:100%;border:0;display:block}
 '''
-cmp_ = HEAD.format(titulo='Links da bio · 4 opções', css=cmp_css) + '''<header><h1>Links da bio do Vitor · 4 opções</h1>
-<p>Arraste para o lado para ver as quatro. Os botões já levam aos links certos, com as UTMs.</p></header>
+cmp_ = HEAD.format(titulo='Links da bio · opções', css=cmp_css) + '''<header><h1>Links da bio do Vitor · opções</h1>
+<p>Arraste para o lado para ver todas. A 5 é a versão final. Os botões já levam aos links certos, com as UTMs.</p></header>
 <div class="trilho">
 ''' + ''.join(f'''  <section class="op"><h2>{i+1} · {t}</h2><p>{d}</p><a href="{k}/" target="_blank">abrir em tela cheia</a>
     <div class="tela"><iframe src="{k}/" title="Opção {i+1}" loading="lazy"></iframe></div></section>

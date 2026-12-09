@@ -80,11 +80,14 @@ section{padding:76px 0}
 .video{width:100%;max-width:360px;margin:22px auto 0;border-radius:6px;overflow:hidden;background:#000;box-shadow:0 30px 60px -24px rgba(0,0,0,.95),0 0 0 1px var(--fio)}
 .abre .bt{margin:24px auto 0}
 
-/* 2 · o problema e a virada */
-.virada{background:var(--fundo2)}
-.depois-do{list-style:none;display:grid;gap:12px;max-width:620px;margin:34px auto 0;text-align:left}
-.depois-do li{position:relative;padding:16px 18px 16px 50px;background:var(--fundo3);border:1px solid var(--fio);border-radius:6px;font-size:17px;line-height:1.45;color:var(--marfim)}
-.depois-do li::before{content:"";position:absolute;left:20px;top:22px;width:12px;height:7px;border-left:3px solid var(--verde);border-bottom:3px solid var(--verde);transform:rotate(-45deg)}
+/* 2 · situações */
+.situacoes{background:var(--fundo2)}
+.olho{font-weight:800;font-size:13px;line-height:1.4;letter-spacing:.16em;text-transform:uppercase;color:var(--vermelho)}
+.situacoes h2{margin-top:12px}
+.lista-s{list-style:none;max-width:720px;margin:36px auto 0;border-top:1px solid var(--fio)}
+.lista-s li{position:relative;padding:20px 4px 20px 34px;border-bottom:1px solid var(--fio);font-size:18px;line-height:1.45;color:var(--marfim);text-align:left}
+.lista-s li::before{content:"";position:absolute;left:6px;top:29px;width:10px;height:10px;border-radius:50%;background:var(--vermelho);box-shadow:0 0 0 4px rgba(214,58,46,.18)}
+.lista-s li b{color:#EE6A5C;font-weight:700}
 
 /* 3 · o curso por dentro: área de membros */
 .plataforma{margin-top:34px;background:#0A0908;border:1px solid var(--fio);border-radius:8px;overflow:hidden}
@@ -191,6 +194,10 @@ footer{padding:30px 24px calc(110px + env(safe-area-inset-bottom));border-top:1p
   .oferta{padding:36px 40px 40px}
 }
 @media (min-width:900px){
+  .olho{font-size:14px}
+  .lista-s{margin-top:48px}
+  .lista-s li{font-size:20px;padding:24px 4px 24px 40px}
+  .lista-s li::before{top:34px}
   section{padding:108px 0}
   .lado{padding:0 24px}
   .abre{padding:44px 0 92px}
@@ -245,7 +252,6 @@ fbq('track','PageView');
     <h1>Aprenda a interpretar ECG <span class="vm">com segurança</span> na prática&nbsp;clínica</h1>
     <p class="sub-t">Um treinamento <b>completo</b> para você entender o que <b>realmente importa</b> e ganhar <b>confiança</b> na análise do&nbsp;ECG</p>
     <a class="bt ir so-largo" href="#oferta">Quero o ECG Descomplicado</a>
-    <p class="depois so-largo"><b>12x de R$ 61,74</b> ou R$ 597 à vista · 7 dias de garantia</p>
   </div>
   <div>
     <div class="video">
@@ -254,22 +260,21 @@ fbq('track','PageView');
       <script>var s=document.createElement("script"); s.src="https://scripts.converteai.net/135cfe07-108d-4275-a884-f7567ee21964/players/6acff5495197debecd38e344/v4/player.js", s.async=!0,document.head.appendChild(s);</script>
     </div>
     <a class="bt ir so-cel" id="bt-abre" href="#oferta">Quero o ECG Descomplicado</a>
-    <p class="depois so-cel"><b>12x de R$ 61,74</b> ou R$ 597 à vista · 7 dias de garantia</p>
   </div>
 </div></div></div>
 
-<!-- 2 · o problema e a virada -->
-<section class="virada"><div class="lado">
+<!-- 2 · situações (modelo da /v9 que o Matheus mandou em 09/12) -->
+<section class="situacoes"><div class="lado">
   <div class="estreito">
-    <h2>O que falta não é conteúdo. <span class="vm">É sequência.</span></h2>
-    <p class="texto">Você já reconhece as alterações mais comuns. Já viu aula, PDF, resumo, vídeo no YouTube. E mesmo assim, quando o eletro chega na sua mão no meio do plantão, bate a dúvida: <b>por onde eu começo?</b></p>
-    <p class="texto">A faculdade ensinou o que cada achado significa. Ninguém ensinou em que ordem olhar. No ECG Descomplicado, você aprende a ler todo eletro na mesma sequência, do paciente aos segmentos, e repete até ela sair sozinha. Como aprender a dirigir: repetiu, virou automático.</p>
+    <p class="olho">Se você já passou por alguma dessas situações</p>
+    <h2>Isso foi feito <span class="vm">pra&nbsp;você.</span></h2>
   </div>
-  <ul class="depois-do">
-    <li>O eletro chega e você sabe exatamente por onde começar.</li>
-    <li>Você para de mandar foto do traçado para alguém confirmar.</li>
-    <li>Você pega o eletro que engana antes de cair nele.</li>
-    <li>Você para de torcer para o eletro vir normal.</li>
+  <ul class="lista-s">
+    <li>Chega um ECG na sua mão e você <b>não sabe por onde começar</b></li>
+    <li>Você tenta interpretar, mas fica <b>inseguro</b> se está deixando passar algo importante</li>
+    <li>Na faculdade explicaram ECG, mas na prática o raciocínio <b>não vem claro</b></li>
+    <li>Você já tentou estudar algumas vezes, mas <b>nunca conseguiu organizar um passo a passo</b></li>
+    <li>Quando alguém discute um ECG, você entende partes, mas <b>não acompanha o raciocínio completo</b></li>
   </ul>
 </div></section>
 

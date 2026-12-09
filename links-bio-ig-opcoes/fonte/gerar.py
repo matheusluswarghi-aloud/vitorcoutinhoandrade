@@ -7,8 +7,9 @@ L = {
  'ecg': 'https://vitorcoutinhoandrade.com/vsl/?' + U + 'ecg-descomplicado',
  'clube': 'https://clube.vitorcoutinhoandrade.com/pc-espera-clube/?' + U + 'lista-espera-clube',
  'area': 'https://hotmart.com/pt-br/club/vitor-coutinho?' + U + 'area-de-membros',
- # v5 (04/12, Matheus): a /vsl/ é a página fechada do tráfego; na bio vai a página aberta /v9 (outro time; refazer depois)
- 'ecg5': 'https://drvitorcoutinhoandrade.com.br/v9?' + U + 'ecg-descomplicado',
+ # v5 (04/12, Matheus): a /vsl/ é a página fechada do tráfego; na bio ia a página aberta /v9 (outro time).
+ # 09/12 (Matheus: "Pode trocar lá na página de links agora, jogando pra página nova do ECG"): vai a nossa /pv-ecg-bio/.
+ 'ecg5': 'https://vitorcoutinhoandrade.com/pv-ecg-bio/?' + U + 'ecg-descomplicado',
 }
 NOME = 'Dr. Vitor Coutinho Andrade'
 QUEM = 'Cardiologista, doutor pela USP. Dez anos de emergência, ensinando o que o plantão cobra.'
@@ -308,7 +309,8 @@ real = f'''<!doctype html>
  Versão 04/12/2026: a v5 aprovada pelo Matheus ("pode publicar a pagina da do linktree"), no lugar da de 03/12.
  Quem troca a bio é o Vitor. Cada link leva utm_source=ig, utm_medium=bio, utm_campaign=links-bio-ig e utm_content com o
  nome do link. Se o endereço desta página vier com utm_source/utm_medium/utm_campaign (outro canal), eles passam para os links.
- O ECG vai para a página aberta drvitorcoutinhoandrade.com.br/v9 (outro time; a /vsl/ é a página fechada do tráfego).
+ O ECG vai para a página aberta vitorcoutinhoandrade.com/pv-ecg-bio/ desde 09/12 (antes, a /v9 do outro time; a /vsl/ é a
+ página fechada do tráfego).
 -->
 <meta name="description" content="Os cursos do Dr. Vitor Coutinho Andrade, cardiologista: Curso ECG Descomplicado e a lista de espera do Clube do Plantonista.">
 <meta property="og:type" content="website">

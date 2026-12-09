@@ -433,6 +433,13 @@ O curso é simplesmente sensacional.</p><time>18:48</time></div></div></figure>
     fbq("track", "InitiateCheckout", { content_name: "ECG Descomplicado", content_ids: ["7877715"], value: 597, currency: "BRL" });
     setTimeout(() => { location.href = LINK; }, 300);
   });
+  // o botão do próprio player ("GARANTIR ACESSO", configurado na VTurb) vem com o checkout sem origem: no clique, troca pelo LINK
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href*="pay.hotmart.com"]:not(.ir)');
+    if (!a) return;
+    a.href = LINK;
+    if (typeof fbq === "function") fbq("track", "InitiateCheckout", { content_name: "ECG Descomplicado", content_ids: ["7877715"], value: 597, currency: "BRL" });
+  }, true);
 
   // ---------- botão da primeira dobra: abaixo do vídeo no celular, ao lado do título na tela larga ----------
   const largo = matchMedia("(min-width: 900px)");

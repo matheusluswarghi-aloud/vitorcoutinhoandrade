@@ -89,6 +89,11 @@ section{padding:76px 0}
 .lista-s li::before{content:"";position:absolute;left:6px;top:29px;width:10px;height:10px;border-radius:50%;background:var(--vermelho);box-shadow:0 0 0 4px rgba(214,58,46,.18)}
 .lista-s li b{color:#EE6A5C;font-weight:700}
 
+/* 3b · depois do curso: a mesma lista das situações, com ponto verde (resultado; o vermelho fica para o problema) */
+.depois{background:var(--fundo3)}
+.lista-s.boa li::before{background:#22A355;box-shadow:0 0 0 4px rgba(34,163,85,.2)}
+.lista-s.boa li b{color:#5FD08A}
+
 /* 3 · o curso por dentro: área de membros */
 .plataforma{margin-top:34px;background:#0A0908;border:1px solid var(--fio);border-radius:8px;overflow:hidden}
 .plataforma .barra-p{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--fio)}
@@ -311,6 +316,19 @@ fbq('track','PageView');
       <div class="setas" data-alvo="t-bonus"><button type="button" data-dir="-1" aria-label="Bônus anterior">←</button><button type="button" data-dir="1" aria-label="Próximo bônus">→</button></div>
     </div>
   </div>
+</div></section>
+
+<!-- 3b · depois do curso (bullets da primeira versão da página; pedido do Matheus em 09/12: só headline e bullets, ponto verde) -->
+<section class="depois"><div class="lado">
+  <div class="estreito">
+    <h2>Como fica o seu plantão <span class="vm nw">depois do curso.</span></h2>
+  </div>
+  <ul class="lista-s boa">
+    <li>O eletro chega e você sabe <b>exatamente por onde começar</b></li>
+    <li>Você <b>para de mandar foto do traçado</b> para alguém confirmar</li>
+    <li>Você <b>pega o eletro que engana</b> antes de cair nele</li>
+    <li>Você <b>para de torcer</b> para o eletro vir normal</li>
+  </ul>
 </div></section>
 
 <!-- 4 · depoimentos (alunos do ECG Descomplicado, prints do WhatsApp mandados pelo Caitto em 13/11; os mesmos da pv-bf26-ecg) -->

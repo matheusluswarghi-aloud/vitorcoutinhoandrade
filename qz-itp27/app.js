@@ -82,7 +82,7 @@
       <h1>${esc(Q.capa.titulo).replace("monitor. ", "monitor.<br>")}</h1>
       <p class="lead">${esc(Q.capa.texto)}</p>
       <button class="bt" id="comecar" type="button">${esc(Q.capa.botao)}</button>
-      <div class="assina-of capa-a"><img src="../itp27/img/vitor-quem.webp" alt="" width="56" height="56"><p>${esc(Q.capa.assinatura)}</p></div>
+      <div class="assina-of capa-a"><img src="../itp27/img/vitor-quem.webp?v=20261216e" alt="" width="56" height="56"><p>${esc(Q.capa.assinatura)}</p></div>
     </div>`, "na-capa");
     $("#comecar").onclick = () => { salvar({ etapa: "capa" }); ir(telas()[0].chave); };
   }
@@ -258,7 +258,7 @@
         <h2>${esc(Q.ponte.titulo)}</h2>
         ${Q.ponte.p.map(x => `<p class="pp">${x}</p>`).join("")}
         <p class="quando">${esc(Q.ponte.quando)}<span class="av">${esc(Q.ponte.quando2)}</span></p>
-        <div class="assina-of"><img src="../itp27/img/vitor-quem.webp" alt="" width="64" height="64"><p><b>Dr. Vitor Coutinho</b>Cardiologista · InCor (USP) · Einstein · 10 anos de emergência</p></div>
+        <div class="assina-of"><img src="../itp27/img/vitor-quem.webp?v=20261216e" alt="" width="64" height="64"><p><b>Dr. Vitor Coutinho</b>Cardiologista · InCor (USP) · Einstein · 10 anos de emergência</p></div>
         ${Q.leva.map(f => `<h3>${esc(f.fase)}</h3><ul>${f.itens.map(x => `<li>${x}</li>`).join("")}</ul>`).join("")}
         <p class="lotes-l">${O.lotes.map(x => `<span class="${x.n === O.atual ? "aceso" : x.n < O.atual ? "esgotado" : ""}">${esc(x.nome)} R$\u00a0${x.preco}</span>`).join(" · ")}</p>
         <p class="valor"><span class="rs">R$</span><span class="n">${L.preco}</span><span class="qual">${esc(lote)} · à vista. ${esc(Q.preco_apoio)}</span></p>

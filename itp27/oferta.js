@@ -1,0 +1,29 @@
+/* Imersão Taquiarritmias na Prática · a variável única de oferta.
+   Virar o lote = mudar só a linha `atual` (1, 2 ou 3) e publicar. Páginas e quiz leem daqui.
+   PROVISÓRIO (16/12): o produto do ingresso ainda não existe na Hotmart (tarefa 22). Enquanto `checkout`
+   tiver "PROVISORIO", o botão não sai da página: mostra o link que seria aberto, já com UTMs e src/sck.
+   Parcela: só preencher depois de conferir o valor no checkout (os juros do parcelado são maiores). */
+window.ITP27 = {
+  atual: 1,
+  lotes: [
+    { n: 1, nome: "1º lote", preco: 97,  checkout: "PROVISORIO-LOTE-1" },
+    { n: 2, nome: "2º lote", preco: 127, checkout: "PROVISORIO-LOTE-2" },
+    { n: 3, nome: "3º lote", preco: 147, checkout: "PROVISORIO-LOTE-3" }
+  ],
+  aluno: { preco: 47, checkout: "PROVISORIO-ALUNO" },   // aluno do ECG Descomplicado; não muda com os lotes
+  parcela: null,          // ex.: { n: 12, valor: "9,74" }, só depois de conferido no checkout
+  // PIXEL: aguardando o agente de Tráfego Pago (ids e eventos). Vazio = nenhum pixel dispara.
+  pixels: [],
+  produto: { nome: "Imersão Taquiarritmias na Prática", id: "" }
+};
+/* Pixel: só no domínio, fora do ?teste=1 e se houver id em `pixels`. */
+(function () {
+  const O = window.ITP27;
+  O.teste = new URLSearchParams(location.search).get("teste") === "1";
+  if (!O.pixels.length || O.teste || !/(^|\.)vitorcoutinhoandrade\.com$/.test(location.hostname)) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  O.pixels.forEach(id => fbq("init", id));
+  fbq("track", "PageView");
+})();

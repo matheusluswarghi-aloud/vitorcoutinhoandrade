@@ -1,0 +1,198 @@
+/* Imersão Taquiarritmias na Prática · identidade "Sala vermelha" (16/12/2026).
+   Dois chãos com os mesmos papéis: a sala (escuro quente, a luz vermelha da sala de emergência) e o papel do eletro
+   (onde ficam os traçados). Fontes: Archivo condensada (o número do monitor e do cardioversor: nome do evento,
+   números, preços) e Schibsted Grotesk (o texto, a mesma das páginas do Vitor). Botão sempre verde.
+   v3 (crítico de design, 16/12): sem chip no botão, lotes em linha de texto, sem palavra colorida em título,
+   papel quadriculado só atrás do traçado, jornada sem linha do tempo, garantia compacta, seções mais curtas. */
+@font-face{font-family:"Archivo Cond";src:url(fontes/Archivo-cond68.woff2) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(fontes/Schibsted-400-800.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{
+  --chao:#120E0D; --chao2:#211917; --chao3:#2B211E; --linha:#3E302C; --borda:#5A4A45;
+  --texto:#F3ECE6; --texto2:#C3B6AE; --texto3:#988A82;
+  --alarme:#F2553C;
+  --verde:#17884A; --verde2:#1FA35B;
+  --papel:#FAF1EC; --tinta:#1A1412; --tinta2:#584943; --grade-f:#F3D9D0; --grade-g:#E9BEB2; --vermelho:#BF2F1D;
+  --cond:"Archivo Cond","Arial Narrow",sans-serif; --sans:"Schibsted Grotesk",system-ui,sans-serif;
+  --lado:24px; --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--chao);color:var(--texto);font:400 18px/1.55 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+b,strong{font-weight:700;color:var(--texto)}
+a{color:inherit}
+.lado{max-width:var(--max);margin:0 auto;padding:0 var(--lado)}
+.col{max-width:620px;margin:0 auto}
+section{padding:52px 0}
+h1,h2,h3{text-wrap:balance}
+h2{font:800 29px/1.12 var(--sans);letter-spacing:-.026em;text-align:center}
+h2 + .sub{font:600 19px/1.35 var(--sans);color:var(--texto2);text-align:center;margin-top:10px;letter-spacing:-.01em;text-wrap:balance}
+.txt{margin-top:18px;text-align:center;color:var(--texto2);text-wrap:pretty}
+.txt + .txt{margin-top:12px}
+.nw{white-space:nowrap}
+.quando .av{display:block;color:var(--texto2);font-weight:500}
+
+/* nome do evento como logotipo em texto */
+.marca{text-align:center;line-height:1}
+.marca .m1{display:block;font:600 15px/1 var(--sans);letter-spacing:.01em;color:var(--texto)}
+.marca .m2{display:block;font:900 clamp(46px,16.4vw,64px)/.88 var(--cond);letter-spacing:-.005em;margin-top:6px;color:var(--texto)}
+.marca .m3{display:block;font:800 clamp(25px,8.7vw,34px)/.95 var(--cond);color:var(--alarme);margin-top:6px}
+
+/* botão */
+.bt{display:flex;align-items:center;justify-content:center;gap:0;white-space:normal;width:100%;max-width:440px;margin:0 auto;min-height:60px;padding:14px 20px;
+  background:var(--verde);color:#fff;text-decoration:none;font:800 19px/1.15 var(--sans);letter-spacing:-.01em;border-radius:4px;text-align:center;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;transition:background .15s}
+.bt:hover{background:var(--verde2)}
+.preco-linha{margin-top:12px;text-align:center;font-size:16px;color:var(--texto2);text-wrap:balance}
+
+/* tira de sincronismo (assinatura) */
+.tira svg{width:100%;height:auto}
+.tira .tr{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+
+/* 1 · primeira dobra */
+.abre{position:relative;padding:8px 0 36px;overflow:hidden;
+  background:radial-gradient(70% 34% at 50% 12%,rgba(176,38,24,.42),transparent 75%),var(--chao)}
+.abre .foto{width:176px;margin:0 auto;aspect-ratio:900/928;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 92%);mask-image:linear-gradient(180deg,#000 58%,transparent 92%)}
+.abre .foto img{width:100%;height:auto}
+.abre .marca{margin-top:-30px;position:relative}
+.abre h1{font:800 23px/1.17 var(--sans);letter-spacing:-.022em;text-align:center;margin:14px auto 0;max-width:560px}
+.abre .sub-h{font-size:16px;line-height:1.45;color:var(--texto2);text-align:center;margin:8px auto 0;max-width:520px;text-wrap:balance}
+.abre .quando{margin:14px auto 0;text-align:center;font:700 16px/1.35 var(--sans);max-width:520px}
+.abre .quando .av{font-size:15px}
+.abre .lastro{margin:10px auto 0;max-width:500px;text-align:center;font-size:15px;line-height:1.4;color:var(--texto2);text-wrap:balance}
+.abre .lastro b{color:var(--texto);font-weight:600}
+.abre .bt{margin-top:16px}
+.abre .sub-h.depois{margin-top:12px;font-size:16px}
+.ja{margin:14px auto 0;padding-top:14px;border-top:1px solid var(--linha);max-width:460px;text-align:center;font-size:15px;line-height:1.45;color:var(--texto2);text-wrap:balance}
+
+/* 2 · problema */
+.problema{background:var(--chao2)}
+.problema h2{max-width:600px;margin:0 auto}
+
+/* 3 · os 4 Ds: o quadriculado do papel só atrás do título e do traçado; texto no papel liso */
+.ds{background:var(--papel);color:var(--tinta);padding-top:0}
+.ds .faixa-papel{padding:48px 0 12px;
+  background-image:linear-gradient(var(--grade-g) 1px,transparent 1px),linear-gradient(90deg,var(--grade-g) 1px,transparent 1px),linear-gradient(var(--grade-f) 1px,transparent 1px),linear-gradient(90deg,var(--grade-f) 1px,transparent 1px);
+  background-size:40px 40px,40px 40px,8px 8px,8px 8px;background-position:center top;border-bottom:1px solid var(--grade-g)}
+.ds h2 + .sub{color:var(--vermelho)}
+.ds .tira{margin:26px auto 0;max-width:560px}
+.ds b,.ds strong{color:var(--tinta)}
+.ds .intro{color:var(--tinta2);margin-top:28px}
+.ds ol{list-style:none;margin:18px auto 0;max-width:560px;border-top:1px solid var(--grade-g)}
+.ds li{display:grid;grid-template-columns:40px 1fr;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--grade-g)}
+.ds li .n{font:900 40px/.9 var(--cond);color:var(--vermelho);grid-row:span 2}
+.ds li h3{font:800 20px/1.2 var(--sans);letter-spacing:-.015em}
+.ds li p{font-size:17px;line-height:1.5;color:var(--tinta2)}
+.ds .fecho{margin:22px auto 0;max-width:560px;text-align:center}
+.ds .fecho p{color:var(--tinta2)}
+.ds .fecho p + p{margin-top:10px}
+
+/* 4 · o dia ao vivo */
+.dia{background:var(--chao2)}
+.dia .quando{text-align:center;margin-top:14px;font-weight:700}
+.caso{margin:26px auto 0;max-width:640px}
+.caso .tela{background:#fffaf8;border-radius:4px;padding:10px 0 6px;overflow:hidden}
+.caso .tela svg{width:100%;height:auto}
+.caso .leg{font-size:15px;color:var(--texto2);text-align:center;margin-top:10px}
+.dia .maca{margin:18px auto 0;text-align:center;font:800 23px/1.2 var(--sans);letter-spacing:-.02em;text-wrap:balance}
+
+/* 5 · jornada: três blocos de texto, sem linha do tempo */
+.fases{margin:22px auto 0;max-width:600px}
+.fase{padding:20px 0;border-top:1px solid var(--linha)}
+.fase:last-child{border-bottom:1px solid var(--linha)}
+.fase h3{font:900 25px/1 var(--cond);letter-spacing:.005em;color:var(--alarme);text-align:center}
+.fase ul{list-style:none;margin-top:10px}
+.fase li{padding:6px 0;color:var(--texto2);font-size:16px;line-height:1.5}
+.fase li b{color:var(--texto)}
+.fase .so-txt{margin-top:10px;color:var(--texto2);font-size:16px;text-align:center}
+.fase .sai{margin-top:8px;font-size:16px;font-weight:700;color:var(--texto);text-align:center}
+
+/* 6 · prova (papel liso) */
+.prova{background:var(--papel);color:var(--tinta)}
+.prova .txt{color:var(--tinta2)}
+.citas{margin:22px auto 0;max-width:600px}
+.cita{padding:18px 0;border-top:1px solid var(--grade-g);text-align:center}
+.cita:last-child{border-bottom:1px solid var(--grade-g)}
+.cita p{font:700 19px/1.35 var(--sans);letter-spacing:-.012em;color:var(--tinta);text-wrap:balance}
+.cita p::before{content:"“"}.cita p::after{content:"”"}
+.cita span{display:block;margin-top:6px;font-size:14px;color:var(--tinta2)}
+
+/* 7 · preço */
+.preco .leva{margin:22px auto 0;max-width:500px;list-style:none;border-top:1px solid var(--linha)}
+.preco .leva li{padding:10px 0 10px 22px;border-bottom:1px solid var(--linha);position:relative;font-size:16px;color:var(--texto)}
+.preco .leva li::before{content:"";position:absolute;left:2px;top:21px;width:10px;height:2px;background:var(--alarme)}
+.lotes-l{margin:24px auto 0;text-align:center;font-size:16px;color:var(--texto3);line-height:1.6}
+.lotes-l span{white-space:nowrap}
+.lotes-l .aceso,.lotes-l .eu{color:var(--texto);font-weight:700;border-bottom:2px solid var(--alarme)}
+.lotes-l .esgotado{text-decoration:line-through}
+.lotes-l s{color:var(--texto3)}
+.preco .valor{text-align:center;margin-top:14px}
+.preco .valor .rs{font:900 22px/1 var(--cond);vertical-align:top;position:relative;top:10px;margin-right:4px}
+.preco .valor .n{font:900 88px/.9 var(--cond);letter-spacing:-.01em}
+.preco .valor .qual{display:block;font:600 16px/1.3 var(--sans);color:var(--texto2);margin-top:6px}
+.preco .cheio{text-align:center;color:var(--texto);margin:8px auto 18px;font-size:16px;font-weight:600}
+.preco .sobe{margin:14px auto 0;text-align:center;font-size:16px;color:var(--texto2);max-width:440px}
+.preco .cobro{margin-top:36px;padding-top:28px;border-top:1px solid var(--linha)}
+.preco .cobro h3{font:800 22px/1.2 var(--sans);letter-spacing:-.02em;text-align:center}
+.preco .cobro .txt{margin-top:10px}
+
+/* 8 · quem é */
+.vitor{background:var(--chao2)}
+.vitor .grade{display:grid;gap:18px;align-items:center;max-width:900px;margin:0 auto}
+.vitor .ft{width:min(240px,70%);margin:0 auto;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 98%);mask-image:linear-gradient(180deg,#000 70%,transparent 98%)}
+.vitor .ft img{width:100%;height:auto}
+
+/* 9 · garantia e perguntas */
+.garantia{text-align:center;padding-bottom:30px;border-bottom:1px solid var(--linha)}
+.garantia .g7{font:900 26px/1 var(--cond);color:var(--alarme)}
+.garantia h2{margin-top:10px}
+.h-perg{font:800 22px/1.2 var(--sans);text-align:center;margin-top:30px;letter-spacing:-.02em}
+.perguntas .lista{margin:14px auto 0;max-width:640px;border-top:1px solid var(--linha)}
+.perguntas details{border-bottom:1px solid var(--linha)}
+.perguntas summary{list-style:none;cursor:pointer;padding:16px 34px 16px 0;font:700 17px/1.35 var(--sans);position:relative;-webkit-tap-highlight-color:transparent}
+.perguntas summary::-webkit-details-marker{display:none}
+.perguntas summary::after{content:"+";position:absolute;right:4px;top:12px;font:600 26px/1 var(--sans);color:var(--alarme)}
+.perguntas details[open] summary::after{content:"–"}
+.perguntas details p{padding:0 0 16px;color:var(--texto2);font-size:16px}
+
+/* chamada final */
+.final{text-align:center;background:radial-gradient(80% 50% at 50% 0%,rgba(176,38,24,.3),transparent 70%),var(--chao)}
+.final .quando{margin:20px 0 18px;font-weight:700}
+/* rodapé */
+footer{padding:30px var(--lado) 110px;text-align:center;font-size:13px;color:var(--texto3);border-top:1px solid var(--linha)}
+/* barra fixa */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(18,14,13,.96);border-top:1px solid var(--linha);padding:10px var(--lado) calc(10px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:12px;justify-content:center;transform:translateY(110%);transition:transform .25s}
+.barra.on{transform:none}
+.barra .pr{font-size:13px;line-height:1.2;color:var(--texto2);white-space:nowrap}
+.barra .pr b{display:block;font:900 24px/1 var(--cond);color:var(--texto)}
+.barra .bt{min-height:50px;font-size:16px;max-width:260px;margin:0;white-space:nowrap;padding:12px 16px}
+/* aviso do checkout provisório */
+#aviso-prov{position:fixed;left:12px;right:12px;bottom:84px;z-index:30;background:#FAF1EC;color:#1A1412;padding:14px 16px;border-radius:4px;font-size:14px;line-height:1.4;
+  box-shadow:0 8px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s;word-break:break-all}
+#aviso-prov.on{opacity:1}
+#aviso-prov b{word-break:normal}
+#aviso-prov code{font-size:12px;color:#5A4B45}
+/* aluno */
+.aluno-bloco{background:var(--chao2)}
+.aluno-bloco .bt{margin-top:22px}
+
+@media (min-width:760px){
+  :root{--lado:40px}
+  section{padding:88px 0}
+  h2{font-size:40px}
+  h2 + .sub{font-size:22px}
+  .marca .m1{font-size:18px}.marca .m2{font-size:104px}.marca .m3{font-size:54px}
+  .abre{padding:56px 0 72px;background:radial-gradient(50% 60% at 72% 30%,rgba(176,38,24,.42),transparent 75%),var(--chao)}
+  .abre .lado{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+  .abre .foto{width:100%;max-width:460px;order:2}
+  .abre .txt-abre{order:1}
+  .abre .marca{margin-top:0}
+  .abre h1{font-size:30px}
+  .ds .faixa-papel{padding-top:80px}
+  .vitor .grade{grid-template-columns:.7fr 1.3fr}
+  .vitor h2,.vitor .txt{text-align:left}
+  .barra .bt{max-width:320px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.barra{transition:none}}

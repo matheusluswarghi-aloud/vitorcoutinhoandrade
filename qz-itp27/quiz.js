@@ -7,10 +7,10 @@ window.QUIZ = {
   VERSAO: "2026-12-16b",
   nome: "Onde você trava na taquiarritmia",
   capa: {
-    titulo: "Taquicardia no monitor. Qual é o seu primeiro passo?",
+    titulo: "Taquicardia no monitor. Qual é o seu primeiro passo?",
     texto: "4 pacientes, um eletro cada. Em 3 minutos você descobre em que passo da conduta trava e se a sua segurança bate com as suas decisões.",
     botao: "Começar",
-    assinatura: "Dr. Vitor Coutinho · cardiologista · InCor (USP) · 10 anos de emergência"
+    assinatura: "Dr. Vitor Coutinho · cardiologista · InCor (USP) · 10 anos de emergência"
   },
   telas: [
     { chave: "profissao", tipo: "escolha", titulo: "Antes de começar: você é…", opcoes: [
@@ -82,7 +82,7 @@ window.QUIZ = {
       texto: "Na próxima tela: o seu perfil, o passo em que você trava e a resposta comentada de cada um dos 4 casos.",
       email_obrigatorio: false,
       botao: "Ver meu resultado",
-      aviso: "Ao continuar, você aceita receber mensagens do Dr. Vitor Coutinho no WhatsApp e no e-mail sobre a Imersão Taquiarritmias na Prática. Você pode pedir para sair a qualquer momento. Seus dados não são repassados a ninguém." }
+      aviso: "Ao continuar, você aceita receber mensagens do Dr. Vitor Coutinho no WhatsApp e no e‑mail sobre a Imersão Taquiarritmias na Prática. Você pode pedir para sair a qualquer momento. Seus dados não são repassados a ninguém." }
   ],
   /* perfil: segurança alta = média das réguas ≥ 6 · decisão alta = 3 ou 4 acertos */
   perfis: {
@@ -112,7 +112,7 @@ window.QUIZ = {
       "Eu coloco o paciente na tela, com o eletro, e você me manda a sua conduta antes de eu mostrar a minha. Caso atrás de caso, pelos 4 Ds, até a medicação e a cardioversão.",
       "Se errar, ótimo: ali não tem ninguém na maca."
     ],
-    quando: "Sábado, 30 de janeiro · 9h às 13h (horário de Brasília)",
+    quando: "Sábado, 30 de janeiro · 9h às 13h (horário de Brasília)",
     quando2: "Um dia ao vivo e online"
   },
   leva: [
@@ -129,13 +129,13 @@ window.QUIZ = {
       "Preparação para a Imersão, na véspera"] },
     { fase: "No sábado", itens: ["O dia ao vivo comigo"] }
   ],
-  preco_apoio: "Menos do que duas horas de plantão.",
+  preco_apoio: "Menos do que duas horas de plantão.",
   preco_sobe: "Conforme os ingressos vão saindo, o lote vira e o preço sobe.",
   garantia: "<b>7 dias de garantia.</b> Assiste ao que já está liberado, entra no grupo VIP e sente como é. Se não for pra você, é só pedir que eu devolvo todo o seu dinheiro.",
   perguntas: [
     ["E se eu tenho dificuldade com ECG?", "Vem do mesmo jeito. A Aula 1 da semana do evento é pra isso, e no sábado eu vou do traçado até a conduta."],
     ["E se eu tiver plantão no sábado?", "Se der, troca. São 4 horas, das 9h às 13h, e a Imersão foi feita pra ser vivida ao vivo: você manda a conduta e eu respondo na hora."],
-    ["Como recebo o acesso?", "No e-mail e no WhatsApp que você colocou no checkout, logo depois da compra."],
+    ["Como recebo o acesso?", "No e‑mail e no WhatsApp que você colocou no checkout, logo depois da compra."],
     ["Sou estudante, posso?", "Pode. É para médicos e estudantes de medicina."]
   ]
 };

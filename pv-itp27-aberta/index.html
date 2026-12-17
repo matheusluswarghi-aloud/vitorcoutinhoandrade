@@ -265,9 +265,10 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
   box-shadow:0 calc(14*var(--u)) calc(40*var(--u)) rgba(0,0,0,.55);display:flex;align-items:center;justify-content:space-between;gap:calc(12*var(--u));transform:translateY(calc(100% + calc(40*var(--u))));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .barra.on{transform:none}
 .barra .pr{min-width:0;font-size:calc(13*var(--u));line-height:1.2;color:var(--texto2)}
-.barra .pr b{display:block;font:900 calc(20*var(--u))/1.05 var(--cond);text-transform:uppercase;color:var(--alarme);margin-top:calc(3*var(--u));white-space:nowrap}
+.barra .pr b{display:block;font:700 calc(15.5*var(--u))/1.3 var(--sans);color:var(--texto);margin-top:calc(3*var(--u));white-space:nowrap}
 .barra .bt{width:auto;min-height:calc(48*var(--u));padding:calc(12*var(--u)) calc(16*var(--u));font-size:calc(15.5*var(--u));white-space:nowrap;flex:none}
-@media (max-width:379px){.barra{padding-left:calc(14*var(--u));gap:calc(10*var(--u))}.barra .pr b{font-size:calc(18*var(--u))}.barra .bt{padding:calc(12*var(--u)) calc(13*var(--u));font-size:calc(15*var(--u))}}
+@media (max-width:429px){.barra .lg{display:none}}
+@media (max-width:379px){.barra{padding-left:calc(14*var(--u));gap:calc(10*var(--u))}.barra .vivo{display:none}.barra .bt{padding:calc(12*var(--u)) calc(13*var(--u));font-size:calc(15*var(--u))}}
 #aviso-prov{position:fixed;left:calc(12*var(--u));right:calc(12*var(--u));bottom:calc(104*var(--u));z-index:30;background:#FAF1EC;color:#1A1412;padding:calc(14*var(--u)) calc(16*var(--u));border-radius:calc(6*var(--u));font-size:calc(14*var(--u));line-height:1.4;
   box-shadow:0 calc(8*var(--u)) calc(30*var(--u)) rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s;word-break:break-all}
 #aviso-prov.on{opacity:1}
@@ -370,9 +371,11 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
   .conta{gap:calc(5*var(--u))}
   .conta b{font-size:calc(21*var(--u))}
   .marca .m2{font-size:calc(21*var(--u))}
-  .dobra{padding-top:0;overflow:hidden}
-  .dobra .grade{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:end;min-height:calc(100vh - var(--topo) - calc(48*var(--u)));max-height:calc(860*var(--u))}
-  .dobra .texto{padding:calc(48*var(--u)) 0 calc(40*var(--u));position:relative;z-index:2;max-width:calc(640*var(--u))}
+  .dobra{padding-top:0;overflow:hidden;display:flex;flex-direction:column;height:calc(100vh - var(--topo) - 1px)}
+  .dobra>.lado{flex:1;min-height:0;width:100%}
+  .dobra .grade{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);height:100%}
+  .dobra .texto{padding:calc(32*var(--u)) 0;align-self:center;position:relative;z-index:2;max-width:calc(640*var(--u))}
+  .dobra .faixa{flex:none}
   .dobra .ing{max-width:calc(560*var(--u))}
   .foto-d{display:block;position:relative;align-self:stretch;margin-right:calc(var(--lado)*-1)}
   .foto-d .tr-fundo{position:absolute;left:2%;right:-12%;top:34%;opacity:.5}
@@ -396,7 +399,8 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
 }
 
 @media (min-width:760px){:root{--u:clamp(1px,min(calc(100vw / 1300),calc(100vh / 756)),1.6px)}}
-.mon{height:calc(40*var(--u));margin-top:calc(6*var(--u))}</style>
+.mon{height:calc(40*var(--u));margin-top:calc(6*var(--u))}
+@media (min-width:760px){.dobra{--u:clamp(.7px,min(calc(100vw / 1300),calc((100vh - var(--topo) - 1px) / 820)),1.6px)}}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-cadeado" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7.5" rx="1.6" fill="currentColor"/><path d="M5.2 7V5.2a2.8 2.8 0 0 1 5.6 0V7" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol><symbol id="i-agenda" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4" width="15" height="13.5" rx="2"/><path d="M2.5 8.5h15M6.5 2v4M13.5 2v4"/></symbol></svg>
@@ -629,7 +633,7 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
 </div></section>
 </main>
 <footer>Instituto VC de Ensino Médico LTDA · <span class="nw">CNPJ 62.218.072/0001&#8209;67</span> · Ubá/MG</footer>
-<div class="barra" id="barra" aria-hidden="true"><div class="pr">Ingresso da Imersão<b>O <span data-o="lote">1º lote</span><br>está acabando</b></div><a class="bt vai" href="#bilhete" tabindex="-1">Garantir ingresso</a></div>
+<div class="barra" id="barra" aria-hidden="true"><div class="pr">Ingresso da Imersão<b><i class="vivo" aria-hidden="true"></i><span class="lg">O </span><span data-o="lote">1º lote</span><span class="lg"> está</span> acabando</b></div><a class="bt vai" href="#bilhete" tabindex="-1">Garantir ingresso</a></div>
 <script src="../itp27/paginas.js?v=20261217e"></script>
 <script>(function(){
   // linha de monitor: batida da TPSV do gerador, espaçada; desenha com rastro apagando

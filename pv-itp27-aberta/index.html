@@ -348,8 +348,8 @@ h2 mark{background:linear-gradient(var(--alarme),var(--alarme)) no-repeat 0 0/10
 /* celular: tudo que é título fica centralizado (17/12, Matheus) */
 @media (max-width:759px){
   :root{--lado:calc(12*var(--u))}
-  h1{text-wrap:pretty}
-  .sub{text-wrap:wrap}
+  h1{font-size:min(calc(34*var(--u)),calc((100vw - calc(24*var(--u))) / 11.6));text-wrap:wrap}
+  .sub{text-wrap:balance}
   .precos{flex-wrap:nowrap;align-items:flex-start}
   .agora{flex-wrap:wrap;gap:0}
   .agora .q{width:100%;margin-top:calc(16*var(--u));font-size:calc(13*var(--u))}
@@ -362,8 +362,8 @@ h2 mark{background:linear-gradient(var(--alarme),var(--alarme)) no-repeat 0 0/10
   .prog .bt.curto{display:flex;width:100%}
 }
 /* telas maiores */
-@media (min-width:380px){h1{font-size:calc(35*var(--u))}}
-@media (max-width:379px){h1{font-size:calc(30*var(--u))}.dobra .dsub{font-size:calc(15*var(--u));line-height:1.5}.dobra .ing{margin-top:calc(16*var(--u))}.ing .leva{gap:calc(7*var(--u))}.topo .lado{gap:calc(8*var(--u))}.marca .m2{font-size:calc(17*var(--u))}.conta{gap:calc(3*var(--u))}.conta div{width:calc(34*var(--u))}.conta b{font-size:calc(17*var(--u))}.conta-r{font-size:calc(10*var(--u))}}
+@media (min-width:760px){.q{display:none}}
+@media (max-width:379px){.dobra .dsub{font-size:calc(15*var(--u));line-height:1.5}.dobra .ing{margin-top:calc(16*var(--u))}.ing .leva{gap:calc(7*var(--u))}.topo .lado{gap:calc(8*var(--u))}.marca .m2{font-size:calc(17*var(--u))}.conta{gap:calc(3*var(--u))}.conta div{width:calc(34*var(--u))}.conta b{font-size:calc(17*var(--u))}.conta-r{font-size:calc(10*var(--u))}}
 @media (min-width:760px){
   :root{--lado:calc(32*var(--u));--topo:calc(68*var(--u))}
   h1{font-size:calc(46*var(--u));line-height:1.05}
@@ -427,7 +427,7 @@ h2 mark{background:linear-gradient(var(--alarme),var(--alarme)) no-repeat 0 0/10
 <section class="dobra"><div class="luz" aria-hidden="true"></div><div class="lado"><div class="grade">
   <div class="texto">
     <!-- H1 e subtítulo escolhidos pelo Matheus em 17/12 (opção 4 e subtítulo da 6 do Copywriter) -->
-    <h1>Seja <em>o médico que o plantão chama</em> quando chega o paciente <span>taquicárdico.</span></h1>
+    <h1>Seja <em>o médico<br class="q"> que o plantão chama</em><br class="q"> quando chega<br class="q"> o paciente <span>taquicárdico.</span></h1>
     <p class="sub dsub">Na <b>Imersão Taquiarritmias na Prática</b>, você aprende a conduzir a taquiarritmia do eletro à cardioversão, mesmo que hoje tenha dificuldade com ECG.</p>
     <div class="ing">
       <div class="l1"><span>Seu ingresso</span><b>Imersão Taquiarritmias na Prática</b></div>

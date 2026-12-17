@@ -1,0 +1,73 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Linha dos títulos · teste</title><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Archivo Cond";src:url(../../itp27/fontes/Archivo-cond68.woff2) format("woff2");font-weight:600 900}
+@font-face{font-family:"Schibsted Grotesk";src:url(../../itp27/fontes/Schibsted-400-800.woff2) format("woff2");font-weight:400 800}
+:root{--chao:#120E0D;--chao2:#1B1513;--linha:#3A2D29;--texto:#F3ECE6;--texto2:#C3B6AE;--texto3:#988A82;--alarme:#F2553C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--chao);color:var(--texto);font:400 16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;padding:28px 16px 80px;max-width:760px;margin:0 auto}
+.intro{color:var(--texto2);font-size:15px}
+.op{padding:44px 0 40px;border-bottom:1px solid var(--linha)}
+.op .nome{font:700 15px/1.3 "Schibsted Grotesk";color:var(--alarme)}
+.op .desc{font-size:14px;color:var(--texto3);margin-top:2px}
+h2{margin-top:22px;font:900 36px/.98 "Archivo Cond","Arial Narrow",sans-serif;text-transform:uppercase;text-wrap:balance}
+h2 mark{background:var(--alarme);color:var(--chao);padding:0 .1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sub{margin-top:14px;color:var(--texto2);font-size:17px;line-height:1.55}
+@media(min-width:760px){h2{font-size:56px}}
+/* linha: uma camada parada e uma camada clara que só aparece dentro da janela de luz */
+.ln{display:block;position:relative;height:30px;margin-top:10px;overflow-x:clip}
+.ln svg{position:absolute;left:0;top:0;height:30px;overflow:visible}
+.ln path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.ln .p0{stroke:url(#gr);stroke-width:2;filter:drop-shadow(0 0 6px rgba(242,85,60,.6))}
+.ln .p1{stroke:#fff;stroke-width:2.4;filter:drop-shadow(0 0 3px #F2553C) drop-shadow(0 0 9px #F2553C)}
+.fa{position:absolute;top:calc(var(--B) + 20px);left:50%;width:90px;height:8px;margin-left:-45px;border-radius:8px;background:radial-gradient(closest-side,#fff,rgba(242,85,60,.6),transparent)}
+.ln .jan{position:absolute;left:0;top:-24px;bottom:-24px;width:var(--J,160px);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 75%,transparent);mask-image:linear-gradient(90deg,transparent,#000 75%,transparent);animation:jan 3.6s ease-in-out infinite}
+.ln .jan>span{position:absolute;left:0;top:24px;bottom:0;animation:con 3.6s ease-in-out infinite}
+@keyframes jan{0%{transform:translateX(calc(var(--J,160px)*-1));opacity:0}15%{opacity:1}70%{opacity:1}100%{transform:translateX(var(--W));opacity:0}}
+@keyframes con{0%{transform:translateX(var(--J,160px))}100%{transform:translateX(calc(var(--W)*-1))}}
+.fade{}
+/* D: o pulso corre (a batida anda junto com a luz) */
+.ln .run{position:absolute;left:0;top:0;bottom:0;width:120px;animation:run 3.6s ease-in-out infinite}
+@keyframes run{0%{transform:translateX(-120px);opacity:0}15%{opacity:1}75%{opacity:1}100%{transform:translateX(var(--W));opacity:0}}
+/* E: linha antiga, de referência */
+.velha{display:block;position:relative;height:2px;margin-top:18px;border-radius:2px;background:linear-gradient(90deg,var(--alarme),rgba(242,85,60,.35) 60%,transparent);box-shadow:0 0 18px 2px rgba(242,85,60,.55);overflow-x:clip}
+.velha b{position:absolute;inset:0;animation:fa 3.6s ease-in-out infinite}
+.velha b::after{content:"";position:absolute;left:-45px;top:-3px;width:90px;height:8px;border-radius:8px;background:radial-gradient(closest-side,#fff,rgba(242,85,60,.6),transparent)}
+@keyframes fa{0%{transform:translateX(-40px);opacity:0}15%{opacity:1}70%{opacity:1}100%{transform:translateX(100%);opacity:0}}
+/* brilho de fundo da linha, como a antiga */
+.gl{filter:drop-shadow(0 0 6px rgba(242,85,60,.45))}
+</style></head><body>
+<p class="intro">Cinco jeitos da linha embaixo dos títulos. Os quatro primeiros são a linha de antes, com o mesmo brilho e a mesma luz passando, mais uma batida de eletro (da TPSV do nosso gerador). O E é a linha de antes, sem eletro, pra comparar.</p>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" gradientUnits="userSpaceOnUse" x1="0" x2="358" y1="0" y2="0"><stop offset="0" stop-color="#F2553C"/><stop offset=".6" stop-color="#F2553C" stop-opacity=".45"/><stop offset="1" stop-color="#F2553C" stop-opacity="0"/></linearGradient></defs></svg>
+<section class="op"><p class="nome">A · Uma batida no começo</p><p class="desc">A linha de antes com uma batida perto do começo. A luz passa e a batida acende.</p>
+<h2>Isso já aconteceu <mark>no seu plantão?</mark></h2><i class="ln" data-v="A" aria-hidden="true"></i>
+<p class="sub">Se pelo menos duas destas frases já aconteceram com você, a Imersão foi feita pra você.</p></section>
+<section class="op"><p class="nome">B · A batida no fim</p><p class="desc">A linha corre reta e termina numa batida. A luz chega e a batida acende, como o monitor batendo.</p>
+<h2>Isso já aconteceu <mark>no seu plantão?</mark></h2><i class="ln" data-v="B" aria-hidden="true"></i>
+<p class="sub">Se pelo menos duas destas frases já aconteceram com você, a Imersão foi feita pra você.</p></section>
+<section class="op"><p class="nome">C · Batida no meio, linha que some nas pontas</p><p class="desc">Uma batida só, no meio, com a linha sumindo dos dois lados.</p>
+<h2>Isso já aconteceu <mark>no seu plantão?</mark></h2><i class="ln" data-v="C" aria-hidden="true"></i>
+<p class="sub">Se pelo menos duas destas frases já aconteceram com você, a Imersão foi feita pra você.</p></section>
+<section class="op"><p class="nome">D · A batida corre junto com a luz</p><p class="desc">A linha fica reta. A batida só aparece onde a luz está, e anda com ela.</p>
+<h2>Isso já aconteceu <mark>no seu plantão?</mark></h2><i class="ln" data-v="D" aria-hidden="true"></i>
+<p class="sub">Se pelo menos duas destas frases já aconteceram com você, a Imersão foi feita pra você.</p></section>
+<section class="op"><p class="nome">E · A linha de antes</p><p class="desc">Sem eletro: a linha com a faísca, que já estava na v2.</p>
+<h2>Isso já aconteceu <mark>no seu plantão?</mark></h2><i class="velha" aria-hidden="true"><b></b></i>
+<p class="sub">Se pelo menos duas destas frases já aconteceram com você, a Imersão foi feita pra você.</p></section>
+<script>
+var B=[[-19.8, -0.22], [-19.35, 0.4], [-18.9, 0.87], [-18.45, 0.73], [-18.15, 1.81], [-17.7, 1.79], [-17.1, 1.6], [-16.8, 1.56], [-16.35, 1.18], [-15.75, 1.67], [-15.3, 1.68], [-14.85, 1.68], [-14.4, 2.04], [-14.1, 2.04], [-13.5, 1.73], [-13.05, 1.32], [-12.75, 1.92], [-12.15, 1.15], [-11.7, 1.46], [-11.25, 1.87], [-10.8, 1.72], [-10.35, 1.4], [-9.9, 1.4], [-9.6, 1.38], [-9.0, 1.15], [-8.7, 1.17], [-8.1, 1.16], [-7.65, 1.76], [-7.2, 2.05], [-6.75, 1.57], [-6.45, 2.12], [-5.85, 1.92], [-5.4, 1.87], [-4.95, 1.82], [-4.5, 1.13], [-4.05, 0.73], [-3.6, -0.32], [-3.15, -3.34], [-2.7, -9.32], [-2.25, -17.48], [-1.8, -28.49], [-1.35, -39.87], [-0.9, -51.53], [-0.45, -59.86], [0.0, -63.25], [0.45, -57.93], [0.9, -47.85], [1.35, -35.2], [1.8, -24.05], [2.25, -13.84], [2.7, -5.22], [3.15, 0.45], [3.6, 3.6], [4.05, 4.96], [4.5, 4.88], [4.95, 4.19], [5.4, 4.82], [5.85, 5.03], [6.3, 5.63], [6.75, 5.89], [7.2, 6.12], [7.5, 5.83], [8.1, 5.45], [8.55, 4.13], [8.85, 3.41], [9.45, 2.8], [9.9, 2.0], [10.35, 1.52], [10.8, 0.64], [11.25, 0.19], [11.7, -0.34], [12.15, -0.88], [12.6, -0.8], [12.9, -1.49], [13.5, -1.49], [13.95, -2.16], [14.25, -2.13], [14.85, -2.05], [15.3, -2.58], [15.75, -3.82], [16.2, -4.43], [16.5, -4.85], [16.95, -5.27], [17.4, -5.93], [17.85, -6.06], [18.45, -6.62], [18.9, -7.23], [19.35, -7.99], [19.8, -8.25], [20.25, -8.73], [20.7, -9.26], [21.15, -9.4], [21.6, -9.33], [22.05, -9.44], [22.5, -10.18], [22.95, -10.56], [23.4, -10.47], [23.85, -10.46], [24.3, -9.96], [24.75, -10.14], [25.2, -9.22], [25.65, -8.95], [26.1, -7.76], [26.55, -7.48], [27.0, -6.84], [27.45, -5.68], [27.9, -4.62], [28.35, -4.31], [28.8, -3.48], [29.25, -2.21], [29.55, -1.51]],ns="http://www.w3.org/2000/svg",H=30,BASE=23,SX=.62,SY=.3;document.documentElement.style.setProperty("--B",BASE+"px");
+function bat(x0){return B.map(function(p){return (x0+p[0]*SX).toFixed(1)+" "+(BASE+p[1]*SY).toFixed(1);});}
+function linha(W,xs){ // linha reta com batidas nas posições xs (em px)
+  var d=["M0 "+BASE];xs.forEach(function(x){d.push("L"+(x+B[0][0]*SX).toFixed(1)+" "+BASE);d=d.concat(bat(x).map(function(s,i){return (i?"":"L")+s;}));});d.push("L"+W+" "+BASE);return d.join(" ");}
+function svg(W,d,cls,ex){return '<svg xmlns="'+ns+'" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"'+(ex||"")+'><path class="'+cls+'" d="'+d+'"/></svg>';}
+function monta(){document.querySelectorAll(".ln").forEach(function(el){
+  var W=el.clientWidth,v=el.dataset.v,d,h="";el.style.setProperty("--W",W+"px");
+  if(v==="A"){d=linha(W,[Math.round(W*.16)]);el.classList.add("fade");}
+  if(v==="B"){var Wb=Math.min(W,Math.round(W*.62));d=linha(Wb+20,[Wb-18]);el.style.setProperty("--W",(Wb-40)+"px");}
+  if(v==="C"){d=linha(W,[Math.round(W*.5)]);el.style.cssText+=";-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)";}
+  if(v==="D"){el.classList.add("fade");
+    el.innerHTML=svg(W,"M0 "+BASE+" L"+W+" "+BASE,"p0")+'<span class="run">'+svg(120,linha(120,[48]),"p1",' style="-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%,#000 65%,transparent);mask-image:linear-gradient(90deg,transparent,#000 35%,#000 65%,transparent)"')+'</span>';return;}
+  el.innerHTML=svg(W,d,"p0")+'<span class="jan"><span>'+svg(W,d,"p1")+'</span><i class="fa"></i></span>';
+});}
+monta();addEventListener("resize",monta);
+</script></body></html>

@@ -347,6 +347,9 @@ h2 mark{background:linear-gradient(var(--alarme),var(--alarme)) no-repeat 0 0/10
 
 /* celular: tudo que é título fica centralizado (17/12, Matheus) */
 @media (max-width:759px){
+  :root{--lado:calc(12*var(--u))}
+  h1{text-wrap:pretty}
+  .sub{text-wrap:wrap}
   .precos{flex-wrap:nowrap;align-items:flex-start}
   .agora{flex-wrap:wrap;gap:0}
   .agora .q{width:100%;margin-top:calc(16*var(--u));font-size:calc(13*var(--u))}

@@ -36,9 +36,24 @@ h2 mark{background:var(--alarme);color:var(--chao);padding:0 .1em;box-decoration
 @keyframes fa{0%{transform:translateX(-40px);opacity:0}15%{opacity:1}70%{opacity:1}100%{transform:translateX(100%);opacity:0}}
 /* brilho de fundo da linha, como a antiga */
 .gl{filter:drop-shadow(0 0 6px rgba(242,85,60,.45))}
+/* linha de monitor: desenha da esquerda pra direita com rastro apagando */
+.mon{display:block;position:relative;height:40px;margin-top:6px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
+.mon svg{position:absolute;left:0;top:0;height:40px;overflow:visible}
+.mon path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.mon .cauda,.mon .ponta{position:absolute;left:0;top:0;height:40px;overflow:hidden;will-change:transform}
+.mon .cauda>span,.mon .ponta>span{position:absolute;left:0;top:0;height:40px;will-change:transform}
+.mon .cauda{-webkit-mask-image:linear-gradient(90deg,transparent,#000 92%);mask-image:linear-gradient(90deg,transparent,#000 92%)}
+.mon .ponta{-webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000)}
+.mon .cauda path{stroke:#F2553C;stroke-width:2;filter:drop-shadow(0 0 4px rgba(242,85,60,.75))}
+.mon .ponta path{stroke:#FFE9E2;stroke-width:2.2}
+.mon .cab{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px rgba(242,85,60,.95),0 0 16px 5px rgba(242,85,60,.5);will-change:transform;opacity:0}
+.mon .fixo path{stroke:rgba(242,85,60,.55);stroke-width:1.8}
 </style></head><body>
-<p class="intro">Cinco jeitos da linha embaixo dos títulos. Os quatro primeiros são a linha de antes, com o mesmo brilho e a mesma luz passando, mais uma batida de eletro (da TPSV do nosso gerador). O E é a linha de antes, sem eletro, pra comparar.</p>
+<p class="intro">Jeitos da linha embaixo dos títulos. O M é o monitor com rastro: o traçado vai sendo desenhado e o que ficou pra trás vai apagando. Do A ao D, a linha de antes com uma batida de eletro. O E é a linha de antes pura. A batida é a da TPSV do nosso gerador.</p>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" gradientUnits="userSpaceOnUse" x1="0" x2="358" y1="0" y2="0"><stop offset="0" stop-color="#F2553C"/><stop offset=".6" stop-color="#F2553C" stop-opacity=".45"/><stop offset="1" stop-color="#F2553C" stop-opacity="0"/></linearGradient></defs></svg>
+<section class="op"><p class="nome">M · Monitor com rastro</p><p class="desc">O traçado vai sendo desenhado, sobe e desce em cada batida, e o que ficou pra trás vai apagando.</p>
+<h2>Isso já aconteceu <mark>no seu plantão?</mark></h2><i class="mon" aria-hidden="true"></i>
+<p class="sub">Se pelo menos duas destas frases já aconteceram com você, a Imersão foi feita pra você.</p></section>
 <section class="op"><p class="nome">A · Uma batida no começo</p><p class="desc">A linha de antes com uma batida perto do começo. A luz passa e a batida acende.</p>
 <h2>Isso já aconteceu <mark>no seu plantão?</mark></h2><i class="ln" data-v="A" aria-hidden="true"></i>
 <p class="sub">Se pelo menos duas destas frases já aconteceram com você, a Imersão foi feita pra você.</p></section>
@@ -70,4 +85,33 @@ function monta(){document.querySelectorAll(".ln").forEach(function(el){
   el.innerHTML=svg(W,d,"p0")+'<span class="jan"><span>'+svg(W,d,"p1")+'</span><i class="fa"></i></span>';
 });}
 monta();addEventListener("resize",monta);
-</script></body></html>
+</script><script>(function(){
+  // linha de monitor: batida da TPSV do gerador, espaçada; desenha com rastro apagando
+  var B=[[-19.8, -0.22], [-19.35, 0.4], [-18.9, 0.87], [-18.45, 0.73], [-18.15, 1.81], [-17.7, 1.79], [-17.1, 1.6], [-16.8, 1.56], [-16.35, 1.18], [-15.75, 1.67], [-15.3, 1.68], [-14.85, 1.68], [-14.4, 2.04], [-14.1, 2.04], [-13.5, 1.73], [-13.05, 1.32], [-12.75, 1.92], [-12.15, 1.15], [-11.7, 1.46], [-11.25, 1.87], [-10.8, 1.72], [-10.35, 1.4], [-9.9, 1.4], [-9.6, 1.38], [-9.0, 1.15], [-8.7, 1.17], [-8.1, 1.16], [-7.65, 1.76], [-7.2, 2.05], [-6.75, 1.57], [-6.45, 2.12], [-5.85, 1.92], [-5.4, 1.87], [-4.95, 1.82], [-4.5, 1.13], [-4.05, 0.73], [-3.6, -0.32], [-3.15, -3.34], [-2.7, -9.32], [-2.25, -17.48], [-1.8, -28.49], [-1.35, -39.87], [-0.9, -51.53], [-0.45, -59.86], [0.0, -63.25], [0.45, -57.93], [0.9, -47.85], [1.35, -35.2], [1.8, -24.05], [2.25, -13.84], [2.7, -5.22], [3.15, 0.45], [3.6, 3.6], [4.05, 4.96], [4.5, 4.88], [4.95, 4.19], [5.4, 4.82], [5.85, 5.03], [6.3, 5.63], [6.75, 5.89], [7.2, 6.12], [7.5, 5.83], [8.1, 5.45], [8.55, 4.13], [8.85, 3.41], [9.45, 2.8], [9.9, 2.0], [10.35, 1.52], [10.8, 0.64], [11.25, 0.19], [11.7, -0.34], [12.15, -0.88], [12.6, -0.8], [12.9, -1.49], [13.5, -1.49], [13.95, -2.16], [14.25, -2.13], [14.85, -2.05], [15.3, -2.58], [15.75, -3.82], [16.2, -4.43], [16.5, -4.85], [16.95, -5.27], [17.4, -5.93], [17.85, -6.06], [18.45, -6.62], [18.9, -7.23], [19.35, -7.99], [19.8, -8.25], [20.25, -8.73], [20.7, -9.26], [21.15, -9.4], [21.6, -9.33], [22.05, -9.44], [22.5, -10.18], [22.95, -10.56], [23.4, -10.47], [23.85, -10.46], [24.3, -9.96], [24.75, -10.14], [25.2, -9.22], [25.65, -8.95], [26.1, -7.76], [26.55, -7.48], [27.0, -6.84], [27.45, -5.68], [27.9, -4.62], [28.35, -4.31], [28.8, -3.48], [29.25, -2.21], [29.55, -1.51]],BASE=30,SX=.62,SY=.3,G=96,T=170,P=34,V=150,ns="http://www.w3.org/2000/svg";
+  var parado=matchMedia("(prefers-reduced-motion: reduce)").matches,els=[].slice.call(document.querySelectorAll(".mon")),ativos=[],rodando=false;
+  function pontos(W){var xs=[0],ys=[BASE];
+    for(var c=G*.55;c<W+40;c+=G){for(var i=0;i<B.length;i++){xs.push(c+B[i][0]*SX);ys.push(BASE+B[i][1]*SY);}}
+    xs.push(W+60);ys.push(BASE);return {xs:xs,ys:ys};}
+  function svg(W,d){return '<svg xmlns="'+ns+'" width="'+(W+60)+'" height="40" viewBox="0 0 '+(W+60)+' 40"><path d="'+d+'"/></svg>';}
+  function monta(el){var W=el.clientWidth;if(!W||el._W===W)return;el._W=W;
+    var p=pontos(W),d="M";for(var i=0;i<p.xs.length;i++)d+=(i?" ":"")+p.xs[i].toFixed(1)+" "+p.ys[i].toFixed(1);el._p=p;
+    if(parado){el.innerHTML='<span class="fixo">'+svg(W,d)+'</span>';return;}
+    el.innerHTML='<span class="cauda" style="width:'+T+'px"><span>'+svg(W,d)+'</span></span><span class="ponta" style="width:'+P+'px"><span>'+svg(W,d)+'</span></span><i class="cab"></i>';
+    el._c=el.children[0];el._ci=el._c.firstChild;el._p2=el.children[1];el._pi=el._p2.firstChild;el._h=el.children[2];
+    el._k=0;var k=0;el._y=function(x){var xs=p.xs;while(k>0&&xs[k]>x)k--;while(k<xs.length-2&&xs[k+1]<x)k++;var a=xs[k],b=xs[k+1],f=b>a?(x-a)/(b-a):0;return p.ys[k]+(p.ys[k+1]-p.ys[k])*Math.max(0,Math.min(1,f));};
+  }
+  function quadro(t){
+    ativos.forEach(function(el){if(!el._c)return;if(el._t0==null)el._t0=t;
+      var W=el._W,ciclo=W+T*.5,h=((t-el._t0)/1000*V)%ciclo;
+      el._c.style.transform="translateX("+(h-T).toFixed(1)+"px)";el._ci.style.transform="translateX("+(T-h).toFixed(1)+"px)";
+      el._p2.style.transform="translateX("+(h-P).toFixed(1)+"px)";el._pi.style.transform="translateX("+(P-h).toFixed(1)+"px)";
+      el._h.style.transform="translate("+h.toFixed(1)+"px,"+el._y(h).toFixed(1)+"px)";el._h.style.opacity=h<W?1:0;});
+    if(ativos.length)requestAnimationFrame(quadro);else rodando=false;}
+  els.forEach(monta);
+  addEventListener("resize",function(){els.forEach(function(el){monta(el);el._t0=null;});});
+  if(parado||!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var i=ativos.indexOf(e.target);
+    if(e.isIntersecting&&i<0){e.target._t0=null;ativos.push(e.target);}else if(!e.isIntersecting&&i>-1)ativos.splice(i,1);});
+    if(ativos.length&&!rodando){rodando=true;requestAnimationFrame(quadro);}});
+  els.forEach(function(el){io.observe(el);});
+})();</script></body></html>

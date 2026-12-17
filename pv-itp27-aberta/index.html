@@ -57,9 +57,9 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;point
 .bt.curto{width:auto;display:inline-flex;padding:calc(14*var(--u)) calc(22*var(--u))}
 
 /* títulos */
-h1{font:800 calc(30*var(--u))/1.1 var(--sans);letter-spacing:-.025em;text-wrap:balance}
+h1{font:800 calc(32*var(--u))/1.08 var(--sans);letter-spacing:-.028em;text-wrap:balance}
 h1 em{font-style:normal;color:var(--alarme)}
-h2{font:900 calc(36*var(--u))/.98 var(--cond);text-transform:uppercase;letter-spacing:.002em;text-wrap:balance}
+h2{font:900 calc(29*var(--u))/1 var(--cond);text-transform:uppercase;letter-spacing:.002em;text-wrap:balance}
 h2 mark{background:var(--alarme);color:var(--chao);padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .sub{margin-top:calc(14*var(--u));color:var(--texto2);font-size:calc(17*var(--u));line-height:1.55;text-wrap:pretty}
 .sub b{color:var(--texto)}
@@ -69,7 +69,7 @@ section{padding:calc(64*var(--u)) 0 0}
 /* 1 · dobra */
 .dobra{padding:calc(22*var(--u)) 0 0;position:relative}
 .dobra .grade{display:grid;gap:0}
-.dobra .dsub{margin-top:calc(12*var(--u));font-size:calc(16.5*var(--u))}
+.dobra .dsub{margin-top:calc(12*var(--u));font-size:calc(16*var(--u))}
 .dobra .quem-l{margin-top:calc(16*var(--u));font-size:calc(15*var(--u));line-height:1.5;color:var(--texto2)}
 .dobra .quem-l b{font-weight:600}
 .foto-d{display:none}
@@ -359,8 +359,8 @@ h2 mark{background:linear-gradient(var(--alarme),var(--alarme)) no-repeat 0 0/10
   .prog .bt.curto{display:flex;width:100%}
 }
 /* telas maiores */
-@media (min-width:380px){h1{font-size:calc(31*var(--u))}}
-@media (max-width:379px){h1{font-size:calc(27*var(--u))}.dobra .dsub{font-size:calc(15*var(--u));line-height:1.5}.dobra .ing{margin-top:calc(16*var(--u))}.ing .leva{gap:calc(7*var(--u))}.topo .lado{gap:calc(8*var(--u))}.marca .m2{font-size:calc(17*var(--u))}.conta{gap:calc(3*var(--u))}.conta div{width:calc(34*var(--u))}.conta b{font-size:calc(17*var(--u))}.conta-r{font-size:calc(10*var(--u))}}
+@media (min-width:380px){h1{font-size:calc(35*var(--u))}}
+@media (max-width:379px){h1{font-size:calc(30*var(--u))}.dobra .dsub{font-size:calc(15*var(--u));line-height:1.5}.dobra .ing{margin-top:calc(16*var(--u))}.ing .leva{gap:calc(7*var(--u))}.topo .lado{gap:calc(8*var(--u))}.marca .m2{font-size:calc(17*var(--u))}.conta{gap:calc(3*var(--u))}.conta div{width:calc(34*var(--u))}.conta b{font-size:calc(17*var(--u))}.conta-r{font-size:calc(10*var(--u))}}
 @media (min-width:760px){
   :root{--lado:calc(32*var(--u));--topo:calc(68*var(--u))}
   h1{font-size:calc(46*var(--u));line-height:1.05}
@@ -424,7 +424,7 @@ h2 mark{background:linear-gradient(var(--alarme),var(--alarme)) no-repeat 0 0/10
 <section class="dobra"><div class="luz" aria-hidden="true"></div><div class="lado"><div class="grade">
   <div class="texto">
     <!-- H1 e subtítulo escolhidos pelo Matheus em 17/12 (opção 4 e subtítulo da 6 do Copywriter) -->
-    <h1>Seja <em>o médico que o plantão chama</em> quando chega o paciente <span class="nw">taquicárdico.</span></h1>
+    <h1>Seja <em>o médico que o plantão chama</em> quando chega o paciente <span>taquicárdico.</span></h1>
     <p class="sub dsub">Na Imersão Taquiarritmias na Prática, você aprende a conduzir a taquiarritmia do eletro à cardioversão, mesmo que hoje tenha dificuldade com ECG.</p>
     <div class="ing">
       <div class="l1"><span>Seu ingresso</span><b>Imersão Taquiarritmias na Prática</b></div>

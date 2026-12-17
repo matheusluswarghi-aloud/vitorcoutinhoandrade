@@ -277,8 +277,11 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
   box-shadow:0 calc(14*var(--u)) calc(40*var(--u)) rgba(0,0,0,.55);display:flex;align-items:center;justify-content:space-between;gap:calc(12*var(--u));transform:translateY(calc(100% + calc(40*var(--u))));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .barra.on{transform:none}
 .barra .pr{font-size:calc(13*var(--u));line-height:1.2;color:var(--texto2)}
-.barra .pr b{display:block;font:900 calc(24*var(--u))/1 var(--cond);color:var(--texto);margin-top:calc(2*var(--u))}
-.barra .bt{width:auto;min-height:calc(48*var(--u));padding:calc(12*var(--u)) calc(18*var(--u));font-size:calc(16*var(--u))}
+.barra .pr b{display:block;font:900 calc(20*var(--u))/1.05 var(--cond);text-transform:uppercase;color:var(--alarme);margin-top:calc(3*var(--u))}
+.barra .bt{width:auto;min-height:calc(48*var(--u));padding:calc(12*var(--u)) calc(16*var(--u));font-size:calc(15.5*var(--u));white-space:nowrap;flex:none}
+.barra .pr{min-width:0}
+.barra .pr b{white-space:nowrap}
+@media (max-width:379px){.barra{padding-left:calc(14*var(--u));gap:calc(10*var(--u))}.barra .pr b{font-size:calc(18*var(--u))}.barra .bt{padding:calc(12*var(--u)) calc(13*var(--u));font-size:calc(15*var(--u))}}
 #aviso-prov{position:fixed;left:calc(12*var(--u));right:calc(12*var(--u));bottom:calc(104*var(--u));z-index:30;background:#FAF1EC;color:#1A1412;padding:calc(14*var(--u)) calc(16*var(--u));border-radius:calc(6*var(--u));font-size:calc(14*var(--u));line-height:1.4;
   box-shadow:0 calc(8*var(--u)) calc(30*var(--u)) rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s;word-break:break-all}
 #aviso-prov.on{opacity:1}
@@ -643,7 +646,7 @@ h2 mark{background:linear-gradient(var(--alarme),var(--alarme)) no-repeat 0 0/10
 </div></section>
 </main>
 <footer>Instituto VC de Ensino Médico LTDA · <span class="nw">CNPJ 62.218.072/0001&#8209;67</span> · Ubá/MG</footer>
-<div class="barra" id="barra" aria-hidden="true"><div class="pr">Ingresso · <span data-o="lote">1º lote</span><b>R$ <span data-o="preco">97</span></b></div><a class="bt ir" href="#ingresso" tabindex="-1">Garantir ingresso</a></div>
+<div class="barra" id="barra" aria-hidden="true"><div class="pr">Ingresso da Imersão<b>O <span data-o="lote">1º lote</span><br>está acabando</b></div><a class="bt vai" href="#bilhete" tabindex="-1">Garantir ingresso</a></div>
 <script src="../itp27/paginas.js?v=20261217e"></script>
 <script>(function(){
   // linha de monitor: batida da TPSV do gerador, espaçada; desenha com rastro apagando

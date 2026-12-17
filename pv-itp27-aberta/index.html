@@ -234,7 +234,6 @@ section{padding:calc(64*var(--u)) 0 0}
 .vagas{margin:0 0 calc(16*var(--u))}
 .vagas p{display:flex;justify-content:space-between;align-items:baseline;gap:calc(10*var(--u));font:600 calc(14.5*var(--u))/1.3 var(--sans);color:var(--texto2)}
 .vagas p b{color:var(--alarme);font:900 calc(19*var(--u))/1 var(--cond)}
-.vagas em{font:600 calc(11*var(--u))/1 var(--sans);font-style:normal;color:var(--chao);background:var(--texto3);padding:calc(3*var(--u)) calc(6*var(--u));border-radius:calc(4*var(--u))}
 .vagas .trilho{margin-top:calc(8*var(--u));height:calc(10*var(--u));border-radius:calc(5*var(--u));background:var(--linha);overflow:hidden}
 .vagas .trilho i{display:block;height:100%;width:var(--v,0%);border-radius:calc(5*var(--u));background:linear-gradient(90deg,#C8402B,var(--alarme));box-shadow:0 0 calc(12*var(--u)) rgba(242,85,60,.6);transition:width 1.4s cubic-bezier(.2,.7,.2,1) .3s}
 .js .ing.grande:not(.in) .vagas .trilho i{width:0}
@@ -603,7 +602,7 @@ h2 mark{background:linear-gradient(var(--alarme),var(--alarme)) no-repeat 0 0/10
       <li>3 aulas na semana do evento, o Desafio 2 e a preparação</li>
     </ul>
     <div class="picote"></div>
-    <div class="vagas" id="vagas" hidden><p><span>Restam <b data-v="restam">0</b> ingressos no <span data-o="lote">1º lote</span></span><em data-v="exemplo" hidden>exemplo</em></p><div class="trilho"><i data-v="barra"></i></div></div>
+    <div class="vagas" id="vagas" hidden><p><span>Restam <b data-v="restam">0</b> ingressos no <span data-o="lote">1º lote</span></span></p><div class="trilho"><i data-v="barra"></i></div></div>
     <div class="precos">
       <div class="agora"><span class="n"><small>R$</small><span class="num"><span data-o="preco">97</span><svg class="rabisco" viewBox="0 0 200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17 C 40 9, 90 7, 196 11 M 22 22 C 70 16, 120 15, 178 18"/></svg></span></span><span class="q">valor total, <br>à vista</span></div>
       <ul class="lotes" aria-label="Preço de cada lote">
@@ -746,7 +745,7 @@ h2 mark{background:linear-gradient(var(--alarme),var(--alarme)) no-repeat 0 0/10
     if(window.ITP27&&ITP27.track)ITP27.track("ViewContent",{content_category:"bilhete"});});});
 
   // ingressos restantes no lote: só com número real em oferta.js (lotes[n].vagas e vendidos).
-  // Sem número, a barra fica escondida; no ?teste=1 aparece com um exemplo marcado como exemplo.
+  // Sem número, a barra fica escondida; no ?teste=1 aparece com um número de exemplo (sem etiqueta, pedido do Matheus em 17/12).
   (function(){var O=window.ITP27,L=O&&O.lote,box=document.getElementById("vagas");if(!L||!box)return;
     var tot=L.vagas,vend=O.vendidos,ex=false;
     if(!tot&&O.teste){tot=200;vend=148;ex=true;}
@@ -754,7 +753,7 @@ h2 mark{background:linear-gradient(var(--alarme),var(--alarme)) no-repeat 0 0/10
     var rest=Math.max(0,tot-vend);
     box.querySelector('[data-v="restam"]').textContent=rest;
     box.querySelector('[data-v="barra"]').style.setProperty("--v",Math.min(100,vend/tot*100).toFixed(1)+"%");
-    box.querySelector('[data-v="exemplo"]').hidden=!ex;box.hidden=false;})();
+    box.hidden=false;})();
 
   document.addEventListener("contextmenu",function(e){if(e.target.closest("img,.foto,.foto-d,.mock,.fone,.linha-t"))e.preventDefault();});
   document.addEventListener("dragstart",function(e){if(e.target.closest("img,svg"))e.preventDefault();});

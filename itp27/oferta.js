@@ -11,9 +11,14 @@ window.ITP27 = {
     { n: 3, nome: "3º lote", preco: 147, checkout: "PROVISORIO-LOTE-3" }
   ],
   aluno: { preco: 47, checkout: "PROVISORIO-ALUNO" },   // aluno do ECG Descomplicado; não muda com os lotes
+  // Ingressos restantes (barra do bilhete): só com número real. vagas = tamanho do lote; vendidos = vendas do lote atual.
+  // Enquanto vagas não estiver preenchido, a barra não aparece (no ?teste=1 aparece com um exemplo marcado).
+  vendidos: null,
   parcela: null,          // ex.: { n: 12, valor: "9,74" }, só depois de conferido no checkout
-  // PIXEL: aguardando o agente de Tráfego Pago (ids e eventos). Vazio = nenhum pixel dispara.
-  pixels: [],
+  // PIXEL (17/12, Matheus: "já pode instalar o Pixel"): os mesmos dois das outras páginas do Vitor.
+  // 1165898412096025 = "PIXEL - TypeBot" (o que os anúncios otimizam); 1742493520573514 = "Pixel Instituto VC".
+  // PageView ao abrir, ViewContent no botão da primeira dobra, InitiateCheckout no botão do checkout (paginas.js).
+  pixels: ["1165898412096025", "1742493520573514"],
   produto: { nome: "Imersão Taquiarritmias na Prática", id: "" }
 };
 /* Pixel: só no domínio, fora do ?teste=1 e se houver id em `pixels`. */

@@ -383,6 +383,13 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
 .prints4 .print{width:82%;scroll-snap-align:center}
 .arraste{margin-top:calc(10*var(--u));text-align:center;font-size:calc(14*var(--u));color:var(--texto3)}
 
+/* V3: a ficha da primeira dobra (rótulo e dado) */
+.ficha li{align-items:flex-start}
+.ficha svg{margin-top:calc(17*var(--u))}
+.ficha small{display:block;margin-bottom:calc(2*var(--u));font:600 calc(12.5*var(--u))/1.2 var(--sans);color:var(--texto3)}
+.ficha span{font:600 calc(15.5*var(--u))/1.35 var(--sans);color:var(--texto)}
+.ficha span span{font:inherit}
+
 /* ===== efeitos (modelados no Integrador 4.0, 17/12) ===== */
 /* luz respirando atrás do topo */
 .dobra .lado,.dobra .faixa{position:relative;z-index:1}
@@ -464,6 +471,14 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
   .passo .cx{padding:calc(14*var(--u))}
   .entregas li{grid-template-columns:calc(92*var(--u)) 1fr;gap:calc(10*var(--u))}
   .logo-ev{text-align:center}
+  .d3 .ficha{margin-top:calc(22*var(--u));gap:0;border:1px solid var(--linha);border-radius:calc(12*var(--u));background:rgba(27,21,19,.72);padding:calc(2*var(--u)) calc(16*var(--u))}
+  .d3 .ficha li{padding:calc(12*var(--u)) 0;border-bottom:1px solid var(--linha)}
+  .d3 .ficha li:last-child{border-bottom:0}
+  .d3 .bt.vai{margin-top:calc(20*var(--u))}
+  .d3 .quem-l{margin-top:calc(16*var(--u))}
+  .d3 .trilha{display:none}
+  .linha-v2{justify-items:center}
+  .linha-v2 li{justify-content:center}
   .fatos-d li{font-size:calc(14.5*var(--u))}
   .d3 h1{font-size:min(calc(28*var(--u)),calc((100vw - calc(26*var(--u))) / 14.6))}
   .mini-fila{gap:calc(6*var(--u))}
@@ -554,6 +569,7 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
   .print{width:calc(340*var(--u))}
   .logo-ev.pq{display:block}
   .linha-v2{display:flex;flex-wrap:wrap;gap:calc(8*var(--u)) calc(22*var(--u))}
+  .d3 .ficha{grid-template-columns:1fr 1fr;gap:calc(18*var(--u)) calc(28*var(--u));margin-top:calc(22*var(--u));align-items:start}
   .logo-ev.pq span{font-size:calc(15*var(--u))}
   .logo-ev.pq b{display:inline;font-size:calc(30*var(--u));margin-top:0}
   .logo-ev.pq>b{display:block;margin-top:calc(4*var(--u))}
@@ -603,11 +619,11 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
     <p class="logo-ev pq"><span>Imersão</span><b>Taquiarritmias <b class="r">na Prática</b></b></p>
     <h1>Em 3 aulas<br class="q"> e&nbsp;um&nbsp;sábado&nbsp;ao&nbsp;vivo,<br class="q"> aprenda&nbsp;<em>qual&nbsp;droga&nbsp;usar</em>, <em>como&nbsp;prescrever</em> e&nbsp;<em>quando&nbsp;cardioverter</em> na taquiarritmia do&nbsp;plantão.</h1>
     <p class="sub dsub">Um treinamento online para médicos e estudantes de medicina, guiado pelo Método dos 4 Ds: quatro perguntas, sempre na mesma ordem, do eletro à decisão.</p>
-    <ul class="fatos-d">
-      <li><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-gente"/></svg><span><b>Para quem:</b> médicos e estudantes de medicina</span></li>
-      <li><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-trilha"/></svg><span><b>O que é:</b> uma jornada de treinamento que começa no dia da compra</span></li>
-      <li><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-aula"/></svg><span><b>Na semana do evento:</b> 3 aulas e o Desafio&nbsp;2</span></li>
-      <li><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-agenda"/></svg><span><b>O ponto alto:</b> sábado, 30/01, das 9h às 13h, <span class="nw">ao vivo e online</span></span></li>
+    <ul class="fatos-d ficha">
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-gente"/></svg><span><small>Para quem</small>Médicos e estudantes de medicina</span></li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-trilha"/></svg><span><small>O que é</small>Uma jornada de treinamento em 4&nbsp;etapas</span></li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-aula"/></svg><span><small>Na semana do evento</small>3 aulas e o Desafio&nbsp;2</span></li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-agenda"/></svg><span><small>O ponto alto</small>Sábado, 30/01, das 9h às 13h, <span class="nw">ao vivo e online</span></span></li>
     </ul>
     <a class="bt vai" href="#bilhete"><span>Garantir meu ingresso</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
     <p class="quem-l">Com o <b>Dr. Vitor Coutinho</b>, cardiologista com residência e doutorado no InCor&nbsp;(USP).</p>
@@ -628,7 +644,7 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
 <!-- V3 · o caminho, centro da página (copy/06, bloco 2): o texto do Vitor e o que entra em cada degrau, subindo até o sábado -->
 <section class="jornada"><div class="lado estreito">
   <h2>Você não está comprando<br class="q"> <mark>apenas uma aula.</mark></h2><i class="mon" aria-hidden="true"></i>
-  <p class="sub">Está entrando em uma jornada de treinamento. Ela começa no minuto em que você garante o ingresso, e cada etapa te prepara para a&nbsp;próxima.</p>
+  <p class="sub">Está entrando em uma jornada de treinamento, em que cada etapa te prepara para a próxima, até o sábado ao vivo&nbsp;comigo.</p>
   <ol class="passos">
     <li class="enche" aria-hidden="true"></li>
     <li class="passo"><span class="n" aria-hidden="true">1</span><div class="cx">
@@ -703,7 +719,7 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
 <section class="cronograma"><div class="lado">
   <div class="estreito"><h2>As datas<br class="q"> <mark>da sua jornada.</mark></h2><i class="mon" aria-hidden="true"></i></div>
   <ol class="dias">
-    <li><span class="d">Na compra<small>na hora</small></span><span><b>Aula de <span class="nw">boas-vindas</span>, aula&nbsp;bônus, Desafio&nbsp;1 e grupo VIP</b></span></li>
+    <li><span class="d">De imediato</span><span><b>Aula de <span class="nw">boas-vindas</span>, aula&nbsp;bônus, Desafio&nbsp;1 e grupo VIP</b></span></li>
     <li><span class="d">Seg 25/01</span><span><b>Aula 1</b><span class="o">Como identificar as taquiarritmias no ECG</span></span></li>
     <li><span class="d">Ter 26/01</span><span><b>Aula 2</b><span class="o">Quando e como realizar a cardioversão elétrica</span></span></li>
     <li><span class="d">Qua 27/01</span><span><b>Aula 3</b><span class="o">Como prescrever antiarrítmicos no plantão</span></span></li>
@@ -776,8 +792,8 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
 <section class="perguntas"><div class="lado estreito">
   <h2>Perguntas<br class="q"> <mark>frequentes.</mark></h2><i class="mon" aria-hidden="true"></i>
   <div class="perg">
-    <details><summary>Que dia e que horas é?</summary><p>O dia ao vivo é no sábado, 30 de janeiro de 2027, das 9h às 13h, no horário de Brasília, ao vivo e online. A jornada começa antes: na hora da compra e na semana do evento.</p></details>
-    <details><summary>Como eu recebo o acesso?</summary><p>Logo depois da compra, o acesso à área de membros chega no seu e-mail e no seu WhatsApp. O link da transmissão do sábado chega no e-mail e no grupo VIP.</p></details>
+    <details><summary>Que dia e que horas é?</summary><p>O dia ao vivo é no sábado, 30 de janeiro de 2027, das 9h às 13h, no horário de Brasília, ao vivo e online. Antes dele, você passa pelas aulas e pelos desafios da jornada.</p></details>
+    <details><summary>Como eu recebo o acesso?</summary><p>Assim que o pagamento é aprovado, o acesso à área de membros chega no seu e-mail e no seu WhatsApp. O link da transmissão do sábado chega no e-mail e no grupo VIP.</p></details>
     <details><summary>Preciso saber ECG?</summary><p>Não. Se hoje você tem dificuldade com eletro, a Aula 1 da semana do evento é pra isso, e no sábado eu vou do traçado até a conduta. Se você já lê bem, os casos vão além do óbvio.</p></details>
     <details><summary>E se eu tiver plantão no sábado?</summary><p>Abre a sua escala agora e vê com alguém pra trocar. A Imersão foi feita pra ser vivida ao vivo: é ao vivo que você manda a sua conduta e eu discuto com você.</p></details>
     <!-- EM ABERTO (Matheus e Vitor decidem): gravação. Não prometer replay nem dizer que não haverá. -->

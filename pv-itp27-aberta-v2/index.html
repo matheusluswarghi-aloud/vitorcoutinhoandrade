@@ -383,6 +383,13 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
 .prints4 .print{width:82%;scroll-snap-align:center}
 .arraste{margin-top:calc(10*var(--u));text-align:center;font-size:calc(14*var(--u));color:var(--texto3)}
 
+/* V3: a ficha da primeira dobra (rótulo e dado) */
+.ficha li{align-items:flex-start}
+.ficha svg{margin-top:calc(17*var(--u))}
+.ficha small{display:block;margin-bottom:calc(2*var(--u));font:600 calc(12.5*var(--u))/1.2 var(--sans);color:var(--texto3)}
+.ficha span{font:600 calc(15.5*var(--u))/1.35 var(--sans);color:var(--texto)}
+.ficha span span{font:inherit}
+
 /* ===== efeitos (modelados no Integrador 4.0, 17/12) ===== */
 /* luz respirando atrás do topo */
 .dobra .lado,.dobra .faixa{position:relative;z-index:1}
@@ -464,6 +471,14 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
   .passo .cx{padding:calc(14*var(--u))}
   .entregas li{grid-template-columns:calc(92*var(--u)) 1fr;gap:calc(10*var(--u))}
   .logo-ev{text-align:center}
+  .d3 .ficha{margin-top:calc(22*var(--u));gap:0;border:1px solid var(--linha);border-radius:calc(12*var(--u));background:rgba(27,21,19,.72);padding:calc(2*var(--u)) calc(16*var(--u))}
+  .d3 .ficha li{padding:calc(12*var(--u)) 0;border-bottom:1px solid var(--linha)}
+  .d3 .ficha li:last-child{border-bottom:0}
+  .d3 .bt.vai{margin-top:calc(20*var(--u))}
+  .d3 .quem-l{margin-top:calc(16*var(--u))}
+  .d3 .trilha{display:none}
+  .linha-v2{justify-items:center}
+  .linha-v2 li{justify-content:center}
   .fatos-d li{font-size:calc(14.5*var(--u))}
   .d3 h1{font-size:min(calc(28*var(--u)),calc((100vw - calc(26*var(--u))) / 14.6))}
   .mini-fila{gap:calc(6*var(--u))}
@@ -554,6 +569,7 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
   .print{width:calc(340*var(--u))}
   .logo-ev.pq{display:block}
   .linha-v2{display:flex;flex-wrap:wrap;gap:calc(8*var(--u)) calc(22*var(--u))}
+  .d3 .ficha{grid-template-columns:1fr 1fr;gap:calc(18*var(--u)) calc(28*var(--u));margin-top:calc(22*var(--u));align-items:start}
   .logo-ev.pq span{font-size:calc(15*var(--u))}
   .logo-ev.pq b{display:inline;font-size:calc(30*var(--u));margin-top:0}
   .logo-ev.pq>b{display:block;margin-top:calc(4*var(--u))}
@@ -605,7 +621,6 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
     <h1>Aprenda <em>qual&nbsp;droga&nbsp;usar</em>,<br> <em>como&nbsp;prescrever</em><br> e&nbsp;<em>quando&nbsp;cardioverter</em><br> nas taquiarritmias do&nbsp;plantão.</h1>
     <p class="sub dsub">Um treinamento online e ao vivo para médicos e estudantes de Medicina que querem aprender a conduzir uma taquiarritmia, da interpretação do ECG à tomada de decisão.</p>
     <ul class="fatos-d linha-v2">
-      <li><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-trilha"/></svg><span><b>Começa na compra</b></span></li>
       <li><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-aula"/></svg><span><b>3 aulas na semana do evento</b></span></li>
       <li><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-agenda"/></svg><span><b>Ao vivo no sábado, 30/01,</b> das 9h às 13h</span></li>
     </ul>
@@ -761,8 +776,8 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
 <section class="perguntas"><div class="lado estreito">
   <h2>Perguntas<br class="q"> <mark>frequentes.</mark></h2><i class="mon" aria-hidden="true"></i>
   <div class="perg">
-    <details><summary>Que dia e que horas é?</summary><p>O dia ao vivo é no sábado, 30 de janeiro de 2027, das 9h às 13h, no horário de Brasília, ao vivo e online. A jornada começa antes: na hora da compra e na semana do evento.</p></details>
-    <details><summary>Como eu recebo o acesso?</summary><p>Logo depois da compra, o acesso à área de membros chega no seu e-mail e no seu WhatsApp. O link da transmissão do sábado chega no e-mail e no grupo VIP.</p></details>
+    <details><summary>Que dia e que horas é?</summary><p>O dia ao vivo é no sábado, 30 de janeiro de 2027, das 9h às 13h, no horário de Brasília, ao vivo e online. Antes dele, você passa pelas aulas e pelos desafios da jornada.</p></details>
+    <details><summary>Como eu recebo o acesso?</summary><p>Assim que o pagamento é aprovado, o acesso à área de membros chega no seu e-mail e no seu WhatsApp. O link da transmissão do sábado chega no e-mail e no grupo VIP.</p></details>
     <details><summary>Preciso saber ECG?</summary><p>Não. Se hoje você tem dificuldade com eletro, a Aula 1 da semana do evento é pra isso, e no sábado eu vou do traçado até a conduta. Se você já lê bem, os casos vão além do óbvio.</p></details>
     <details><summary>E se eu tiver plantão no sábado?</summary><p>Abre a sua escala agora e vê com alguém pra trocar. A Imersão foi feita pra ser vivida ao vivo: é ao vivo que você manda a sua conduta e eu discuto com você.</p></details>
     <!-- EM ABERTO (Matheus e Vitor decidem): gravação. Não prometer replay nem dizer que não haverá. -->

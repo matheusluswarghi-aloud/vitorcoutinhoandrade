@@ -1,34 +1,53 @@
 /* Quiz que vende o ingresso da Imersão Taquiarritmias na Prática · as telas.
-   Fonte da copy: 18-lancamento-pago/paginas-ingresso/copy/03-quiz.md (v3, Copywriter, revisada) e quiz/casos.md.
-   O motor (app.js) só lê daqui: mudou texto, opção ou caso → mude aqui e suba VERSAO.
-   Tipos de tela: escolha · reguas (várias réguas de 0 a 10 na mesma tela) · caso · captura.
-   `d` num caso = o D que ele testa; o primeiro caso errado, na ordem dos Ds, é onde a pessoa trava. */
+   Fonte da copy: 18-lancamento-pago/paginas-ingresso/copy/03-quiz.md (v5.1, 18/12, Copywriter) e quiz/casos.md.
+   O motor (app.js) e o mapa (mapa.js) só leem daqui: mudou texto, opção ou caso → mude aqui e suba VERSAO.
+   Tipos de tela: escolha · reguas (as 4 réguas dos Ds na mesma tela) · caso · captura.
+   `d` num caso = o índice do D que ele testa (0 Detectar, 1 Determinar, 2 Diferenciar, 3 Decidir).
+   `galho` = o rótulo exato que entra no mapa depois da resposta (copy v5, "O caminho que se desenha"). */
 window.QUIZ = {
-  VERSAO: "2026-12-16b",
-  nome: "Onde você trava na taquiarritmia",
+  VERSAO: "2026-12-18",
+  nome: "Seus 4 Ds na taquiarritmia",
+  destino: { t: "Imersão", data: "sáb 30/01", longo: "Imersão · sábado, 30/01" },
+
+  /* os 4 Ds, com a pergunta do Vitor (texto exato da imagem dele, 18/12) */
+  ds: [
+    { chave: "detectar", nome: "Detectar", conf: "conf_detectar", caso: "caso1",
+      pergunta: "É uma taquiarritmia ou uma resposta fisiológica a outra condição?",
+      cena: "FC de 130 com febre, dor ou sangramento: é arritmia ou é o corpo respondendo?" },
+    { chave: "determinar", nome: "Determinar", conf: "conf_determinar", caso: "caso2",
+      pergunta: "Existe instabilidade relacionada à arritmia?",
+      cena: "Pressão caindo, paciente frio e sonolento: é a arritmia que está fazendo isso?" },
+    { chave: "diferenciar", nome: "Diferenciar", conf: "conf_diferenciar", caso: "caso3",
+      pergunta: "Qual taquiarritmia estamos enfrentando?",
+      cena: "QRS estreito ou largo, regular ou irregular, com onda P ou sem." },
+    { chave: "decidir", nome: "Decidir", conf: "conf_decidir", caso: "caso4",
+      pergunta: "Qual estratégia terapêutica é apropriada para esse paciente?",
+      cena: "Qual droga, como prescrever, ou a hora de cardioverter." }
+  ],
+
   capa: {
-    titulo: "Taquicardia no monitor. Qual é o seu primeiro passo?",
-    texto: "4 pacientes, um eletro cada. Em 3 minutos você descobre em que passo da conduta trava e se a sua segurança bate com as suas decisões.",
-    botao: "Começar",
-    assinatura: "Dr. Vitor Coutinho · cardiologista · InCor (USP) · 10 anos de emergência"
+    titulo1: "Taquicardia no monitor.",
+    titulo2: "Em qual dos 4 Ds você trava?",
+    texto: "Detectar, Determinar, Diferenciar e Decidir: é a ordem que eu sigo em todo paciente taquicárdico. Em 3 minutos e 4 pacientes, você monta o seu mapa e vê o que fazer em cada frente até a Imersão.",
+    botao: "Montar meu mapa",
+    assinatura: "Dr. Vitor Coutinho · cardiologista · InCor (USP) · 10 anos de emergência"
   },
+
   telas: [
     { chave: "profissao", tipo: "escolha", titulo: "Antes de começar: você é…", opcoes: [
-      { v: "medico_mais2", t: "Médico formado há mais de 2 anos" },
-      { v: "medico_menos2", t: "Médico formado há menos de 2 anos" },
-      { v: "residente", t: "Residente" },
-      { v: "estudante", t: "Estudante de medicina" },
+      { v: "medico_mais2", t: "Médico formado há mais de 2 anos", galho: "Médico há mais de 2 anos" },
+      { v: "medico_menos2", t: "Médico formado há menos de 2 anos", galho: "Médico há menos de 2 anos" },
+      { v: "residente", t: "Residente", galho: "Residente" },
+      { v: "estudante", t: "Estudante de medicina", galho: "Estudante de medicina" },
       { v: "outra", t: "Outra profissão da saúde", fora: true }
     ] },
-    { chave: "seguranca", tipo: "reguas", titulo: "De 0 a 10, quanta segurança você tem hoje para…",
-      texto: "Toque na régua. Ninguém vê essa nota além de você.", botao: "Ver o primeiro paciente",
-      reguas: [
-        { chave: "conf_detectar", t: "Separar taquiarritmia de taquicardia sinusal por febre, dor ou sangramento" },
-        { chave: "conf_determinar", t: "Saber se o paciente está instável por causa da arritmia" },
-        { chave: "conf_diferenciar", t: "Reconhecer qual é a arritmia no eletro" },
-        { chave: "conf_decidir", t: "Escolher a conduta: a droga certa, ou a hora de cardioverter" }
-      ] },
-    { chave: "caso1", tipo: "caso", d: "Detectar", ecg: "ecg/qz-c1.svg", ecg_alt: "Eletro do paciente 1: DII e V1",
+    { chave: "seguranca", tipo: "reguas",
+      cena: "Paciente taquicárdico na sua frente.",
+      titulo: "De 0 a 10, quanto você confia na sua resposta a cada pergunta?",
+      texto: "São as quatro perguntas que eu faço, sempre nesta ordem. Ninguém vê essas notas além de você.",
+      botao: "Agora, o primeiro paciente" },
+    { chave: "caso1", tipo: "caso", d: 0, ecg: "ecg/qz-c1.svg", ecg_alt: "Eletro do paciente 1: DII e V1", derivs: "DII · V1",
+      fc: "118", pa: "112x70",
       paciente: "Homem, 70 anos, febre de 38,9 °C e tosse há 3 dias. PA 112x70, conversando. FC 118.",
       fala: "A enfermeira chama: “Taquicardia no monitor. Já faço a amiodarona?”",
       titulo: "O que você responde?",
@@ -39,7 +58,8 @@ window.QUIZ = {
         { v: "c1_cardioversao", t: "Cardioversão elétrica" }
       ],
       gabarito: { nome: "Taquicardia sinusal", texto: "Tem onda P antes de cada QRS, e o paciente tem febre e tosse: o quadro é infeccioso. O coração está respondendo à doença. Antiarrítmico aqui não resolve: trata a causa." } },
-    { chave: "caso2", tipo: "caso", d: "Determinar", ecg: "ecg/qz-c2.svg", ecg_alt: "Eletro do paciente 2: DII e V1",
+    { chave: "caso2", tipo: "caso", d: 1, ecg: "ecg/qz-c2.svg", ecg_alt: "Eletro do paciente 2: DII e V1", derivs: "DII · V1",
+      fc: "190", pa: "78x48",
       paciente: "Mulher, 58 anos, palpitação há 40 minutos. PA 78x48, fria, suando, sonolenta. FC 190.",
       fala: "O acesso já está pego e a equipe olha pra você.",
       titulo: "Qual é a sua conduta agora?",
@@ -50,7 +70,8 @@ window.QUIZ = {
         { v: "c2_esperar", t: "Esperar o cardiologista avaliar o eletro" }
       ],
       gabarito: { nome: "TPSV a 190, paciente instável", texto: "Pressão baixa, má perfusão, sonolência, com o coração a 190. Instável por causa da arritmia, o caminho é a cardioversão elétrica sincronizada. Não dá pra perder tempo testando droga nem esperando." } },
-    { chave: "caso3", tipo: "caso", d: "Diferenciar", ecg: "ecg/qz-c3.svg", ecg_alt: "Eletro do paciente 3: DII, DIII, aVF e V1",
+    { chave: "caso3", tipo: "caso", d: 2, ecg: "ecg/qz-c3.svg", ecg_alt: "Eletro do paciente 3: DII, DIII, aVF e V1", derivs: "DII · DIII · aVF · V1",
+      fc: "150", pa: "132x84",
       paciente: "Homem, 66 anos, palpitação desde a manhã. PA 132x84, conversando, sem dor. FC 150.",
       titulo: "Qual é o ritmo?",
       opcoes: [
@@ -60,7 +81,8 @@ window.QUIZ = {
         { v: "c3_fa", t: "Fibrilação atrial" }
       ],
       gabarito: { nome: "Flutter atrial 2:1", texto: "Regular, estreito e a 150. Olha DII, DIII, aVF e V1: as ondas em serrote estão ali. O átrio bate a 300 e só passa um estímulo a cada dois. Viu 150 regular e estreito? Olha com calma: é flutter até prova em contrário." } },
-    { chave: "caso4", tipo: "caso", d: "Decidir", ecg: "ecg/qz-c4.svg", ecg_alt: "Eletro do paciente 4: DII e V1",
+    { chave: "caso4", tipo: "caso", d: 3, ecg: "ecg/qz-c4.svg", ecg_alt: "Eletro do paciente 4: DII e V1", derivs: "DII · V1",
+      fc: "~220", pa: "124x80",
       paciente: "Homem, 41 anos, palpitação súbita há 1 hora. Consciente, conversando, PA 124x80. FC em torno de 220.",
       titulo: "Qual é a sua conduta?",
       opcoes: [
@@ -71,71 +93,112 @@ window.QUIZ = {
       ],
       gabarito: { nome: "Fibrilação atrial pré-excitada (Wolff-Parkinson-White)", texto: "Irregular, largo e muito rápido. Amiodarona, adenosina e metoprolol bloqueiam o nó AV, o estímulo desce só pela via acessória e a frequência dispara, com risco de virar fibrilação ventricular. A conduta é cardioversão elétrica, mesmo com o paciente estável." } },
     { chave: "plantao", tipo: "escolha", titulo: "Última pergunta: onde você dá plantão hoje?", opcoes: [
-      { v: "upa_ps", t: "UPA ou pronto-socorro" },
-      { v: "uti", t: "UTI" },
-      { v: "samu", t: "SAMU ou pré-hospitalar" },
-      { v: "enfermaria", t: "Enfermaria ou outro setor do hospital" },
-      { v: "ambulatorio", t: "Consultório ou ambulatório" },
-      { v: "nao_da", t: "Ainda não dou plantão" }
+      { v: "upa_ps", t: "UPA ou pronto-socorro", galho: "UPA ou PS" },
+      { v: "uti", t: "UTI", galho: "UTI" },
+      { v: "samu", t: "SAMU ou pré-hospitalar", galho: "SAMU" },
+      { v: "enfermaria", t: "Enfermaria ou outro setor do hospital", galho: "Enfermaria" },
+      { v: "ambulatorio", t: "Consultório ou ambulatório", galho: "Consultório" },
+      { v: "nao_da", t: "Ainda não dou plantão", galho: "Ainda sem plantão" }
     ] },
     { chave: "captura", tipo: "captura", titulo: "Seu resultado está pronto.",
-      texto: "Na próxima tela: o seu perfil, o passo em que você trava e a resposta comentada de cada um dos 4 casos.",
+      galho: "Seu mapa está pronto",
+      texto: "Na próxima tela: o seu mapa dos 4 Ds, a sua evolução até a Imersão e a resposta comentada de cada um dos 4 casos.",
       email_obrigatorio: false,
       botao: "Ver meu resultado",
       aviso: "Ao continuar, você aceita receber mensagens do Dr. Vitor Coutinho no WhatsApp e no e‑mail sobre a Imersão Taquiarritmias na Prática. Você pode pedir para sair a qualquer momento. Seus dados não são repassados a ninguém." }
   ],
-  /* perfil: segurança alta = média das réguas ≥ 6 · decisão alta = 3 ou 4 acertos */
+
+  /* status de cada D: nota alta = 6 ou mais (copy v5, "Como calcular") */
+  status: {
+    firme: "Firme",
+    ponto_cego: "Ponto cego",
+    sabe_mais: "Sabe mais do que acha",
+    a_preparar: "A preparar"
+  },
+  rotulo_caso: "paciente {n} respondido",
+
+  /* perfil (copy v5.1, 18/12): sai pelos casos errados e, sem erro, pela nota; as frentes a preparar seguem valendo para
+     o mapa e para a evolução */
   perfis: {
-    referencia: { nome: "Perto de ser a referência", texto: "Você decide bem e sabe disso. Falta ganhar velocidade nos casos que fogem do óbvio, aqueles que fazem até médico experiente parar pra pensar." },
-    ponto_cego: { nome: "Confiante, com um ponto cego", texto: "Você tem segurança, mas nos casos a conduta não acompanhou. É um ponto que só aparece com o paciente na frente, e é ele que a gente fecha no dia ao vivo." },
-    sabe_mais: { nome: "Sabe mais do que acha", texto: "Você acertou mais do que a sua segurança sugeria. O que falta é a ordem na cabeça, pra falar a conduta em voz alta, na frente da equipe, sem precisar de alguém do lado pra confirmar." },
-    falta_ordem: { nome: "Falta a ordem de decisão", texto: "Hoje a taquiarritmia chega embaralhada: o eletro, a droga e o choque, tudo junto. Quem está assim é quem mais ganha com uma ordem fixa de decisão." }
+    lugar: { nome: "Os 4 Ds no lugar", texto: "Você confia nas quatro perguntas e a sua conduta confirmou. Na Imersão o jogo é outro: o caso aparece, o tempo corre e você manda a conduta antes de mim, inclusive nos casos que fazem até médico experiente parar pra pensar." },
+    melhor: { nome: "Você decide melhor do que acha", texto: "Você acertou os 4 pacientes, mas a sua nota não acompanhou. A conduta já está aí. Falta a segurança de falar em voz alta, na frente da equipe, sem precisar de alguém do lado pra confirmar. Até a Imersão, você treina cada frente até a nota bater com o que você já sabe." },
+    uma: { nome: "Uma conduta a acertar", texto: "Em três dos quatro pacientes a sua conduta saiu certa. Em um, ainda pega, e é o tipo de buraco que só aparece com o paciente na frente. Até a Imersão, essa frente é trabalhada em cada etapa da jornada, e você chega no sábado com ela fechada." },
+    duas: { nome: "Duas condutas a acertar", texto: "Metade dos pacientes você conduziu certo. Nos outros dois, a conduta ainda não saiu de primeira. Até a Imersão, você treina essas duas frentes, uma etapa de cada vez, e chega no sábado com as quatro em ordem." },
+    tudo: { nome: "Tudo chega ao mesmo tempo", texto: "Hoje o eletro, a pressão, a droga e o choque chegam juntos na sua cabeça, e a decisão trava. Isso é falta de ordem. Os 4 Ds são essa ordem, e quem chega assim é quem mais ganha com a jornada até a Imersão." }
   },
-  ds_intro: "Os 4 Ds são o raciocínio que eu uso em todo paciente taquicárdico, nesta ordem. O seu ficou aqui:",
-  ds: {
-    Detectar: { t: "Você trava no 1º D: Detectar.", p: "Antes de pensar em droga, a pergunta é se aquilo é arritmia ou uma taquicardia sinusal respondendo a febre, dor ou sangramento. Quem pula esse passo trata o número do monitor e não o paciente.", s: "No sábado, todo caso começa por essa pergunta, antes de qualquer droga." },
-    Determinar: { t: "Você trava no 2º D: Determinar.", p: "Quando a arritmia está deixando o paciente instável, a conduta é sempre a mesma: cardioversão elétrica. Não dá pra atrasar o choque testando droga. É o passo que mais pesa quando a sala inteira está olhando pra você.", s: "No sábado você treina reconhecer a instabilidade e agir, com a sala olhando." },
-    Diferenciar: { t: "Você trava no 3º D: Diferenciar.", p: "Com o paciente estável, você precisa saber qual é a arritmia: QRS estreito ou largo, regular ou irregular, tem onda P ou não tem. É aqui que o flutter a 150 passa batido.", s: "No sábado é traçado atrás de traçado, até a leitura sair sem esforço." },
-    Decidir: { t: "Você trava no 4º D: Decidir.", p: "Você chega no ritmo, mas a conduta ainda pega. E tem taquiarritmia em que a droga que parece servir pra tudo pode piorar o paciente.", s: "No sábado a gente vai até a prescrição e a cardioversão, passo a passo." },
-    nenhum: { t: "Acertou os 4.", p: "Você passou pelos quatro Ds sem tropeçar.", s: "No sábado o ritmo é outro: o caso aparece, o tempo corre e você manda a conduta antes de mim." }
-  },
-  fora: {
-    titulo: "Obrigado pelo interesse.",
-    texto: "Este teste e a Imersão foram feitos para médicos e estudantes de medicina, porque o foco é a decisão de conduta que cabe ao médico na hora: a droga, a indicação e a execução da cardioversão.",
-    texto2: "Se quiser aprender eletro com o Dr. Vitor, ele publica casos toda semana no Instagram.",
-    link: { t: "@vitorcoutinhoandrade", href: "https://www.instagram.com/vitorcoutinhoandrade/" }
-  },
-  ponte: {
-    titulo: "Esses 4 pacientes foram o aquecimento.",
-    p: [
-      "Eu separei um sábado só pra isso: a <b>Imersão Taquiarritmias na Prática</b>.",
-      "Eu coloco o paciente na tela, com o eletro, e você me manda a sua conduta antes de eu mostrar a minha. Caso atrás de caso, pelos 4 Ds, até a medicação e a cardioversão.",
-      "Se errar, ótimo: ali não tem ninguém na maca."
-    ],
-    quando: "Sábado, 30 de janeiro · 9h às 13h (horário de Brasília)",
-    quando2: "Um dia ao vivo e online"
-  },
-  leva: [
-    { fase: "Assim que você garante", itens: [
-      "Aula bônus <b>Como se tornar a referência no plantão</b>, pra ser você a quem o colega pede ajuda",
-      "Desafio 1, pra você saber de onde parte",
-      "Grupo VIP fechado: só a equipe manda mensagem, só o que importa",
-      "Aula de boas-vindas com o mapa da jornada"] },
-    { fase: "Na semana do evento", itens: [
-      "Aula 1 · Como identificar as taquiarritmias no ECG",
-      "Aula 2 · Quando e como realizar a cardioversão elétrica",
-      "Aula 3 · Como prescrever antiarrítmicos no plantão",
-      "Desafio 2, pra comparar com o primeiro e ver o quanto você andou",
-      "Preparação para a Imersão, na véspera"] },
-    { fase: "No sábado", itens: ["O dia ao vivo comigo"] }
+
+  /* por onde começar: o primeiro D (1 → 4) em Ponto cego ou A preparar; se não houver, o primeiro em Sabe mais */
+  comeco: [
+    { t: "Comece pelo 1º D: Detectar.", p: "Antes de pensar em droga, a pergunta é se aquilo é arritmia ou uma taquicardia sinusal respondendo a febre, dor ou sangramento. Quem pula esse passo trata o número do monitor e não o paciente." },
+    { t: "Comece pelo 2º D: Determinar.", p: "Quando a arritmia está deixando o paciente instável, a conduta é sempre a mesma: cardioversão elétrica. Não dá pra atrasar o choque testando droga. É o passo que mais pesa quando a sala inteira está olhando pra você." },
+    { t: "Comece pelo 3º D: Diferenciar.", p: "Com o paciente estável, você precisa saber qual é a arritmia: QRS estreito ou largo, regular ou irregular, tem onda P ou não tem. É aqui que o flutter a 150 passa batido." },
+    { t: "Comece pelo 4º D: Decidir.", p: "Você chega no ritmo, mas a conduta ainda pega. E tem taquiarritmia em que a droga que parece servir pra tudo pode piorar o paciente." }
   ],
-  preco_apoio: "Menos do que duas horas de plantão.",
+  comeco_firme: { t: "Você está firme nos quatro.", p: "Você passou pelos quatro Ds sem tropeçar e confia em cada um. Até a Imersão, a jornada deixa isso mais rápido. No sábado, você manda a conduta antes de mim." },
+
+  resultado_titulo: "{nome}, este é o seu mapa dos 4 Ds.",
+  resultado_titulo_sem_nome: "Este é o seu mapa dos 4 Ds.",
+
+  /* a sua evolução até a Imersão: uma etapa por degrau; `linhas` = uma linha por frente a preparar */
+  evolucao: {
+    titulo: "A sua evolução até a Imersão.",
+    sub: "Do dia da compra até sábado, as suas frentes a preparar ficam assim.",
+    etapas: [
+      { n: 1, quando: "Assim que você garante", telas: ["tela-boas", "tela-bonus", "tela-des1", "tela-grupo"],
+        texto: "Aula de boas-vindas, aula bônus <b>Como se tornar a referência no plantão</b>, Desafio&nbsp;1 e grupo VIP.",
+        todas: "Em cada frente a preparar: o Desafio 1 mostra de onde você parte, e a aula da referência no plantão começa a tirar a necessidade de alguém do lado pra confirmar a sua conduta." },
+      { n: 2, quando: "Segunda a quarta · uma aula por dia", telas: ["tela-aula1", "tela-aula2", "tela-aula3"],
+        texto: "Aula 1 · Como identificar as taquiarritmias no ECG. Aula 2 · Quando e como realizar a cardioversão elétrica. Aula 3 · Como prescrever antiarrítmicos no plantão.",
+        por_d: [
+          "na Aula 1, você aprende a separar no eletro a taquicardia sinusal da taquiarritmia de verdade.",
+          "na Aula 2, você aprende quando a instabilidade pede cardioversão e como fazer.",
+          "na Aula 1, QRS estreito ou largo, regular ou irregular, com onda P ou sem, até nomear o ritmo.",
+          "na Aula 3, qual antiarrítmico, como prescrever e quando ele não pode. Na Aula 2, quando a decisão é cardioverter."
+        ],
+        aulas_d: [[0], [1], [0], [2, 1]] },
+      { n: 3, quando: "Quinta · Desafio 2", telas: ["tela-des2"],
+        texto: "Você refaz o teste e compara com o Desafio 1.",
+        todas: "Você vê, em número, o quanto andou desde a compra, e as suas frentes a preparar chegam no sábado com uma semana de treino." },
+      { n: 4, quando: "Sábado, 30/01 · a Imersão, ao vivo comigo", telas: ["tela-sala"], vivo: true,
+        texto: "Das 9h às 13h, online. Eu coloco o paciente na tela, com o eletro, e você me manda a sua conduta antes de eu mostrar a minha. Fibrilação atrial, taquicardia supraventricular, flutter, taquicardia ventricular: caso atrás de caso, pelos 4 Ds, até a droga e a cardioversão.",
+        todas: "Detectar, Determinar, Diferenciar e Decidir: as quatro perguntas, na ordem, em todo paciente." }
+    ],
+    fecho: "Você chega na Imersão com {frentes} bem mais {preparada}. E no sábado coloca tudo em prática comigo.",
+    fecho_firme: "Você chega na Imersão com os 4 Ds afiados. E no sábado coloca tudo em prática comigo."
+  },
+
+  casos_titulo: "Os 4 casos, com a resposta.",
+
+  ponte: {
+    titulo: "Esses 4 pacientes foram o seu ponto de partida.",
+    p: [
+      "O resto do caminho é a <b>Imersão Taquiarritmias na Prática</b>: a jornada que começa no dia em que você garante o ingresso e termina no sábado, ao vivo comigo. Você aprende qual droga usar, como prescrever e quando cardioverter, do eletro à decisão.",
+      "Se errar no sábado, ótimo: ali não tem ninguém na maca."
+    ],
+    quando: "Sábado, 30 de janeiro · 9h às 13h (horário de Brasília) · ao vivo e online"
+  },
+  /* o que vem com o ingresso: os itens do bilhete da página aberta (copy/01, aprovada) */
+  leva: [
+    "O dia ao vivo comigo, com os casos na tela",
+    "Aula de boas-vindas e a aula bônus <b>Como se tornar a referência no plantão</b>",
+    "Desafio&nbsp;1 e o grupo VIP",
+    "3 aulas na semana do evento, o Desafio&nbsp;2 e a preparação"
+  ],
+  preco_apoio: "Menos do que duas horas de plantão.",
   preco_sobe: "Conforme os ingressos vão saindo, o lote vira e o preço sobe.",
-  garantia: "<b>7 dias de garantia.</b> Assiste ao que já está liberado, entra no grupo VIP e sente como é. Se não for pra você, é só pedir que eu devolvo todo o seu dinheiro.",
+  garantia_t: "7 dias de garantia.",
+  garantia: "Assiste ao que já está liberado, entra no grupo VIP e sente como é. Se não for pra você, é só pedir que eu devolvo todo o seu dinheiro.",
   perguntas: [
     ["E se eu tenho dificuldade com ECG?", "Vem do mesmo jeito. A Aula 1 da semana do evento é pra isso, e no sábado eu vou do traçado até a conduta."],
     ["E se eu tiver plantão no sábado?", "Se der, troca. São 4 horas, das 9h às 13h, e a Imersão foi feita pra ser vivida ao vivo: você manda a conduta e eu respondo na hora."],
     ["Como recebo o acesso?", "No e‑mail e no WhatsApp que você colocou no checkout, logo depois da compra."],
     ["Sou estudante, posso?", "Pode. É para médicos e estudantes de medicina."]
-  ]
+  ],
+
+  fora: {
+    titulo: "Obrigado pelo interesse.",
+    texto: "Este teste e a Imersão foram feitos para médicos e estudantes de medicina, porque o foco é a decisão de conduta que cabe ao médico na hora: a droga, a indicação e a execução da cardioversão.",
+    texto2: "Se quiser aprender eletro com o Dr. Vitor, ele publica casos toda semana no Instagram.",
+    link: { t: "@vitorcoutinhoandrade", href: "https://www.instagram.com/vitorcoutinhoandrade/" }
+  }
 };

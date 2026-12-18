@@ -17,7 +17,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const $ = s => app.querySelector(s);
   const SETA = '<svg class="seta" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
-  const V = "20261218f";
+  const V = "20261218g";
   // a faixa vermelha da página aberta, com as mesmas frases (Matheus, 17/12)
   const FAIXA = ["Do eletro à cardioversão", "Imersão ao vivo", "Caso atrás de caso", "Domine a conduta", "Sábado, 30/01 · 9h"].map(x => `<span>${x}</span>`).join("");
 
@@ -96,7 +96,7 @@
   const CURTA = /(^|[\s(“"])(a|o|e|é|de|da|do|das|dos|na|no|nas|nos|em|um|uma|com|que|pra|pro|ao|à|se|os|as|eu|me|te|já|só|não|nem|sem|por|mas|há|\d+) (?=\S)/gi;
   const UMA = /(^|[\s(“"])(a|o|e|é|à|\d+) (?=\S)/gi;
   function cola(raiz) {
-    const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest("svg,script,style,output,input,textarea") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest("svg,script,style,output,input,textarea,[data-sem-cola]") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
     const ns = []; while (w.nextNode()) ns.push(w.currentNode);
     ns.forEach(n => {
       let t = n.nodeValue; const t0 = t;
@@ -162,7 +162,7 @@
     const slot = '<div class="slot-capa" id="slot-capa"></div>';
     mostrar(`<div class="tela capa">
       <p class="chapeu">${esc(Q.capa.nome)}</p>
-      <h1><span class="h1a">${esc(Q.capa.titulo1)}</span> ${esc(Q.capa.titulo2)}</h1>
+      <h1 data-sem-cola>${Q.capa.titulo1 ? `<span class="h1a">${esc(Q.capa.titulo1)}</span> ` : ""}${esc(Q.capa.titulo2)}</h1>
       <p class="lead">${esc(Q.capa.texto)}</p>
       ${slot}
       <button class="bt" id="comecar" type="button"><span>${esc(Q.capa.botao)}</span>${SETA}</button>

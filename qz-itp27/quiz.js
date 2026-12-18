@@ -37,9 +37,10 @@ window.QUIZ = {
 
   capa: {
     nome: "Onde você trava na taquiarritmia?",
-    titulo1: "Taquicardia no monitor.",
-    titulo2: "Qual é o seu primeiro passo?",
-    texto: "4 pacientes, um eletro cada. Em 3 minutos você descobre onde a sua conduta trava quando chega uma taquiarritmia e recebe a resposta comentada de cada caso, pra saber o que fazer no próximo plantão.",
+    // headline e sub-headline escolhidas pelo Matheus em 18/12 (opção 1 de 3); titulo1 vazio: o título é uma frase só
+    titulo1: "",
+    titulo2: "Descubra antes que o\u00a0próximo paciente taquicárdico\u00a0chegue.",   // quebra à mão (o título não passa pelo cola)
+    texto: "Você atende 4 pacientes de plantão, com o eletro de cada um na tela, e em 3 minutos vê em que decisão a sua conduta trava. No fim, recebe a resposta comentada de cada caso e entra no próximo plantão sabendo o que fazer.",
     botao: "Ver onde eu travo",
     assinatura: "Dr. Vitor Coutinho · cardiologista · InCor (USP) · 10 anos de emergência"
   },

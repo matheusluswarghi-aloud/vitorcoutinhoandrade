@@ -29,7 +29,7 @@ window.QUIZ = {
       pergunta: "Qual taquiarritmia estamos enfrentando?",
       cena: "QRS estreito ou largo, regular ou irregular, com onda P ou sem." },
     { chave: "decidir", nome: "Decidir", conf: "conf_decidir", caso: "caso4",
-      regua_t: "Decidir a conduta: droga ou choque", regua_cena: "qual droga, como prescrever, ou a hora de cardioverter",
+      regua_t: "Escolher a conduta: droga ou choque", regua_cena: "qual droga, como prescrever, ou a hora de cardioverter",
       decisao: "Qual é a conduta?",
       pergunta: "Qual estratégia terapêutica é apropriada para esse paciente?",
       cena: "Qual droga, como prescrever, ou a hora de cardioverter." }

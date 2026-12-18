@@ -120,6 +120,12 @@ body.na-capa #slot-mapa,body.sem-mapa #slot-mapa{display:none}
 @keyframes acende{0%,35%{fill:var(--alarme)}100%{fill:var(--texto2)}}
 .mapa-svg .dst1{font-weight:900;fill:var(--texto)}
 .mapa-svg .dst2{font-weight:800;fill:var(--alarme)}
+/* o ponto final (6.1): "Onde você trava" até a transição; com .imersao, entra "Imersão · sáb 30/01" no lugar */
+.mapa-svg .dst text{transform-box:fill-box;transition:opacity .4s ease var(--imersao,0s),transform .5s cubic-bezier(.2,.7,.2,1) var(--imersao,0s)}
+.mapa-svg .dst-i text{opacity:0;transform:translateY(calc(7*var(--u)))}
+.mapa-svg.imersao .dst-n text{opacity:0;transform:translateY(-7px)}
+.mapa-svg.imersao .dst-i text{opacity:1;transform:none}
+.js .mapa-svg.imersao .dst-i .dst1{animation:revela 1.6s ease var(--imersao,0s) both}
 .mapa-svg .rot{font-weight:800;fill:var(--texto2);transform-box:fill-box;transform-origin:0 50%;transition:fill .35s ease var(--atraso,0s),opacity .35s ease var(--revela,0s),transform .45s cubic-bezier(.2,.7,.2,1) var(--revela,0s)}
 .mapa-svg .no1{stroke-width:1.4}
 /* a revelação (v6): até ela, o rótulo simples; nela, o nome do D entra no lugar, um galho de cada vez,
@@ -144,7 +150,7 @@ body.na-capa #slot-mapa,body.sem-mapa #slot-mapa{display:none}
 .mapa-svg .nota{font-weight:800;fill:var(--texto);transition:fill .35s ease var(--atraso,0s)}
 .mapa-svg .galho-txt.baixa .nota,.mapa-svg .galho-txt.aceso .nota{fill:var(--alarme)}
 .mapa-svg .st{font-weight:800;fill:var(--texto2);letter-spacing:.05em}
-.mapa-svg.seco .rot,.mapa-svg.seco .rotD,.mapa-svg.seco .st,.mapa-svg.seco .ln.halo,.mapa-svg.seco .estacao{animation:none!important}
+.mapa-svg.seco .rot,.mapa-svg.seco .rotD,.mapa-svg.seco .st,.mapa-svg.seco .ln.halo,.mapa-svg.seco .estacao,.mapa-svg.seco .dst text{animation:none!important}
 .mapa-svg .galho-txt.aceso .st{fill:var(--alarme)}
 /* a Imersão: o nó pulsa, e pulsa mais forte quando um galho chega */
 .mapa-svg .anel{fill:none;stroke:var(--alarme);stroke-width:1.6;transform-box:fill-box;transform-origin:center;animation:anel 2.2s ease-out infinite}
@@ -340,7 +346,11 @@ body.no-caso #slot-mapa{padding-top:calc(8*var(--u))}
 .comeco .fr{flex:none;width:calc(28*var(--u));height:calc(28*var(--u));margin-top:1px;border-radius:calc(5*var(--u));background:var(--alarme);color:var(--chao);font:900 calc(18*var(--u))/calc(28*var(--u)) var(--cond);text-align:center}
 .comeco .c-t{font:800 calc(18*var(--u))/1.3 var(--sans);letter-spacing:-.012em}
 .comeco p+p{margin-top:calc(8*var(--u));font-size:calc(16*var(--u));line-height:1.55;color:var(--texto2)}
-.revela>.bt{margin-top:calc(22*var(--u))}
+.revela>.bt,.transicao>.bt{margin-top:calc(22*var(--u))}
+/* a transição para a Imersão: o terceiro mapa troca o ponto final quando aparece na tela */
+.mapa-imersao{margin-top:calc(20*var(--u));padding:calc(14*var(--u)) calc(14*var(--u)) calc(12*var(--u))}
+.transicao .sub{margin-top:calc(18*var(--u))}
+.evo .erro{margin-top:calc(16*var(--u));color:var(--texto)}
 /* a revelação: o método como solução. O segundo mapa troca os rótulos pelos nomes dos Ds quando aparece na tela */
 .mapa-revela{margin-top:calc(20*var(--u));padding:calc(14*var(--u)) calc(14*var(--u)) calc(12*var(--u))}
 .ds-lista{list-style:none;margin-top:calc(18*var(--u));border-top:1px solid var(--linha)}
@@ -528,7 +538,6 @@ body:not(.no-res) .barra{display:none}
 /* desktop: mesma coluna, maior; a capa ganha a foto do Vitor ao lado */
 @media (min-width:760px){
   :root{--lado:calc(32*var(--u));--topo:calc(68*var(--u));--col:calc(640*var(--u))}
-  .marca .m1{display:block;margin-bottom:calc(3*var(--u))}
   .marca .m2{font-size:calc(21*var(--u))}
   .marca .m2 i{display:inline}
   .quem{font-size:calc(14*var(--u))}

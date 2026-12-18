@@ -11,7 +11,9 @@
    estado = { modo: "capa"|"quiz"|"pronto"|"resultado", tam: "cheio"|"compacto"|"grande", prof, plantao,
               notas:[n|null x4], casos:[bool x4], ativo: -1..3, baixas:[i…], status:[x4], certo:[bool x4], revela: bool }
    v6 (18/12): até a revelação, os galhos usam os rótulos simples (Q.galhos_rotulos); com revela: true, cada galho troca o
-   rótulo pelo nome do D, um de cada vez. O status (Firme, Ponto cego…) aparece no resultado com ou sem a revelação. */
+   rótulo pelo nome do D, um de cada vez. O status (Firme, Ponto cego…) aparece no resultado com ou sem a revelação.
+   v6.1 (18/12): o ponto final se chama "Onde você trava" (Q.destino.neutro) até a transição do resultado; com
+   imersao: true, os galhos descem de novo até ele e o rótulo vira "Imersão · sáb 30/01". Antes disso, nada de Imersão. */
 (function () {
   const NS = "http://www.w3.org/2000/svg";
   const parado = () => document.documentElement.classList.contains("js-parado");
@@ -79,8 +81,12 @@
       this.rot0 = novo("text", { class: "rot0", x: x0 + 12, y: y0 + g.rot0 * 0.36, "font-size": g.rot0 }, cTxt);
       this.rot1 = novo("text", { class: "rot0 rot1", x: x0 + 12, y: y0 + g.l2 + g.rot1 * 0.36, "font-size": g.rot1 }, cTxt);
       this.rot1a = novo("tspan", {}, this.rot1); this.rot1b = novo("tspan", {}, this.rot1);
-      novo("text", { class: "dst1", x: W, y: y0 + 4, "text-anchor": "end", "font-size": g.rot0 }, cTxt).textContent = alta(this.Q.destino.t);
-      novo("text", { class: "dst2", x: W, y: y0 + 4 + g.rot0 + 1, "text-anchor": "end", "font-size": g.rot0 - 1.5 }, cTxt).textContent = alta(this.Q.destino.data);
+      // o ponto final: o rótulo neutro e o da Imersão, um sobre o outro; a classe "imersao" troca um pelo outro
+      [["dst dst-n", this.Q.destino.neutro || ["", ""]], ["dst dst-i", [this.Q.destino.t, this.Q.destino.data]]].forEach(([cl, tx]) => {
+        const gD = novo("g", { class: cl }, cTxt);
+        novo("text", { class: "dst1", x: W, y: y0 + 4, "text-anchor": "end", "font-size": g.rot0 }, gD).textContent = alta(tx[0]);
+        novo("text", { class: "dst2", x: W, y: y0 + 4 + g.rot0 + 1, "text-anchor": "end", "font-size": g.rot0 - 1.5 }, gD).textContent = alta(tx[1]);
+      });
       novo("path", { class: "ln liga", d: `M${xn} ${y0 + g.rot0 + 10} V${yn - g.ra - 3}` }, cBase);
     }
     // os quatro galhos
@@ -135,7 +141,7 @@
     const anima = !sem && !parado(), es = ESP[this.tam];
     e = { modo: e.modo || "quiz", tam: e.tam || "cheio", dor: e.dor || null, prof: e.prof || null, plantao: e.plantao || null,
           notas: (e.notas || [null, null, null, null]).slice(0, 4), casos: (e.casos || [false, false, false, false]).slice(0, 4),
-          ativo: e.ativo == null ? -1 : e.ativo, baixas: e.baixas || [], status: e.status || null, certo: e.certo || null, revela: !!e.revela };
+          ativo: e.ativo == null ? -1 : e.ativo, baixas: e.baixas || [], status: e.status || null, certo: e.certo || null, revela: !!e.revela, imersao: !!e.imersao };
     this.caixa.dataset.modo = e.modo;
     // tronco
     const raiz = e.dor || e.prof;   // o tronco nasce na primeira resposta
@@ -180,8 +186,17 @@
       }
       if (!caso) { G.vB.style.strokeDashoffset = G.LB; G.hB.style.strokeDashoffset = G.LB; }
     });
-    // quando o último nome entra, a Imersão pulsa: os quatro chegam no mesmo ponto
+    // quando o último nome entra, o ponto final pulsa: os quatro chegam no mesmo lugar
     if (anima && e.revela && !a.revela) setTimeout(() => this.chega(), (0.25 + 3 * 0.55 + 0.6) * 1000);
+    // a transição para a Imersão: os galhos descem de novo até o ponto final, um depois do outro, e o rótulo troca
+    const virouImersao = anima && e.imersao && !a.imersao;
+    this.svg.classList.toggle("imersao", e.imersao);
+    this.svg.style.setProperty("--imersao", virouImersao ? "0.95s" : "0s");
+    if (virouImersao) this.galhos.forEach((G, i) => {
+      if (!e.casos[i]) return;
+      const at = i * 140, fim = i === 3 ? () => this.chega() : null;
+      this.desenha(G.vB, G.LB, 700, G.cab, at, fim); this.desenha(G.hB, G.LB, 700, null, at);
+    });
     const muda = a.modo !== e.modo || sem;
     this.est = e;
     if (muda) this.fluxo();

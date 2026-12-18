@@ -7,9 +7,10 @@
    `d` num caso = o índice do D que ele testa (0 Detectar, 1 Determinar, 2 Diferenciar, 3 Decidir).
    `galho` = o rótulo exato que entra no mapa depois da resposta (copy v5, "O caminho que se desenha"). */
 window.QUIZ = {
-  VERSAO: "2026-12-18c",
+  VERSAO: "2026-12-18d",
   nome: "Onde você trava na taquiarritmia?",
-  destino: { t: "Imersão", data: "sáb 30/01", longo: "Imersão · sábado, 30/01" },
+  // o ponto final do caminho: até a transição do resultado ele é "Onde você trava" (copy 6.1: a Imersão só aparece lá)
+  destino: { t: "Imersão", data: "sáb 30/01", longo: "Imersão · sábado, 30/01", neutro: ["Onde você", "trava"] },
 
   /* os 4 Ds, com a pergunta do Vitor (texto exato da imagem dele, 18/12) */
   ds: [
@@ -129,7 +130,7 @@ window.QUIZ = {
       texto: "Na próxima tela: onde a sua conduta trava, o que fazer com isso e a resposta comentada de cada um dos 4 casos.",
       email_obrigatorio: false,
       botao: "Ver meu resultado",
-      aviso: "Ao continuar, você aceita receber mensagens do Dr. Vitor Coutinho no WhatsApp e no e‑mail sobre a Imersão Taquiarritmias na Prática. Você pode pedir para sair a qualquer momento. Seus dados não são repassados a ninguém." }
+      aviso: "Ao continuar, você aceita receber mensagens do Dr. Vitor Coutinho no WhatsApp e no e‑mail. Você pode pedir para sair a qualquer momento. Seus dados não são repassados a ninguém." }
   ],
 
   /* status de cada D: nota alta = 6 ou mais (copy v5, "Como calcular") */
@@ -144,11 +145,11 @@ window.QUIZ = {
   /* perfil (copy v5.1, 18/12): sai pelos casos errados e, sem erro, pela nota; as frentes a preparar seguem valendo para
      o mapa e para a evolução */
   perfis: {
-    lugar: { nome: "Os 4 Ds no lugar", texto: "Você confia nas quatro perguntas e a sua conduta confirmou. Na Imersão o jogo é outro: o caso aparece, o tempo corre e você manda a conduta antes de mim, inclusive nos casos que fazem até médico experiente parar pra pensar." },
-    melhor: { nome: "Você decide melhor do que acha", texto: "Você acertou os 4 pacientes, mas a sua nota não acompanhou. A conduta já está aí. Falta a segurança de falar em voz alta, na frente da equipe, sem precisar de alguém do lado pra confirmar. Até a Imersão, você treina cada frente até a nota bater com o que você já sabe." },
-    uma: { nome: "Uma conduta a acertar", texto: "Em três dos quatro pacientes a sua conduta saiu certa. Em um, ainda pega, e é o tipo de buraco que só aparece com o paciente na frente. Até a Imersão, essa frente é trabalhada em cada etapa da jornada, e você chega no sábado com ela fechada." },
-    duas: { nome: "Duas condutas a acertar", texto: "Metade dos pacientes você conduziu certo. Nos outros dois, a conduta ainda não saiu de primeira. Até a Imersão, você treina essas duas frentes, uma etapa de cada vez, e chega no sábado com as quatro em ordem." },
-    tudo: { nome: "Tudo chega ao mesmo tempo", texto: "Hoje o eletro, a pressão, a droga e o choque chegam juntos na sua cabeça, e a decisão trava. Isso é falta de ordem. Os 4 Ds são essa ordem, e quem chega assim é quem mais ganha com a jornada até a Imersão." }
+    lugar: { nome: "Os 4 Ds no lugar", texto: "Você confia nas quatro perguntas e a sua conduta confirmou. O próximo passo é velocidade: o caso aparece, o tempo corre e a conduta sai, inclusive nos casos que fazem até médico experiente parar pra pensar." },
+    melhor: { nome: "Você decide melhor do que acha", texto: "Você acertou os 4 pacientes, mas a sua nota não acompanhou. A conduta já está aí. Falta a segurança de falar em voz alta, na frente da equipe, sem precisar de alguém do lado pra confirmar. O próximo passo é treinar cada frente até a nota bater com o que você já sabe." },
+    uma: { nome: "Uma conduta a acertar", texto: "Em três dos quatro pacientes a sua conduta saiu certa. Em um, ainda pega, e é o tipo de buraco que só aparece com o paciente na frente, e dá pra fechar antes que ele apareça de verdade." },
+    duas: { nome: "Duas condutas a acertar", texto: "Metade dos pacientes você conduziu certo. Nos outros dois, a conduta ainda não saiu de primeira. Treinando essas duas frentes, uma de cada vez, as quatro entram em ordem." },
+    tudo: { nome: "Tudo chega ao mesmo tempo", texto: "Hoje o eletro, a pressão, a droga e o choque chegam juntos na sua cabeça, e a decisão trava. Isso é falta de ordem. Os 4 Ds são essa ordem, e quem está assim é quem mais ganha seguindo ela." }
   },
 
   /* por onde começar: o primeiro D (1 → 4) em Ponto cego ou A preparar; se não houver, o primeiro em Sabe mais */
@@ -158,7 +159,7 @@ window.QUIZ = {
     { t: "Comece pelo 3º D: Diferenciar.", p: "Com o paciente estável, você precisa saber qual é a arritmia: QRS estreito ou largo, regular ou irregular, tem onda P ou não tem. É aqui que o flutter a 150 passa batido." },
     { t: "Comece pelo 4º D: Decidir.", p: "Você chega no ritmo, mas a conduta ainda pega. E tem taquiarritmia em que a droga que parece servir pra tudo pode piorar o paciente." }
   ],
-  comeco_firme: { t: "Você está firme nos quatro.", p: "Você passou pelos quatro Ds sem tropeçar e confia em cada um. Até a Imersão, a jornada deixa isso mais rápido. No sábado, você manda a conduta antes de mim." },
+  comeco_firme: { t: "Você está firme nos quatro.", p: "Você passou pelos quatro Ds sem tropeçar e confia em cada um. O que falta agora é velocidade, com o caso na tela e o tempo correndo." },
 
   /* topo do resultado: o problema (ainda sem o nome dos Ds) */
   resultado_titulo: "{nome}, é aqui que a sua conduta trava.",
@@ -207,19 +208,19 @@ window.QUIZ = {
         todas: "Detectar, Determinar, Diferenciar e Decidir: as quatro perguntas, na ordem, em todo paciente." }
     ],
     fecho: "Você chega na Imersão com {frentes} bem mais {preparada}. E no sábado coloca tudo em prática comigo.",
-    fecho_firme: "Você chega na Imersão com os 4 Ds afiados. E no sábado coloca tudo em prática comigo."
+    fecho_firme: "Você chega na Imersão com os 4 Ds afiados. E no sábado coloca tudo em prática comigo.",
+    erro: "Se errar no sábado, ótimo: ali não tem ninguém na maca."
   },
 
   casos_titulo: "Os 4 casos, com a resposta.",
 
-  ponte: {
+  /* a transição (6.1): só aqui a Imersão aparece pela primeira vez; o ponto final do mapa vira "Imersão · sáb 30/01",
+     vem o primeiro botão de ingresso e a barra fixa passa a aparecer */
+  transicao: {
     titulo: "Esses 4 pacientes foram o seu ponto de partida.",
-    p: [
-      "O resto do caminho é a <b>Imersão Taquiarritmias na Prática</b>: uma jornada que começa de imediato e termina no sábado, ao vivo comigo. Você aprende qual droga usar, como prescrever e quando cardioverter, do eletro à decisão, pra saber a conduta no próximo paciente taquicárdico do seu plantão.",
-      "Se errar no sábado, ótimo: ali não tem ninguém na maca."
-    ],
-    quando: "Sábado, 30 de janeiro · 9h às 13h (horário de Brasília) · ao vivo e online"
+    texto: "Pra fechar essas frentes, eu montei a <b>Imersão Taquiarritmias na Prática</b>: uma jornada que começa de imediato e termina num sábado ao vivo comigo. Você aprende qual droga usar, como prescrever e quando cardioverter, do eletro à decisão, pra saber a conduta no próximo paciente taquicárdico do seu plantão."
   },
+  quando: "Sábado, 30 de janeiro · 9h às 13h (horário de Brasília) · ao vivo e online",
   /* o que vem com o ingresso: os itens do bilhete da página aberta (copy/01, aprovada) */
   leva: [
     "O dia ao vivo comigo, com os casos na tela",
@@ -240,7 +241,7 @@ window.QUIZ = {
 
   fora: {
     titulo: "Obrigado pelo interesse.",
-    texto: "Este teste e a Imersão foram feitos para médicos e estudantes de medicina, porque o foco é a decisão de conduta que cabe ao médico na hora: a droga, a indicação e a execução da cardioversão.",
+    texto: "Este teste foi feito para médicos e estudantes de medicina, porque o foco é a decisão de conduta que cabe ao médico na hora: a droga, a indicação e a execução da cardioversão.",
     texto2: "Se quiser aprender eletro com o Dr. Vitor, ele publica casos toda semana no Instagram.",
     link: { t: "@vitorcoutinhoandrade", href: "https://www.instagram.com/vitorcoutinhoandrade/" }
   }

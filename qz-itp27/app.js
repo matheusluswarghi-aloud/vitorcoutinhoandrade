@@ -17,7 +17,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const $ = s => app.querySelector(s);
   const SETA = '<svg class="seta" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
-  const V = "20261218g";
+  const V = "20261218h";
   // a faixa vermelha da página aberta, com as mesmas frases (Matheus, 17/12)
   const FAIXA = ["Do eletro à cardioversão", "Imersão ao vivo", "Caso atrás de caso", "Domine a conduta", "Sábado, 30/01 · 9h"].map(x => `<span>${x}</span>`).join("");
 
@@ -493,6 +493,15 @@
         <ol class="ds-lista">${DS.map((D, i) => `<li><span class="num">${i + 1}</span><div><b>${esc(D.nome)}</b><span>${esc(D.pergunta)}</span></div></li>`).join("")}</ol>
         <div class="perfil"><p class="chapeu">${esc(Q.revela.perfil.replace("{perfil}", P.nome))}</p><p>${esc(P.texto)}</p></div>
         <div class="comeco${R.comeco > -1 ? "" : " firme"}">${R.comeco > -1 ? `<span class="fr">${R.comeco + 1}</span>` : ""}<div><p class="c-t">${esc(C.t)}</p><p>${esc(C.p)}</p></div></div>
+      </section>
+      <section class="gab">
+        <h2 class="hc">Os 4 casos, <mark>com a resposta.</mark></h2><i class="mon" aria-hidden="true"></i>
+        <div class="perg gab-l">${gab}</div>
+      </section>
+      <section class="transicao" id="transicao">
+        <h2 class="hc">Esses 4 pacientes foram <mark>o seu ponto de partida.</mark></h2><i class="mon" aria-hidden="true"></i>
+        <div class="mapa mapa-imersao" id="mapa-imersao"></div>
+        <p class="sub">${Q.transicao.texto}</p>
         ${btn("comprar1")}
       </section>
       <div class="faixa" aria-hidden="true"><div class="corre">${FAIXA}${FAIXA}</div></div>
@@ -504,16 +513,11 @@
           <ol class="degraus">${degraus}</ol>
         </div>
         <p class="fecho">${esc(fecho)}</p>
-      </section>
-      <section class="gab">
-        <h2 class="hc">Os 4 casos, <mark>com a resposta.</mark></h2><i class="mon" aria-hidden="true"></i>
-        <div class="perg gab-l">${gab}</div>
+        <p class="sub erro">${esc(Q.evolucao.erro)}</p>
       </section>
       <section class="oferta" id="oferta">
-        <h2 class="hc">Esses 4 pacientes foram <mark>o seu ponto de partida.</mark></h2><i class="mon" aria-hidden="true"></i>
-        ${Q.ponte.p.map(x => `<p class="sub">${x}</p>`).join("")}
         <figure class="foto"><div class="tr-fundo">${window.TIRA_FUNDO || ""}</div><img class="vq" src="img/vitor-quem.webp?v=${V}" width="800" height="956" alt="Dr. Vitor Coutinho, de jaleco e estetoscópio" draggable="false" loading="lazy"><figcaption class="leg">Dr. Vitor Coutinho<span>Cardiologista · 10 anos de emergência</span></figcaption></figure>
-        <p class="data-l">${esc(Q.ponte.quando)}</p>
+        <p class="data-l">${esc(Q.quando)}</p>
         <div class="ing grande" id="bilhete">
           <div class="l1"><span>Ingresso</span><b>${esc(L.nome)}</b></div>
           <p class="titulo">Imersão Taquiarritmias na Prática</p>
@@ -548,6 +552,17 @@
         const io1 = new IntersectionObserver(es => { if (es[0].isIntersecting) vai(); }, { threshold: 0.9, rootMargin: "0px 0px -18% 0px" });
         const io2 = new IntersectionObserver(es => { if (es[0].isIntersecting) vai(); }, { rootMargin: "0px 0px -45% 0px" });
         io1.observe(cx); io2.observe(lista);
+      }
+      const cx3 = document.getElementById("mapa-imersao"), m3 = new Mapa(cx3, Q), est3 = Object.assign({}, est2, { revela: true, imersao: false });
+      m3.pinta(est3);
+      let entrou = false;
+      const imersao = () => { if (entrou) return; entrou = true; m3.pinta(Object.assign({}, est3, { imersao: true })); };
+      if (PARADO || !("IntersectionObserver" in window)) imersao();
+      else {
+        const vai3 = () => { io3.disconnect(); io4.disconnect(); setTimeout(imersao, 250); };
+        const io3 = new IntersectionObserver(es => { if (es[0].isIntersecting) vai3(); }, { threshold: 0.9, rootMargin: "0px 0px -18% 0px" });
+        const io4 = new IntersectionObserver(es => { if (es[0].isIntersecting) vai3(); }, { rootMargin: "0px 0px -45% 0px" });
+        io3.observe(cx3); io4.observe(cx3.nextElementSibling);
       }
       montaResultado(R);
     } });

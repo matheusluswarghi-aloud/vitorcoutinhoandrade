@@ -116,11 +116,26 @@ body.na-capa #slot-mapa,body.sem-mapa #slot-mapa{display:none}
 .mapa-svg.g-compacto text{stroke-width:calc(3*var(--u))}
 .mapa-svg .rot0{font-weight:800;fill:var(--texto2)}
 .mapa-svg .rot0 tspan{transition:fill .3s}
-.js .mapa-svg tspan.acende{animation:acende 1.6s ease}
+.js .mapa-svg .acende{animation:acende 1.6s ease}
 @keyframes acende{0%,35%{fill:var(--alarme)}100%{fill:var(--texto2)}}
 .mapa-svg .dst1{font-weight:900;fill:var(--texto)}
 .mapa-svg .dst2{font-weight:800;fill:var(--alarme)}
-.mapa-svg .rot{font-weight:800;fill:var(--texto2);transition:fill .35s ease var(--atraso,0s)}
+.mapa-svg .rot{font-weight:800;fill:var(--texto2);transform-box:fill-box;transform-origin:0 50%;transition:fill .35s ease var(--atraso,0s),opacity .35s ease var(--revela,0s),transform .45s cubic-bezier(.2,.7,.2,1) var(--revela,0s)}
+.mapa-svg .no1{stroke-width:1.4}
+/* a revelação (v6): até ela, o rótulo simples; nela, o nome do D entra no lugar, um galho de cada vez,
+   e o galho acende junto (brilho no traço e a estação pulsando) */
+.mapa-svg .galho-txt .rotD{opacity:0;transform:translateY(calc(7*var(--u)))}
+.mapa-svg .galho-txt.revelado .rot:not(.rotD){opacity:0;transform:translateY(-7px)}
+.mapa-svg .galho-txt.revelado .rotD{opacity:1;transform:none;transition:opacity .4s ease var(--revela,0s),transform .5s cubic-bezier(.2,.7,.2,1) var(--revela,0s)}
+.js .mapa-svg .galho-txt.revelado .rotD{animation:revela 1.6s ease var(--revela,0s) both}
+@keyframes revela{0%,40%{fill:var(--alarme)}}
+.js .mapa-svg .ln.halo.revelado{animation:halo-rev 1.4s ease var(--revela,0s)}
+@keyframes halo-rev{30%{opacity:.62}}
+.js .mapa-svg .estacao.revelado{animation:est-rev .9s cubic-bezier(.3,1.6,.5,1) var(--revela,0s)}
+@keyframes est-rev{40%{transform:scale(1.9)}}
+/* o status de cada galho (Firme, Ponto cego…): aparece no resultado, um depois do outro, com ou sem a revelação */
+.mapa-svg .st{opacity:0;transition:opacity .45s ease var(--atraso,0s),fill .35s ease var(--atraso,0s)}
+.mapa-svg .galho-txt.com-st .st{opacity:1}
 .mapa-svg .rot .n{fill:var(--alarme)}
 .mapa-svg .galho-txt.feito .rot{fill:var(--texto)}
 .mapa-svg .galho-txt.ativo .rot,.mapa-svg .galho-txt.baixa .rot,.mapa-svg .galho-txt.aceso .rot{fill:var(--alarme)}
@@ -129,6 +144,7 @@ body.na-capa #slot-mapa,body.sem-mapa #slot-mapa{display:none}
 .mapa-svg .nota{font-weight:800;fill:var(--texto);transition:fill .35s ease var(--atraso,0s)}
 .mapa-svg .galho-txt.baixa .nota,.mapa-svg .galho-txt.aceso .nota{fill:var(--alarme)}
 .mapa-svg .st{font-weight:800;fill:var(--texto2);letter-spacing:.05em}
+.mapa-svg.seco .rot,.mapa-svg.seco .rotD,.mapa-svg.seco .st,.mapa-svg.seco .ln.halo,.mapa-svg.seco .estacao{animation:none!important}
 .mapa-svg .galho-txt.aceso .st{fill:var(--alarme)}
 /* a Imersão: o nó pulsa, e pulsa mais forte quando um galho chega */
 .mapa-svg .anel{fill:none;stroke:var(--alarme);stroke-width:1.6;transform-box:fill-box;transform-origin:center;animation:anel 2.2s ease-out infinite}
@@ -173,6 +189,8 @@ body.no-caso #slot-mapa{padding-top:calc(8*var(--u))}
 /* ===== capa ===== */
 .capa{padding-top:calc(14*var(--u));text-align:center}
 .capa h1{margin-top:calc(8*var(--u));font:800 calc(34*var(--u))/1.06 var(--sans);letter-spacing:-.03em;text-wrap:balance}
+/* a cena entra menor, e a pergunta é a frase grande do título (v6) */
+.capa h1 .h1a{display:block;margin-bottom:calc(5*var(--u));font-size:.68em;line-height:1.1;letter-spacing:-.02em;color:var(--texto2)}
 .capa .lead{margin:calc(14*var(--u)) auto 0;max-width:calc(480*var(--u));font-size:calc(16*var(--u));line-height:1.55;color:var(--texto2);text-wrap:pretty}
 .slot-capa{margin-top:calc(16*var(--u));text-align:left}
 .capa .bt{margin-top:calc(14*var(--u))}
@@ -205,6 +223,7 @@ body.no-caso #slot-mapa{padding-top:calc(8*var(--u))}
 .nota .num{font:900 calc(30*var(--u))/.9 var(--cond);color:var(--alarme);width:calc(18*var(--u));flex:none}
 .nota .nome{flex:1;min-width:0}
 .nota .nome b{display:block;font:800 calc(17*var(--u))/1.2 var(--sans)}
+.nota .nome .pg{display:block;margin-top:calc(3*var(--u));font-size:calc(15*var(--u));line-height:1.4;font-style:italic;color:var(--texto2)}
 .nota .pg{display:block;margin-top:calc(3*var(--u));font:600 calc(16*var(--u))/1.35 var(--sans);color:var(--texto)}
 .nota output{flex:none;width:calc(48*var(--u));height:calc(42*var(--u));border-radius:calc(8*var(--u));border:1px dashed var(--borda2);display:flex;align-items:center;justify-content:center;font:900 calc(24*var(--u))/1 var(--cond);color:var(--texto3);transition:background .2s,color .2s,border-color .2s}
 .nota .cena-d{margin:calc(6*var(--u)) 0 0 calc(30*var(--u));font-size:calc(15*var(--u));line-height:1.45;color:var(--texto2)}
@@ -321,7 +340,14 @@ body.no-caso #slot-mapa{padding-top:calc(8*var(--u))}
 .comeco .fr{flex:none;width:calc(28*var(--u));height:calc(28*var(--u));margin-top:1px;border-radius:calc(5*var(--u));background:var(--alarme);color:var(--chao);font:900 calc(18*var(--u))/calc(28*var(--u)) var(--cond);text-align:center}
 .comeco .c-t{font:800 calc(18*var(--u))/1.3 var(--sans);letter-spacing:-.012em}
 .comeco p+p{margin-top:calc(8*var(--u));font-size:calc(16*var(--u));line-height:1.55;color:var(--texto2)}
-.r-mapa>.bt{margin-top:calc(22*var(--u))}
+.revela>.bt{margin-top:calc(22*var(--u))}
+/* a revelação: o método como solução. O segundo mapa troca os rótulos pelos nomes dos Ds quando aparece na tela */
+.mapa-revela{margin-top:calc(20*var(--u));padding:calc(14*var(--u)) calc(14*var(--u)) calc(12*var(--u))}
+.ds-lista{list-style:none;margin-top:calc(18*var(--u));border-top:1px solid var(--linha)}
+.ds-lista li{display:grid;grid-template-columns:calc(30*var(--u)) minmax(0,1fr);gap:0 calc(12*var(--u));align-items:baseline;padding:calc(13*var(--u)) calc(2*var(--u)) calc(14*var(--u));border-bottom:1px solid var(--linha)}
+.ds-lista .num{font:900 calc(26*var(--u))/1 var(--cond);color:var(--alarme)}
+.ds-lista b{display:block;font:900 calc(23*var(--u))/1 var(--cond);text-transform:uppercase;letter-spacing:.02em}
+.ds-lista div>span{display:block;margin-top:calc(5*var(--u));font-size:calc(15.5*var(--u));line-height:1.45;color:var(--texto2);text-wrap:pretty}
 /* a faixa corrida da página aberta, de ponta a ponta da tela */
 .faixa{width:100vw;margin:calc(56*var(--u)) 0 0 calc(50% - 50vw);background:var(--alarme);color:var(--chao);overflow:hidden;white-space:nowrap;height:calc(48*var(--u));display:flex;align-items:center}
 .faixa .corre{display:flex;flex:none;animation:corre 32s linear infinite;will-change:transform}
@@ -509,17 +535,16 @@ body:not(.no-res) .barra{display:none}
   .q{padding-top:calc(30*var(--u))}
   .q h2{font-size:calc(31*var(--u))}
   .capa h1{font-size:calc(46*var(--u))}
-  .capa h1 .h1a{font-size:calc(23*var(--u))}
   .hc{font-size:calc(46*var(--u))}
   .res .sub{font-size:calc(17*var(--u))}
   .mon{max-width:calc(360*var(--u))}
   body.na-capa .palco{max-width:calc(1120*var(--u));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:0 calc(56*var(--u));align-items:center;padding-bottom:calc(28*var(--u))}
   body.na-capa #app{grid-column:1;grid-row:1}
-  body.na-capa .capa{text-align:left;padding:calc(22*var(--u)) 0 calc(8*var(--u))}
+  body.na-capa .capa{text-align:left;padding:calc(14*var(--u)) 0 calc(8*var(--u))}
   body.na-capa .capa h1{font-size:calc(44*var(--u))}
   body.na-capa .slot-capa{margin-top:calc(18*var(--u))}
   body.na-capa .capa .bt{margin-top:calc(18*var(--u))}
-  body.na-capa .capa .lead{margin-left:0}
+  body.na-capa .capa .lead{margin-left:0;max-width:none}
   body.na-capa .assina{justify-content:flex-start;margin-left:0}
   body.na-capa .capa .bt{max-width:none}
   body.no-caso #slot-mapa{max-width:calc(640*var(--u));margin:0 auto}
@@ -545,6 +570,8 @@ body:not(.no-res) .barra{display:none}
   .q-caso .pergunta{margin-top:calc(20*var(--u))}
   .dcard{padding:calc(18*var(--u)) calc(20*var(--u)) calc(16*var(--u));grid-template-columns:calc(26*var(--u)) minmax(0,1fr) auto}
   .dcard .st{max-width:none;font-size:calc(17*var(--u))}
+  .ds-lista{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(32*var(--u))}
+  .ds-lista b{font-size:calc(26*var(--u))}
   .trilha{padding-left:calc(58*var(--u))}
   .degrau .pino{left:-27px;width:calc(27*var(--u))}
   .telas.t1 .mini{max-width:calc(520*var(--u))}

@@ -1,39 +1,62 @@
 /* Quiz que vende o ingresso da Imersão Taquiarritmias na Prática · as telas.
-   Fonte da copy: 18-lancamento-pago/paginas-ingresso/copy/03-quiz.md (v5.1, 18/12, Copywriter) e quiz/casos.md.
+   Fonte da copy: 18-lancamento-pago/paginas-ingresso/copy/03-quiz.md (v6, 18/12, Copywriter) e quiz/casos.md.
+   v6: o quiz começa pelo problema e pela dor; até a revelação no resultado, as 4 decisões aparecem em linguagem simples,
+   sem "4 Ds" nem o nome de cada D.
    O motor (app.js) e o mapa (mapa.js) só leem daqui: mudou texto, opção ou caso → mude aqui e suba VERSAO.
    Tipos de tela: escolha · reguas (as 4 réguas dos Ds na mesma tela) · caso · captura.
    `d` num caso = o índice do D que ele testa (0 Detectar, 1 Determinar, 2 Diferenciar, 3 Decidir).
    `galho` = o rótulo exato que entra no mapa depois da resposta (copy v5, "O caminho que se desenha"). */
 window.QUIZ = {
-  VERSAO: "2026-12-18",
-  nome: "Seus 4 Ds na taquiarritmia",
+  VERSAO: "2026-12-18c",
+  nome: "Onde você trava na taquiarritmia?",
   destino: { t: "Imersão", data: "sáb 30/01", longo: "Imersão · sábado, 30/01" },
 
   /* os 4 Ds, com a pergunta do Vitor (texto exato da imagem dele, 18/12) */
   ds: [
     { chave: "detectar", nome: "Detectar", conf: "conf_detectar", caso: "caso1",
+      regua_t: "Perceber se é arritmia de verdade", regua_cena: "ou uma taquicardia respondendo a febre, dor ou sangramento",
+      decisao: "É arritmia de verdade?",
       pergunta: "É uma taquiarritmia ou uma resposta fisiológica a outra condição?",
       cena: "FC de 130 com febre, dor ou sangramento: é arritmia ou é o corpo respondendo?" },
     { chave: "determinar", nome: "Determinar", conf: "conf_determinar", caso: "caso2",
+      regua_t: "Ver se o paciente está instável", regua_cena: "por causa da arritmia: pressão caindo, frio, sonolento",
+      decisao: "O paciente está instável?",
       pergunta: "Existe instabilidade relacionada à arritmia?",
       cena: "Pressão caindo, paciente frio e sonolento: é a arritmia que está fazendo isso?" },
     { chave: "diferenciar", nome: "Diferenciar", conf: "conf_diferenciar", caso: "caso3",
+      regua_t: "Reconhecer o ritmo", regua_cena: "no eletro: QRS estreito ou largo, regular ou irregular, com onda P ou sem",
+      decisao: "Qual é o ritmo?",
       pergunta: "Qual taquiarritmia estamos enfrentando?",
       cena: "QRS estreito ou largo, regular ou irregular, com onda P ou sem." },
     { chave: "decidir", nome: "Decidir", conf: "conf_decidir", caso: "caso4",
+      regua_t: "Decidir a conduta: droga ou choque", regua_cena: "qual droga, como prescrever, ou a hora de cardioverter",
+      decisao: "Qual é a conduta?",
       pergunta: "Qual estratégia terapêutica é apropriada para esse paciente?",
       cena: "Qual droga, como prescrever, ou a hora de cardioverter." }
   ],
 
   capa: {
+    nome: "Onde você trava na taquiarritmia?",
     titulo1: "Taquicardia no monitor.",
-    titulo2: "Em qual dos 4 Ds você trava?",
-    texto: "Detectar, Determinar, Diferenciar e Decidir: é a ordem que eu sigo em todo paciente taquicárdico. Em 3 minutos e 4 pacientes, você monta o seu mapa e vê o que fazer em cada frente até a Imersão.",
-    botao: "Montar meu mapa",
+    titulo2: "Qual é o seu primeiro passo?",
+    texto: "4 pacientes, um eletro cada. Em 3 minutos você descobre onde a sua conduta trava quando chega uma taquiarritmia e recebe a resposta comentada de cada caso, pra saber o que fazer no próximo plantão.",
+    botao: "Ver onde eu travo",
     assinatura: "Dr. Vitor Coutinho · cardiologista · InCor (USP) · 10 anos de emergência"
   },
 
+  /* rótulos simples dos 4 galhos até a revelação (copy v6, "O caminho que se desenha") */
+  galhos_rotulos: ["É arritmia?", "Está instável?", "Qual ritmo?", "Qual conduta?"],
+
   telas: [
+    /* v6: a identificação com a dor vem logo depois da capa e vira o primeiro galho do caminho (chave `dor`) */
+    { chave: "dor", tipo: "escolha", titulo: "Quando chega um paciente taquicárdico no seu plantão, o que mais parece com você hoje?", opcoes: [
+      { v: "dor_trava", t: "A FC bate 180 no monitor, a enfermeira pergunta “faço o quê?” e eu preciso de um tempo pra pensar", galho: "Trava com a FC em 180" },
+      { v: "dor_droga_choque", t: "Fico entre a droga e o choque, sem saber o que vem primeiro", galho: "Droga ou choque?" },
+      { v: "dor_foto_grupo", t: "Tiro foto do eletro e mando no grupo antes de decidir", galho: "Foto no grupo" },
+      { v: "dor_confirmar", t: "Resolvo, mas preciso de alguém do lado pra confirmar", galho: "Precisa de confirmação" },
+      { v: "dor_sem_apoio", t: "Ainda não peguei esse paciente sem ninguém do lado", galho: "Ainda com apoio" },
+      { v: "dor_de_primeira", t: "Sei a conduta de primeira", galho: "Conduta de primeira" }
+    ] },
     { chave: "profissao", tipo: "escolha", titulo: "Antes de começar: você é…", opcoes: [
       { v: "medico_mais2", t: "Médico formado há mais de 2 anos", galho: "Médico há mais de 2 anos" },
       { v: "medico_menos2", t: "Médico formado há menos de 2 anos", galho: "Médico há menos de 2 anos" },
@@ -43,8 +66,8 @@ window.QUIZ = {
     ] },
     { chave: "seguranca", tipo: "reguas",
       cena: "Paciente taquicárdico na sua frente.",
-      titulo: "De 0 a 10, quanto você confia na sua resposta a cada pergunta?",
-      texto: "São as quatro perguntas que eu faço, sempre nesta ordem. Ninguém vê essas notas além de você.",
+      titulo: "De 0 a 10, quanta confiança você tem hoje para…",
+      texto: "Ninguém vê essas notas além de você.",
       botao: "Agora, o primeiro paciente" },
     { chave: "caso1", tipo: "caso", d: 0, ecg: "ecg/qz-c1.svg", ecg_wh: [528, 342], ecg_alt: "Eletro do paciente 1: DII e V1", derivs: "DII · V1",
       fc: "118", pa: "112x70",
@@ -101,8 +124,8 @@ window.QUIZ = {
       { v: "nao_da", t: "Ainda não dou plantão", galho: "Ainda sem plantão" }
     ] },
     { chave: "captura", tipo: "captura", titulo: "Seu resultado está pronto.",
-      galho: "Seu mapa está pronto",
-      texto: "Na próxima tela: o seu mapa dos 4 Ds, a sua evolução até a Imersão e a resposta comentada de cada um dos 4 casos.",
+      galho: "Seu resultado está pronto",
+      texto: "Na próxima tela: onde a sua conduta trava, o que fazer com isso e a resposta comentada de cada um dos 4 casos.",
       email_obrigatorio: false,
       botao: "Ver meu resultado",
       aviso: "Ao continuar, você aceita receber mensagens do Dr. Vitor Coutinho no WhatsApp e no e‑mail sobre a Imersão Taquiarritmias na Prática. Você pode pedir para sair a qualquer momento. Seus dados não são repassados a ninguém." }
@@ -136,8 +159,25 @@ window.QUIZ = {
   ],
   comeco_firme: { t: "Você está firme nos quatro.", p: "Você passou pelos quatro Ds sem tropeçar e confia em cada um. Até a Imersão, a jornada deixa isso mais rápido. No sábado, você manda a conduta antes de mim." },
 
-  resultado_titulo: "{nome}, este é o seu mapa dos 4 Ds.",
-  resultado_titulo_sem_nome: "Este é o seu mapa dos 4 Ds.",
+  /* topo do resultado: o problema (ainda sem o nome dos Ds) */
+  resultado_titulo: "{nome}, é aqui que a sua conduta trava.",
+  resultado_titulo_firme: "{nome}, a sua conduta passou pelas 4 decisões.",
+  voce_disse: {
+    dor_trava: "Você disse que, quando a FC bate 180 e a enfermeira pergunta “faço o quê?”, precisa de um tempo pra pensar.",
+    dor_droga_choque: "Você disse que fica entre a droga e o choque.",
+    dor_foto_grupo: "Você disse que manda foto do eletro no grupo antes de decidir.",
+    dor_confirmar: "Você disse que resolve, mas precisa de alguém do lado pra confirmar.",
+    dor_sem_apoio: "Você disse que ainda não pegou esse paciente sem ninguém do lado.",
+    dor_de_primeira: "Você disse que sabe a conduta de primeira."
+  },
+  olha: "Olha onde isso acontece, decisão por decisão:",
+  olha_primeira: "Olha se ela se sustenta, decisão por decisão:",
+  /* a revelação: o método como solução */
+  revela: {
+    titulo: "Essas 4 decisões, sempre nesta ordem, são o Método dos 4 Ds.",
+    texto: "É a ordem que eu sigo em todo paciente taquicárdico. A medicação só entra na última. Quem começa pela droga se enrola. Quem segue a ordem chega na conduta sem precisar de alguém do lado pra confirmar.",
+    perfil: "O seu perfil: {perfil}"
+  },
 
   /* a sua evolução até a Imersão: uma etapa por degrau; `linhas` = uma linha por frente a preparar */
   evolucao: {
@@ -174,7 +214,7 @@ window.QUIZ = {
   ponte: {
     titulo: "Esses 4 pacientes foram o seu ponto de partida.",
     p: [
-      "O resto do caminho é a <b>Imersão Taquiarritmias na Prática</b>: uma jornada que começa de imediato e termina no sábado, ao vivo comigo. Você aprende qual droga usar, como prescrever e quando cardioverter, do eletro à decisão.",
+      "O resto do caminho é a <b>Imersão Taquiarritmias na Prática</b>: uma jornada que começa de imediato e termina no sábado, ao vivo comigo. Você aprende qual droga usar, como prescrever e quando cardioverter, do eletro à decisão, pra saber a conduta no próximo paciente taquicárdico do seu plantão.",
       "Se errar no sábado, ótimo: ali não tem ninguém na maca."
     ],
     quando: "Sábado, 30 de janeiro · 9h às 13h (horário de Brasília) · ao vivo e online"

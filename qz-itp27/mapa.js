@@ -9,14 +9,16 @@
    status escrito em cada galho).
    API: const m = new Mapa(caixa, QUIZ); m.pinta(estado)
    estado = { modo: "capa"|"quiz"|"pronto"|"resultado", tam: "cheio"|"compacto"|"grande", prof, plantao,
-              notas:[n|null x4], casos:[bool x4], ativo: -1..3, baixas:[i…], status:[x4], certo:[bool x4] } */
+              notas:[n|null x4], casos:[bool x4], ativo: -1..3, baixas:[i…], status:[x4], certo:[bool x4], revela: bool }
+   v6 (18/12): até a revelação, os galhos usam os rótulos simples (Q.galhos_rotulos); com revela: true, cada galho troca o
+   rótulo pelo nome do D, um de cada vez. O status (Firme, Ponto cego…) aparece no resultado com ou sem a revelação. */
 (function () {
   const NS = "http://www.w3.org/2000/svg";
   const parado = () => document.documentElement.classList.contains("js-parado");
   const GEO = {
-    cheio: { H: 108, topo: 14, LY: [43, 61, 79, 97], d: 10, rot: 12.5, rot0: 13.5, nota: 12, r0: 4.5, ra: 9, rm: 3.8, rc: 3.8, rp: 2.2 },
+    cheio: { H: 118, topo: 14, l2: 17, LY: [57, 74, 91, 108], d: 10, rot: 12.5, rot0: 13.5, rot1: 12, nota: 12, r0: 4.5, ra: 9, rm: 3.8, rc: 3.8, rp: 2.2 },
     compacto: { H: 40, topo: 0, LY: [6, 15, 24, 33], d: 5, rot: 11, num: true, r0: 3.2, ra: 6.5, rm: 2.8, rc: 2.6, rp: 1.7 },
-    grande: { H: 194, topo: 16, LY: [52, 88, 124, 160], d: 12, rot: 14, rot0: 14, nota: 13, st: 12.5, r0: 5, ra: 11, rm: 4.6, rc: 4.4, rp: 2.6 }
+    grande: { H: 212, topo: 16, l2: 19, LY: [70, 106, 142, 178], d: 12, rot: 14, rot0: 14, rot1: 13, nota: 13, st: 12.5, r0: 5, ra: 11, rm: 4.6, rc: 4.4, rp: 2.6 }
   };
   const ESP = { cheio: [1.4, 0.2], compacto: [1.1, 0.13], grande: [1.8, 0.26] };   // espessura do trecho A: base + nota × passo
   const novo = (tag, at, pai) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (pai) pai.appendChild(e); return e; };
@@ -70,10 +72,13 @@
     novo("path", { class: "ln base", d: dt }, cBase);
     this.troncoViva = novo("path", { class: "ln viva tronco", d: dt }, cViva);
     this.no0 = novo("circle", { class: "no0", cx: x0, cy: y0, r: g.r0 }, cEst);
-    this.rot0 = this.rot0a = this.rot0b = null;
+    this.no1 = g.l2 ? novo("circle", { class: "no0 no1", cx: x0, cy: y0 + g.l2, r: g.r0 - 1 }, cEst) : null;
+    this.rot0 = this.rot1 = this.rot1a = this.rot1b = null;
     if (g.topo) {
+      // linha 1: a dor que a pessoa marcou (o primeiro galho); linha 2: profissão · plantão
       this.rot0 = novo("text", { class: "rot0", x: x0 + 12, y: y0 + g.rot0 * 0.36, "font-size": g.rot0 }, cTxt);
-      this.rot0a = novo("tspan", {}, this.rot0); this.rot0b = novo("tspan", {}, this.rot0);
+      this.rot1 = novo("text", { class: "rot0 rot1", x: x0 + 12, y: y0 + g.l2 + g.rot1 * 0.36, "font-size": g.rot1 }, cTxt);
+      this.rot1a = novo("tspan", {}, this.rot1); this.rot1b = novo("tspan", {}, this.rot1);
       novo("text", { class: "dst1", x: W, y: y0 + 4, "text-anchor": "end", "font-size": g.rot0 }, cTxt).textContent = alta(this.Q.destino.t);
       novo("text", { class: "dst2", x: W, y: y0 + 4 + g.rot0 + 1, "text-anchor": "end", "font-size": g.rot0 - 1.5 }, cTxt).textContent = alta(this.Q.destino.data);
       novo("path", { class: "ln liga", d: `M${xn} ${y0 + g.rot0 + 10} V${yn - g.ra - 3}` }, cBase);
@@ -92,7 +97,12 @@
       G.t = novo("g", { class: "galho-txt" }, cTxt);
       G.rot = novo("text", { class: "rot", x: x0 + g.d + 6, y: y + g.rot * 0.36, "font-size": g.rot }, G.t);
       novo("tspan", { class: "n" }, G.rot).textContent = String(i + 1);
-      if (!g.num) novo("tspan", {}, G.rot).textContent = " " + alta(D.nome);
+      G.rotS = g.num ? null : novo("tspan", {}, G.rot);
+      if (!g.num) {
+        G.rotD = novo("text", { class: "rot rotD", x: x0 + g.d + 6, y: y + g.rot * 0.36, "font-size": g.rot }, G.t);
+        novo("tspan", { class: "n" }, G.rotD).textContent = String(i + 1);
+        novo("tspan", {}, G.rotD).textContent = " " + alta(D.nome);
+      }
       if (g.nota) G.nota = novo("text", { class: "nota", x: xm - g.rc - 6, y: y + g.nota * 0.36, "text-anchor": "end", "font-size": g.nota }, G.t);
       if (g.st) G.st = novo("text", { class: "st", x: x0 + g.d + 6, y: y + g.rot * 0.36 + g.st + 5, "font-size": g.st }, G.t);
       G.cab = novo("circle", { class: "cabeca", cx: x0, cy: y - g.d, r: g.rp + 0.6 }, cCab);
@@ -123,32 +133,40 @@
   Mapa.prototype.aplica = function (e, sem) {
     const a = sem ? { modo: "", notas: [null, null, null, null], casos: [false, false, false, false] } : this.est;
     const anima = !sem && !parado(), es = ESP[this.tam];
-    e = { modo: e.modo || "quiz", tam: e.tam || "cheio", prof: e.prof || null, plantao: e.plantao || null,
+    e = { modo: e.modo || "quiz", tam: e.tam || "cheio", dor: e.dor || null, prof: e.prof || null, plantao: e.plantao || null,
           notas: (e.notas || [null, null, null, null]).slice(0, 4), casos: (e.casos || [false, false, false, false]).slice(0, 4),
-          ativo: e.ativo == null ? -1 : e.ativo, baixas: e.baixas || [], status: e.status || null, certo: e.certo || null };
+          ativo: e.ativo == null ? -1 : e.ativo, baixas: e.baixas || [], status: e.status || null, certo: e.certo || null, revela: !!e.revela };
     this.caixa.dataset.modo = e.modo;
     // tronco
-    this.no0.classList.toggle("on", !!e.prof);
+    const raiz = e.dor || e.prof;   // o tronco nasce na primeira resposta
+    this.no0.classList.toggle("on", !!raiz);
+    if (this.no1) this.no1.classList.toggle("on", !!e.prof);
     if (this.rot0) {
-      this.rot0a.textContent = e.prof ? alta(e.prof) : "VOCÊ";
-      this.rot0b.textContent = e.prof && e.plantao ? " · " + alta(e.plantao) : "";
-      if (anima && e.prof && !a.prof) this.acende(this.rot0a);
-      if (anima && e.plantao && !a.plantao) this.acende(this.rot0b);
+      this.rot0.textContent = e.dor ? alta(e.dor) : "VOCÊ";
+      this.rot1a.textContent = e.prof ? alta(e.prof) : "";
+      this.rot1b.textContent = e.prof && e.plantao ? " · " + alta(e.plantao) : "";
+      if (anima && e.dor && !a.dor) this.acende(this.rot0);
+      if (anima && e.prof && !a.prof) this.acende(this.rot1a);
+      if (anima && e.plantao && !a.plantao) this.acende(this.rot1b);
     }
-    if (e.prof && !a.prof) this.desenha(this.troncoViva, this.Lt, anima ? 480 : 0, null, 0);
-    if (!e.prof) this.troncoViva.style.strokeDashoffset = this.Lt;
+    if (raiz && !(a.dor || a.prof)) this.desenha(this.troncoViva, this.Lt, anima ? 480 : 0, null, 0);
+    if (!raiz) this.troncoViva.style.strokeDashoffset = this.Lt;
     // galhos
     let fila = 0;
     this.galhos.forEach((G, i) => {
       const n = e.notas[i], tem = n != null, tinha = a.notas[i] != null, caso = !!e.casos[i], tinhaCaso = !!a.casos[i];
       const st = e.modo === "resultado" && e.status ? e.status[i] : "";
-      const marca = { feito: tem, ativo: e.ativo === i, baixa: e.baixas.indexOf(i) > -1 && !st, aceso: !!st && st !== "firme",
+      const marca = { feito: tem, ativo: e.ativo === i, baixa: e.baixas.indexOf(i) > -1 && !st, aceso: !!st && st !== "firme", "com-st": !!st,
                       "st-firme": st === "firme", "st-ponto_cego": st === "ponto_cego", "st-sabe_mais": st === "sabe_mais", "st-a_preparar": st === "a_preparar" };
       [G.g, G.t, G.est, G.hA, G.hB].forEach(x => {
         for (const c in marca) x.classList.toggle(c, marca[c]);
-        x.style.setProperty("--atraso", anima && st && a.modo !== "resultado" ? (0.3 + i * 0.18) + "s" : "0s");
+        x.style.setProperty("--atraso", anima && st && a.modo !== "resultado" ? (1.05 + i * 0.38) + "s" : "0s");
       });
       G.est.classList.toggle("on", tem); G.est.classList.toggle("cheia", caso);
+      if (G.rotS) G.rotS.textContent = e.modo === "capa" ? "" : " " + alta((this.Q.galhos_rotulos || [])[i] || "");
+      // a revelação: o rótulo simples sai e entra o nome do D, um galho de cada vez, e o galho acende junto
+      const rv = anima && e.revela && !a.revela ? (0.25 + i * 0.55) + "s" : "0s";
+      [G.t, G.g, G.hA, G.hB, G.est].forEach(x => { x.classList.toggle("revelado", e.revela); x.style.setProperty("--revela", rv); });
       G.est.classList.toggle("errou", !!(st && e.certo && !e.certo[i]));
       if (G.nota) G.nota.textContent = tem ? n + "/10" : "";
       if (G.st) G.st.textContent = st ? alta(ROT_ST[st]) : "";
@@ -162,6 +180,8 @@
       }
       if (!caso) { G.vB.style.strokeDashoffset = G.LB; G.hB.style.strokeDashoffset = G.LB; }
     });
+    // quando o último nome entra, a Imersão pulsa: os quatro chegam no mesmo ponto
+    if (anima && e.revela && !a.revela) setTimeout(() => this.chega(), (0.25 + 3 * 0.55 + 0.6) * 1000);
     const muda = a.modo !== e.modo || sem;
     this.est = e;
     if (muda) this.fluxo();

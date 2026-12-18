@@ -17,7 +17,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const $ = s => app.querySelector(s);
   const SETA = '<svg class="seta" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
-  const V = "20261218d";
+  const V = "20261218e";
   // a faixa vermelha da página aberta, com as mesmas frases (Matheus, 17/12)
   const FAIXA = ["Do eletro à cardioversão", "Imersão ao vivo", "Caso atrás de caso", "Domine a conduta", "Sábado, 30/01 · 9h"].map(x => `<span>${x}</span>`).join("");
 
@@ -76,7 +76,7 @@
   function estadoMapa(modo, extra) {
     const r = st.r;
     return Object.assign({
-      modo, tam: "cheio", prof: galhoDe("profissao", r.profissao), plantao: galhoDe("plantao", r.plantao),
+      modo, tam: "cheio", dor: galhoDe("dor", r.dor), prof: galhoDe("profissao", r.profissao), plantao: galhoDe("plantao", r.plantao),
       notas: DS.map(D => typeof r[D.conf] === "number" ? r[D.conf] : null), casos: DS.map(D => !!r[D.caso]), ativo: -1, baixas: []
     }, extra || {});
   }
@@ -161,12 +161,12 @@
     st.pos = null; guardar();
     const slot = '<div class="slot-capa" id="slot-capa"></div>';
     mostrar(`<div class="tela capa">
-      <p class="chapeu">${esc(Q.capa.titulo1)}</p>
-      <h1>${esc(Q.capa.titulo2)}</h1>
+      <p class="chapeu">${esc(Q.capa.nome)}</p>
+      <h1><span class="h1a">${esc(Q.capa.titulo1)}</span> ${esc(Q.capa.titulo2)}</h1>
       <p class="lead">${esc(Q.capa.texto)}</p>
       ${slot}
-      <div class="assina"><img src="img/vitor-perfil.webp?v=${V}" alt="" width="44" height="44" draggable="false"><p>${esc(Q.capa.assinatura).replace("InCor (USP)", "InCor (USP)")}</p></div>
       <button class="bt" id="comecar" type="button"><span>${esc(Q.capa.botao)}</span>${SETA}</button>
+      <div class="assina"><img src="img/vitor-perfil.webp?v=${V}" alt="" width="44" height="44" draggable="false"><p>${esc(Q.capa.assinatura).replace("InCor (USP)", "InCor (USP)")}</p></div>
     </div>`, { classe: "na-capa", volta: false, legenda: ["", ""] , depois: () => {
       document.getElementById("slot-capa").appendChild(caixaMapa);
       mapa.pinta(estadoMapa("capa"));
@@ -219,9 +219,8 @@
     const linhas = DS.map((D, i) => {
       const v = st.r[D.conf], tem = typeof v === "number";
       return `<li class="nota${tem ? " tocada" : ""}" data-i="${i}">
-        <div class="cab"><span class="num">${i + 1}</span><span class="nome"><b>${esc(D.nome)}</b><span class="pg">${esc(D.pergunta)}</span></span><output aria-hidden="true">${tem ? v : "–"}</output></div>
-        <p class="cena-d">${esc(D.cena)}</p>
-        <input type="range" min="0" max="10" step="1" value="${tem ? v : 5}" aria-label="Sua confiança em ${esc(D.nome)}, de 0 a 10" style="--p:${tem ? v * 10 : 50}%">
+        <div class="cab"><span class="num">${i + 1}</span><span class="nome"><b>${esc(D.regua_t)}</b><span class="pg">${esc(D.regua_cena)}</span></span><output aria-hidden="true">${tem ? v : "–"}</output></div>
+        <input type="range" min="0" max="10" step="1" value="${tem ? v : 5}" aria-label="Sua confiança na pergunta ${i + 1}, de 0 a 10" style="--p:${tem ? v * 10 : 50}%">
         <div class="escala" aria-hidden="true"><span>0</span><span>5</span><span>10</span></div>
       </li>`;
     }).join("");
@@ -245,7 +244,7 @@
         st.r[D.conf] = v; guardar();
         li.classList.add("tocada"); out.textContent = v; r.style.setProperty("--p", v * 10 + "%");
         if (nova && !PARADO) { li.classList.remove("pulsa"); void li.offsetWidth; li.classList.add("pulsa"); }
-        const rot = D.nome + " " + v + "/10";
+        const rot = Q.galhos_rotulos[i] + " " + v + "/10";
         st.ultimo = rot; guardar();
         mapa.pinta(estadoMapa("quiz", { baixas: acende() })); legenda(rot, "", nova);
         confere();
@@ -263,7 +262,7 @@
   // ---------- casos ----------
   function caso(t) {
     const n = Q.telas.filter(x => x.tipo === "caso").indexOf(t) + 1, D = DS[t.d];
-    const cab = `Paciente ${n} de 4 · ${D.nome}`;
+    const cab = `Paciente ${n} de 4`;
     mostrar(`<div class="tela q q-caso">
       <p class="chapeu" id="chapeu-caso">${esc(cab)}</p>
       <figure class="ecg">
@@ -430,8 +429,12 @@
       ds: Object.fromEntries(DS.map((D, i) => [D.chave, { nota: R.notas[i], acertou: R.certo[i], status: R.status[i] }]))
     } });
     const P = Q.perfis[R.perfil], nome = ((st.dados || st.contato || {}).nome || "").trim().split(/\s+/)[0];
-    const titulo = nome ? Q.resultado_titulo.replace("{nome}", nome) : Q.resultado_titulo_sem_nome;
-    const tit = esc(titulo).replace(/(mapa dos 4 Ds\.)$/, "<mark>$1</mark>");
+    const firmeTodos = !R.frentes.length;
+    const base = firmeTodos ? Q.resultado_titulo_firme : Q.resultado_titulo;
+    const titulo = nome ? base.replace("{nome}", nome) : base.replace("{nome}, ", "").replace(/^./, c => c.toUpperCase());
+    const tit = esc(titulo).replace(/(conduta trava\.|pelas 4 decisões\.)$/, "<mark>$1</mark>");
+    const disse = (Q.voce_disse[st.r.dor] ? Q.voce_disse[st.r.dor] + " " : "") + (st.r.dor === "dor_de_primeira" ? Q.olha_primeira : Q.olha);
+    const revT = esc(Q.revela.titulo).replace(/(Método dos 4 Ds\.)$/, "<mark>$1</mark>");
     const C = R.comeco > -1 ? Q.comeco[R.comeco] : Q.comeco_firme;
     const casos = Q.telas.filter(t => t.tipo === "caso");
     const frentes = R.frentes.length ? R.frentes : [0, 1, 2, 3];
@@ -444,7 +447,7 @@
       const s = R.status[i], acesa = s !== "firme", comeco = i === R.comeco;
       return `<li class="dcard st-${s}${acesa ? " acesa" : ""}${comeco ? " comeco-d" : ""}">
         <span class="num">${i + 1}</span>
-        <div class="dtx"><span class="st">${esc(Q.status[s])}</span><b>${esc(D.nome)}</b><span class="pg">${esc(D.pergunta)}</span>
+        <div class="dtx"><span class="st">${esc(Q.status[s])}</span><b>${esc(D.decisao)}</b>
           <span class="barra-n" aria-hidden="true"><i style="--n:${(R.notas[i] || 0) * 10}%"></i></span>
           <span class="det"><span class="nw">Sua nota: <b>${R.notas[i] == null ? "–" : R.notas[i]}/10</b></span> · <span class="nw">Paciente ${i + 1}: <b>${R.certo[i] ? "acertou" : "errou"}</b></span></span></div>
       </li>`;
@@ -479,9 +482,16 @@
     mostrar(`<div class="tela res">
       <section class="r-mapa">
         <h2 class="hc">${tit}</h2><i class="mon" aria-hidden="true"></i>
+        <p class="sub disse">${esc(disse)}</p>
         <div class="slot-res" id="slot-res"></div>
         <ol class="dcards">${cartoes}</ol>
-        <div class="perfil"><p class="chapeu">${esc(P.nome)}</p><p>${esc(P.texto)}</p></div>
+      </section>
+      <section class="revela">
+        <h2 class="hc">${revT}</h2><i class="mon" aria-hidden="true"></i>
+        <p class="sub">${esc(Q.revela.texto)}</p>
+        <div class="mapa mapa-revela" id="mapa-revela"></div>
+        <ol class="ds-lista">${DS.map((D, i) => `<li><span class="num">${i + 1}</span><div><b>${esc(D.nome)}</b><span>${esc(D.pergunta)}</span></div></li>`).join("")}</ol>
+        <div class="perfil"><p class="chapeu">${esc(Q.revela.perfil.replace("{perfil}", P.nome))}</p><p>${esc(P.texto)}</p></div>
         <div class="comeco${R.comeco > -1 ? "" : " firme"}">${R.comeco > -1 ? `<span class="fr">${R.comeco + 1}</span>` : ""}<div><p class="c-t">${esc(C.t)}</p><p>${esc(C.p)}</p></div></div>
         ${btn("comprar1")}
       </section>
@@ -524,6 +534,21 @@
     </div>`, { classe: "no-res", volta: false, depois: () => {
       document.getElementById("slot-res").appendChild(caixaMapa);
       mapa.pinta(estadoMapa("resultado", { tam: "grande", status: R.status, certo: R.certo }));
+      const cx = document.getElementById("mapa-revela"), m2 = new Mapa(cx, Q), est2 = estadoMapa("resultado", { tam: "grande", status: R.status, certo: R.certo, revela: false });
+      m2.pinta(est2);
+      // a lista dos 4 Ds entra junto com o nome de cada galho (o espaço já está reservado: a página não pula)
+      const lista = app.querySelector(".ds-lista"), lis = [].slice.call(lista.children);
+      lis.forEach((li, i) => { li.classList.add("rv"); li.style.setProperty("--d", PARADO ? "0s" : (0.4 + i * 0.55) + "s"); });
+      let revelou = false;
+      const revelar = () => { if (revelou) return; revelou = true; m2.pinta(Object.assign({}, est2, { revela: true })); lis.forEach(li => li.classList.add("in")); };
+      if (PARADO || !("IntersectionObserver" in window)) revelar();
+      else {
+        // dispara com o mapa inteiro à vista, longe da borda de baixo; se a rolagem passar rápido, dispara quando a lista chega no meio da tela
+        const vai = () => { io1.disconnect(); io2.disconnect(); setTimeout(revelar, 250); };
+        const io1 = new IntersectionObserver(es => { if (es[0].isIntersecting) vai(); }, { threshold: 0.9, rootMargin: "0px 0px -18% 0px" });
+        const io2 = new IntersectionObserver(es => { if (es[0].isIntersecting) vai(); }, { rootMargin: "0px 0px -45% 0px" });
+        io1.observe(cx); io2.observe(lista);
+      }
       montaResultado(R);
     } });
   }

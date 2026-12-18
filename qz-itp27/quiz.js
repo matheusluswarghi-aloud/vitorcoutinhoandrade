@@ -142,9 +142,9 @@ window.QUIZ = {
   /* a sua evolução até a Imersão: uma etapa por degrau; `linhas` = uma linha por frente a preparar */
   evolucao: {
     titulo: "A sua evolução até a Imersão.",
-    sub: "Do dia da compra até sábado, as suas frentes a preparar ficam assim.",
+    sub: "Daqui até sábado, as suas frentes a preparar ficam assim.",
     etapas: [
-      { n: 1, quando: "Assim que você garante", telas: ["tela-boas", "tela-bonus", "tela-des1", "tela-grupo"],
+      { n: 1, quando: "Assim que se inscrever", telas: ["tela-boas", "tela-bonus", "tela-des1", "tela-grupo"],
         texto: "Aula de boas-vindas, aula bônus <b>Como se tornar a referência no plantão</b>, Desafio&nbsp;1 e grupo VIP.",
         todas: "Em cada frente a preparar: o Desafio 1 mostra de onde você parte, e a aula da referência no plantão começa a tirar a necessidade de alguém do lado pra confirmar a sua conduta." },
       { n: 2, quando: "Segunda a quarta · uma aula por dia", telas: ["tela-aula1", "tela-aula2", "tela-aula3"],
@@ -158,8 +158,9 @@ window.QUIZ = {
         aulas_d: [[0], [1], [0], [2, 1]] },
       { n: 3, quando: "Quinta · Desafio 2", telas: ["tela-des2"],
         texto: "Você refaz o teste e compara com o Desafio 1.",
-        // 18/12, Gerente: sem "em número" (não está confirmado que o Desafio 2 dá nota)
-        todas: "Você vê o quanto andou desde a compra, e as suas frentes a preparar chegam no sábado com uma semana de treino." },
+        // 18/12, Gerente: sem "em número" (não está confirmado que o Desafio 2 dá nota) e sem "desde a compra"
+        // (Matheus: nada do argumento "na hora da compra", memória sem-argumento-na-compra)
+        todas: "Você vê o quanto andou, e as suas frentes a preparar chegam no sábado com uma semana de treino." },
       { n: 4, quando: "Sábado, 30/01 · a Imersão, ao vivo comigo", telas: ["tela-sala"], vivo: true,
         texto: "Das 9h às 13h, online. Eu coloco o paciente na tela, com o eletro, e você me manda a sua conduta antes de eu mostrar a minha. Fibrilação atrial, taquicardia supraventricular, flutter, taquicardia ventricular: caso atrás de caso, pelos 4 Ds, até a droga e a cardioversão.",
         todas: "Detectar, Determinar, Diferenciar e Decidir: as quatro perguntas, na ordem, em todo paciente." }
@@ -173,7 +174,7 @@ window.QUIZ = {
   ponte: {
     titulo: "Esses 4 pacientes foram o seu ponto de partida.",
     p: [
-      "O resto do caminho é a <b>Imersão Taquiarritmias na Prática</b>: a jornada que começa no dia em que você garante o ingresso e termina no sábado, ao vivo comigo. Você aprende qual droga usar, como prescrever e quando cardioverter, do eletro à decisão.",
+      "O resto do caminho é a <b>Imersão Taquiarritmias na Prática</b>: uma jornada que começa de imediato e termina no sábado, ao vivo comigo. Você aprende qual droga usar, como prescrever e quando cardioverter, do eletro à decisão.",
       "Se errar no sábado, ótimo: ali não tem ninguém na maca."
     ],
     quando: "Sábado, 30 de janeiro · 9h às 13h (horário de Brasília) · ao vivo e online"
@@ -192,7 +193,7 @@ window.QUIZ = {
   perguntas: [
     ["E se eu tenho dificuldade com ECG?", "Vem do mesmo jeito. A Aula 1 da semana do evento é pra isso, e no sábado eu vou do traçado até a conduta."],
     ["E se eu tiver plantão no sábado?", "Se der, troca. São 4 horas, das 9h às 13h, e a Imersão foi feita pra ser vivida ao vivo: você manda a conduta e eu respondo na hora."],
-    ["Como recebo o acesso?", "No e‑mail e no WhatsApp que você colocou no checkout, logo depois da compra."],
+    ["Como recebo o acesso?", "Assim que o pagamento é aprovado, o acesso chega no e‑mail e no WhatsApp que você colocou no checkout."],
     ["Sou estudante, posso?", "Pode. É para médicos e estudantes de medicina."]
   ],
 

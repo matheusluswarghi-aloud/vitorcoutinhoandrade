@@ -158,7 +158,8 @@ window.QUIZ = {
         aulas_d: [[0], [1], [0], [2, 1]] },
       { n: 3, quando: "Quinta · Desafio 2", telas: ["tela-des2"],
         texto: "Você refaz o teste e compara com o Desafio 1.",
-        todas: "Você vê, em número, o quanto andou desde a compra, e as suas frentes a preparar chegam no sábado com uma semana de treino." },
+        // 18/12, Gerente: sem "em número" (não está confirmado que o Desafio 2 dá nota)
+        todas: "Você vê o quanto andou desde a compra, e as suas frentes a preparar chegam no sábado com uma semana de treino." },
       { n: 4, quando: "Sábado, 30/01 · a Imersão, ao vivo comigo", telas: ["tela-sala"], vivo: true,
         texto: "Das 9h às 13h, online. Eu coloco o paciente na tela, com o eletro, e você me manda a sua conduta antes de eu mostrar a minha. Fibrilação atrial, taquicardia supraventricular, flutter, taquicardia ventricular: caso atrás de caso, pelos 4 Ds, até a droga e a cardioversão.",
         todas: "Detectar, Determinar, Diferenciar e Decidir: as quatro perguntas, na ordem, em todo paciente." }

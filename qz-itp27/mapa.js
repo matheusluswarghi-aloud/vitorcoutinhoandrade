@@ -15,7 +15,7 @@
   const parado = () => document.documentElement.classList.contains("js-parado");
   const GEO = {
     cheio: { H: 108, topo: 14, LY: [43, 61, 79, 97], d: 10, rot: 12.5, rot0: 13.5, nota: 12, r0: 4.5, ra: 9, rm: 3.8, rc: 3.8, rp: 2.2 },
-    compacto: { H: 50, topo: 0, LY: [9, 20, 31, 42], d: 6, rot: 12.5, num: true, r0: 3.4, ra: 7, rm: 3, rc: 2.8, rp: 1.8 },
+    compacto: { H: 40, topo: 0, LY: [6, 15, 24, 33], d: 5, rot: 11, num: true, r0: 3.2, ra: 6.5, rm: 2.8, rc: 2.6, rp: 1.7 },
     grande: { H: 194, topo: 16, LY: [52, 88, 124, 160], d: 12, rot: 14, rot0: 14, nota: 13, st: 12.5, r0: 5, ra: 11, rm: 4.6, rc: 4.4, rp: 2.6 }
   };
   const ESP = { cheio: [1.4, 0.2], compacto: [1.1, 0.13], grande: [1.8, 0.26] };   // espessura do trecho A: base + nota × passo

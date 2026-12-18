@@ -17,7 +17,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const $ = s => app.querySelector(s);
   const SETA = '<svg class="seta" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
-  const V = "20261218a";
+  const V = "20261218b";
   // a faixa vermelha da página aberta, com as mesmas frases (Matheus, 17/12)
   const FAIXA = ["Do eletro à cardioversão", "Imersão ao vivo", "Caso atrás de caso", "Domine a conduta", "Sábado, 30/01 · 9h"].map(x => `<span>${x}</span>`).join("");
 
@@ -267,14 +267,33 @@
     mostrar(`<div class="tela q q-caso">
       <p class="chapeu" id="chapeu-caso">${esc(cab)}</p>
       <figure class="ecg">
-        <div class="papel"><img src="${esc(t.ecg)}" alt="${esc(t.ecg_alt)}" draggable="false"><i class="varre" aria-hidden="true"></i></div>
+        <div class="papel"><img src="${esc(t.ecg)}" width="${t.ecg_wh[0]}" height="${t.ecg_wh[1]}" alt="${esc(t.ecg_alt)}" draggable="false"><i class="varre" aria-hidden="true"></i></div>
         <figcaption class="monitor"><span class="dv">${esc(t.derivs)}</span><span class="vit"><i class="vivo" aria-hidden="true"></i><b>FC</b> <span class="fc">${esc(t.fc)}</span> <b>PA</b> ${esc(t.pa)}</span></figcaption>
       </figure>
       <div class="ficha"><h2 class="pac">${esc(t.paciente)}</h2>${t.fala ? `<p class="fala">${esc(t.fala)}</p>` : ""}</div>
       <p class="pergunta">${esc(t.titulo)}</p>${opcoesHtml(t)}</div>`,
       { volta: true, classe: "no-caso", mapa: estadoMapa("quiz", { tam: "compacto", ativo: t.d }), legenda: ["", ""], depois: () => ligaCaso(t, n) });
   }
+  // no celular, a pergunta (e a 1ª opção, quando dá) aparece sem rolar: o eletro encolhe por inteiro, em escala, só o
+  // necessário, e nunca abaixo de 64% (o serrote do flutter segue legível sem zoom). Gerente, 18/12.
+  const topoDoc = el => { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
+  function ajustaEletro() {
+    const fig = app.querySelector(".q-caso .ecg"), img = fig && fig.querySelector("img");
+    if (!img) return;
+    fig.style.width = "";
+    if (matchMedia("(min-width:760px)").matches) return;   // no desktop o eletro fica ao lado da pergunta
+    const op = app.querySelector(".q-caso .op"), q = app.querySelector(".q-caso .pergunta");
+    const nat = img.offsetHeight, topo = topoDoc(img), folga = 10;
+    const ateOp = topoDoc(op) + op.offsetHeight - (topo + nat), ateQ = topoDoc(q) + q.offsetHeight - (topo + nat);
+    const cabeOp = innerHeight - folga - topo - ateOp, cabeQ = innerHeight - folga - topo - ateQ, min = nat * 0.64;
+    let h = nat;
+    if (cabeOp < nat) h = cabeOp >= min ? cabeOp : Math.max(min, Math.min(nat, cabeQ));
+    if (h < nat - 2) fig.style.width = (h / nat * 100).toFixed(1) + "%";
+  }
+  let largEletro = innerWidth;   // só refaz se a largura mudar (girar a tela); a barra de endereço do celular não conta
+  addEventListener("resize", () => { if (innerWidth !== largEletro && app.querySelector(".q-caso")) { largEletro = innerWidth; ajustaEletro(); } });
   function ligaCaso(t, n) {
+    ajustaEletro();
     const im = $(".papel img"), fig = $(".ecg");
     const varre = () => fig.classList.add("varrendo");
     if (im.complete) varre(); else { im.onload = varre; im.onerror = varre; }

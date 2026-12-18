@@ -46,7 +46,7 @@ window.QUIZ = {
       titulo: "De 0 a 10, quanto você confia na sua resposta a cada pergunta?",
       texto: "São as quatro perguntas que eu faço, sempre nesta ordem. Ninguém vê essas notas além de você.",
       botao: "Agora, o primeiro paciente" },
-    { chave: "caso1", tipo: "caso", d: 0, ecg: "ecg/qz-c1.svg", ecg_alt: "Eletro do paciente 1: DII e V1", derivs: "DII · V1",
+    { chave: "caso1", tipo: "caso", d: 0, ecg: "ecg/qz-c1.svg", ecg_wh: [528, 342], ecg_alt: "Eletro do paciente 1: DII e V1", derivs: "DII · V1",
       fc: "118", pa: "112x70",
       paciente: "Homem, 70 anos, febre de 38,9 °C e tosse há 3 dias. PA 112x70, conversando. FC 118.",
       fala: "A enfermeira chama: “Taquicardia no monitor. Já faço a amiodarona?”",
@@ -58,7 +58,7 @@ window.QUIZ = {
         { v: "c1_cardioversao", t: "Cardioversão elétrica" }
       ],
       gabarito: { nome: "Taquicardia sinusal", texto: "Tem onda P antes de cada QRS, e o paciente tem febre e tosse: o quadro é infeccioso. O coração está respondendo à doença. Antiarrítmico aqui não resolve: trata a causa." } },
-    { chave: "caso2", tipo: "caso", d: 1, ecg: "ecg/qz-c2.svg", ecg_alt: "Eletro do paciente 2: DII e V1", derivs: "DII · V1",
+    { chave: "caso2", tipo: "caso", d: 1, ecg: "ecg/qz-c2.svg", ecg_wh: [528, 312], ecg_alt: "Eletro do paciente 2: DII e V1", derivs: "DII · V1",
       fc: "190", pa: "78x48",
       paciente: "Mulher, 58 anos, palpitação há 40 minutos. PA 78x48, fria, suando, sonolenta. FC 190.",
       fala: "O acesso já está pego e a equipe olha pra você.",
@@ -70,7 +70,7 @@ window.QUIZ = {
         { v: "c2_esperar", t: "Esperar o cardiologista avaliar o eletro" }
       ],
       gabarito: { nome: "TPSV a 190, paciente instável", texto: "Pressão baixa, má perfusão, sonolência, com o coração a 190. Instável por causa da arritmia, o caminho é a cardioversão elétrica sincronizada. Não dá pra perder tempo testando droga nem esperando." } },
-    { chave: "caso3", tipo: "caso", d: 2, ecg: "ecg/qz-c3.svg", ecg_alt: "Eletro do paciente 3: DII, DIII, aVF e V1", derivs: "DII · DIII · aVF · V1",
+    { chave: "caso3", tipo: "caso", d: 2, ecg: "ecg/qz-c3.svg", ecg_wh: [528, 612], ecg_alt: "Eletro do paciente 3: DII, DIII, aVF e V1", derivs: "DII · DIII · aVF · V1",
       fc: "150", pa: "132x84",
       paciente: "Homem, 66 anos, palpitação desde a manhã. PA 132x84, conversando, sem dor. FC 150.",
       titulo: "Qual é o ritmo?",
@@ -81,7 +81,7 @@ window.QUIZ = {
         { v: "c3_fa", t: "Fibrilação atrial" }
       ],
       gabarito: { nome: "Flutter atrial 2:1", texto: "Regular, estreito e a 150. Olha DII, DIII, aVF e V1: as ondas em serrote estão ali. O átrio bate a 300 e só passa um estímulo a cada dois. Viu 150 regular e estreito? Olha com calma: é flutter até prova em contrário." } },
-    { chave: "caso4", tipo: "caso", d: 3, ecg: "ecg/qz-c4.svg", ecg_alt: "Eletro do paciente 4: DII e V1", derivs: "DII · V1",
+    { chave: "caso4", tipo: "caso", d: 3, ecg: "ecg/qz-c4.svg", ecg_wh: [528, 312], ecg_alt: "Eletro do paciente 4: DII e V1", derivs: "DII · V1",
       fc: "~220", pa: "124x80",
       paciente: "Homem, 41 anos, palpitação súbita há 1 hora. Consciente, conversando, PA 124x80. FC em torno de 220.",
       titulo: "Qual é a sua conduta?",

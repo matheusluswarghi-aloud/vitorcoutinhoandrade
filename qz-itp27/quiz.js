@@ -7,7 +7,7 @@
    `d` num caso = o índice do D que ele testa (0 Detectar, 1 Determinar, 2 Diferenciar, 3 Decidir).
    `galho` = o rótulo exato que entra no mapa depois da resposta (copy v5, "O caminho que se desenha"). */
 window.QUIZ = {
-  VERSAO: "2026-12-18d",
+  VERSAO: "2026-12-19a",   // 19/12: as réguas começam em 5 (sem mexer, vale 5)
   nome: "Onde você trava na taquiarritmia?",
   // o ponto final do caminho: até a transição do resultado ele é "Onde você trava" (copy 6.1: a Imersão só aparece lá)
   destino: { t: "Imersão", data: "sáb 30/01", longo: "Imersão · sábado, 30/01", neutro: ["Onde você", "trava"] },
@@ -41,6 +41,7 @@ window.QUIZ = {
     // headline e sub-headline escolhidas pelo Matheus em 18/12 (opção 1 de 3); titulo1 vazio: o título é uma frase só
     titulo1: "",
     titulo2: "Descubra antes que o\u00a0próximo paciente taquicárdico\u00a0chegue.",   // quebra à mão (o título não passa pelo cola)
+    destaque: "paciente taquicárdico",   // no vermelho de acento, como os destaques do H1 da página aberta (Matheus, 19/12)
     // sub escolhida pelo Matheus (18/12, à noite): a opção 2 do Copywriter com o acréscimo dele, palavra por palavra;
     // "por um cardiologista." fica colado para não sobrar palavra sozinha na última linha
     texto: "Veja em que decisão a sua conduta trava e receba a resposta comentada de cada caso por\u00a0um\u00a0cardiologista.",
@@ -71,7 +72,7 @@ window.QUIZ = {
     { chave: "seguranca", tipo: "reguas",
       cena: "Paciente taquicárdico na sua frente.",
       titulo: "De 0 a 10, quanta confiança você tem hoje para…",
-      texto: "Ninguém vê essas notas além de você.",
+      texto: "Arraste a barrinha para dar a sua nota.",   // Matheus, 19/12
       botao: "Agora, o primeiro paciente" },
     { chave: "caso1", tipo: "caso", d: 0, ecg: "ecg/qz-c1.svg", ecg_wh: [528, 342], ecg_alt: "Eletro do paciente 1: DII e V1", derivs: "DII · V1",
       fc: "118", pa: "112x70",

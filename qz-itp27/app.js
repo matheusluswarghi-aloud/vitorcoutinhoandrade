@@ -17,7 +17,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const $ = s => app.querySelector(s);
   const SETA = '<svg class="seta" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
-  const V = "20261218i";
+  const V = "20261219a";
   // a faixa vermelha da página aberta, com as mesmas frases (Matheus, 17/12)
   const FAIXA = ["Do eletro à cardioversão", "Imersão ao vivo", "Caso atrás de caso", "Domine a conduta", "Sábado, 30/01 · 9h"].map(x => `<span>${x}</span>`).join("");
 
@@ -162,7 +162,7 @@
     const slot = '<div class="slot-capa" id="slot-capa"></div>';
     mostrar(`<div class="tela capa">
       <p class="chapeu">${esc(Q.capa.nome)}</p>
-      <h1 data-sem-cola>${Q.capa.titulo1 ? `<span class="h1a">${esc(Q.capa.titulo1)}</span> ` : ""}${esc(Q.capa.titulo2)}</h1>
+      <h1 data-sem-cola>${Q.capa.titulo1 ? `<span class="h1a">${esc(Q.capa.titulo1)}</span> ` : ""}${Q.capa.destaque ? esc(Q.capa.titulo2).replace(esc(Q.capa.destaque), "<em>$&</em>") : esc(Q.capa.titulo2)}</h1>
       <p class="lead">${esc(Q.capa.texto)}</p>
       ${slot}
       <button class="bt" id="comecar" type="button"><span>${esc(Q.capa.botao)}</span>${SETA}</button>
@@ -213,9 +213,12 @@
   function baixas() {
     const v = DS.map((D, i) => ({ i, n: st.r[D.conf] })).filter(x => typeof x.n === "number");
     if (v.length < 2) return [];
-    return v.sort((a, b) => a.n - b.n || a.i - b.i).slice(0, 2).map(x => x.i);
+    const max = Math.max.apply(null, v.map(x => x.n));
+    return v.filter(x => x.n < max).sort((a, b) => a.n - b.n || a.i - b.i).slice(0, 2).map(x => x.i);
   }
   function reguas(t) {
+    DS.forEach(D => { if (typeof st.r[D.conf] !== "number") st.r[D.conf] = 5; });
+    guardar();
     const linhas = DS.map((D, i) => {
       const v = st.r[D.conf], tem = typeof v === "number";
       return `<li class="nota${tem ? " tocada" : ""}" data-i="${i}">
@@ -229,7 +232,7 @@
       <h2>${esc(t.titulo)}</h2>
       <p class="lead">${esc(t.texto)}</p>
       <ol class="notas">${linhas}</ol>
-      <button class="bt" id="seguir" type="button" disabled><span>${esc(t.botao)}</span>${SETA}</button></div>`,
+      <button class="bt" id="seguir" type="button"><span>${esc(t.botao)}</span>${SETA}</button></div>`,
       { volta: true, mapa: estadoMapa("quiz", { baixas: baixas() }), legenda: [ultimo(), ""], depois: () => ligaReguas(t) });
   }
   function ligaReguas(t) {
@@ -255,6 +258,24 @@
       r.addEventListener("keyup", marca);
     });
     seguir.onclick = () => { if (seguir.disabled || trocando) return; salvar({ etapa: t.chave }); proxima(t.chave); };
+    if (!PARADO) {
+      const r0 = lis[0].querySelector("input");
+      let mexeu = false;
+      r0.addEventListener("pointerdown", () => { mexeu = true; }, { once: true });
+      setTimeout(() => {
+        if (mexeu || !r0.isConnected) return;
+        const v0 = +r0.value, dir = v0 >= 9 ? -1 : 1, t0 = performance.now(), dur = 950;
+        r0.step = "any";
+        const quadro = agora => {
+          if (mexeu || !r0.isConnected) { r0.step = "1"; return; }
+          const p = Math.min(1, (agora - t0) / dur), v = v0 + dir * 1.1 * Math.sin(Math.PI * p) * (1 - 0.25 * p);
+          r0.value = v; r0.style.setProperty("--p", v * 10 + "%");
+          if (p < 1) requestAnimationFrame(quadro);
+          else { r0.step = "1"; r0.value = v0; r0.style.setProperty("--p", v0 * 10 + "%"); }
+        };
+        requestAnimationFrame(quadro);
+      }, 1000);
+    }
     // os 4 eletros já vão carregando enquanto a pessoa dá as notas
     Q.telas.filter(x => x.tipo === "caso").forEach(c => { const im = new Image(); im.src = c.ecg; });
   }

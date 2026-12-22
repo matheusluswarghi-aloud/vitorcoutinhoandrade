@@ -7,7 +7,8 @@
    `d` num caso = o índice do D que ele testa (0 Detectar, 1 Determinar, 2 Diferenciar, 3 Decidir).
    `galho` = o rótulo exato que entra no mapa depois da resposta (copy v5, "O caminho que se desenha"). */
 window.QUIZ = {
-  VERSAO: "2026-12-21a",   // 21/12: outra profissão segue o quiz, capa do Vitor, sem "travar", resultado enxuto
+  VERSAO: "2026-12-22a",   // 22/12: casos 1–3 do Vitor (FA a 130 com PA baixa; desfibrilação no 2; sem FC no 3)
+  // 21/12: outra profissão segue o quiz, capa do Vitor, sem "travar", resultado enxuto
   nome: "Desafio do Plantonista",
   // o ponto final do caminho: até a transição do resultado ele é "Seu resultado" (a Imersão só aparece lá; sem "travar",
   // pedido do Vitor em 21/12: "o 'travar' me remete automaticamente a 'foi IA que fez'")
@@ -16,8 +17,8 @@ window.QUIZ = {
   /* os 4 Ds, com a pergunta do Vitor (texto exato da imagem dele, 18/12) */
   ds: [
     { chave: "detectar", nome: "Detectar", conf: "conf_detectar", caso: "caso1",
-      regua_t: "Perceber se é arritmia de verdade", regua_cena: "ou uma taquicardia respondendo a febre, dor ou sangramento",
-      decisao: "É arritmia de verdade?",
+      regua_t: "Perceber se a arritmia é o problema", regua_cena: "ou a resposta a uma infecção, dor ou sangramento",
+      decisao: "A arritmia é a causa?",
       pergunta: "É uma taquiarritmia ou uma resposta fisiológica a outra condição?",
       cena: "FC de 130 com febre, dor ou sangramento: é arritmia ou é o corpo respondendo?" },
     { chave: "determinar", nome: "Determinar", conf: "conf_determinar", caso: "caso2",
@@ -50,7 +51,7 @@ window.QUIZ = {
   },
 
   /* rótulos simples dos 4 galhos até a revelação (copy v6, "O caminho que se desenha") */
-  galhos_rotulos: ["É arritmia?", "Está instável?", "Qual ritmo?", "Qual conduta?"],
+  galhos_rotulos: ["É a causa?", "Está instável?", "Qual ritmo?", "Qual conduta?"],
 
   telas: [
     /* v6: a identificação com a dor vem logo depois da capa e vira o primeiro galho do caminho (chave `dor`) */
@@ -75,18 +76,18 @@ window.QUIZ = {
       titulo: "De 0 a 10, quanta confiança você tem hoje para…",
       texto: "Arraste a barrinha para dar a sua nota.",   // Matheus, 19/12
       botao: "Agora, o primeiro paciente" },
-    { chave: "caso1", tipo: "caso", d: 0, ecg: "ecg/qz-c1.svg", ecg_wh: [528, 342], ecg_alt: "Eletro do paciente 1: DII e V1", derivs: "DII · V1",
-      fc: "118", pa: "112x70",
-      paciente: "Homem, 70 anos, febre de 38,9 °C e tosse há 3 dias. PA 112x70, conversando. FC 118.",
-      fala: "A enfermeira chama: “Taquicardia no monitor. Já faço a amiodarona?”",
+    { chave: "caso1", tipo: "caso", d: 0, ecg: "ecg/qz-c1-fa.svg", ecg_wh: [528, 342], ecg_alt: "Eletro do paciente 1: DII e V1", derivs: "DII · V1",
+      fc: "130", pa: "78x68",
+      paciente: "Homem, 70 anos, febre de 38,9 °C e tosse há 3 dias. PA 78x68. FC 130.",
+      fala: "A enfermeira chama: “FA no monitor e a pressão caindo. Já pego o cardioversor?”",
       titulo: "O que você responde?",
       opcoes: [
         { v: "c1_amiodarona", t: "Amiodarona EV" },
         { v: "c1_metoprolol", t: "Metoprolol EV" },
-        { v: "c1_causa", t: "Nenhum antiarrítmico: trata a causa", certo: true },
-        { v: "c1_cardioversao", t: "Cardioversão elétrica" }
+        { v: "c1_cardioversao", t: "Cardioversão elétrica sincronizada" },
+        { v: "c1_causa", t: "Tratar a causa de base", certo: true }
       ],
-      gabarito: { nome: "Taquicardia sinusal", texto: "Tem onda P antes de cada QRS, e o paciente tem febre e tosse: o quadro é infeccioso. O coração está respondendo à doença. Antiarrítmico aqui não resolve: trata a causa." } },
+      gabarito: { nome: "Fibrilação atrial a 130, por causa da infecção", texto: "Irregular e sem onda P: é FA. Mas a 130 a FA raramente derruba a pressão sozinha. Quem derrubou foi o quadro infeccioso: febre e tosse há 3 dias. Chocar sem tratar a causa não vai reverter. A conduta é tratar a causa de base." } },
     { chave: "caso2", tipo: "caso", d: 1, ecg: "ecg/qz-c2.svg", ecg_wh: [528, 312], ecg_alt: "Eletro do paciente 2: DII e V1", derivs: "DII · V1",
       fc: "190", pa: "78x48",
       paciente: "Mulher, 58 anos, palpitação há 40 minutos. PA 78x48, fria, suando, sonolenta. FC 190.",
@@ -94,14 +95,14 @@ window.QUIZ = {
       titulo: "Qual é a sua conduta agora?",
       opcoes: [
         { v: "c2_amiodarona", t: "Amiodarona EV" },
-        { v: "c2_metoprolol", t: "Metoprolol EV" },
+        { v: "c2_desfibrilacao", t: "Desfibrilação" },
         { v: "c2_cardioversao", t: "Cardioversão elétrica sincronizada", certo: true },
         { v: "c2_esperar", t: "Esperar o cardiologista avaliar o eletro" }
       ],
-      gabarito: { nome: "TPSV a 190, paciente instável", texto: "Pressão baixa, má perfusão, sonolência, com o coração a 190. Instável por causa da arritmia, o caminho é a cardioversão elétrica sincronizada. Não dá pra perder tempo testando droga nem esperando." } },
+      gabarito: { nome: "TPSV a 190, paciente instável", texto: "Pressão baixa, má perfusão, sonolência, com o coração a 190. Instável por causa da arritmia, o caminho é a cardioversão elétrica sincronizada. Não dá pra perder tempo testando droga nem esperando. Sincronizada porque o choque sai junto com o QRS, longe da onda T, onde ele pode disparar uma fibrilação ventricular. A desfibrilação, sem sincronizar, é para FV e TV sem pulso." } },
     { chave: "caso3", tipo: "caso", d: 2, ecg: "ecg/qz-c3.svg", ecg_wh: [528, 612], ecg_alt: "Eletro do paciente 3: DII, DIII, aVF e V1", derivs: "DII · DIII · aVF · V1",
-      fc: "150", pa: "132x84",
-      paciente: "Homem, 66 anos, palpitação desde a manhã. PA 132x84, conversando, sem dor. FC 150.",
+      fc: "", pa: "132x84",   // sem FC: o Vitor quer que a pessoa conte no eletro (21/12)
+      paciente: "Homem, 66 anos, palpitação desde a manhã. PA 132x84, conversando, sem dor.",
       titulo: "Qual é o ritmo?",
       opcoes: [
         { v: "c3_tpsv", t: "Taquicardia paroxística supraventricular (TPSV)" },
@@ -109,7 +110,7 @@ window.QUIZ = {
         { v: "c3_sinusal", t: "Taquicardia sinusal" },
         { v: "c3_fa", t: "Fibrilação atrial" }
       ],
-      gabarito: { nome: "Flutter atrial 2:1", texto: "Regular, estreito e a 150. Olha DII, DIII, aVF e V1: as ondas em serrote estão ali. O átrio bate a 300 e só passa um estímulo a cada dois. Viu 150 regular e estreito? Olha com calma: é flutter até prova em contrário." } },
+      gabarito: { nome: "Flutter atrial 2:1", texto: "Regular e estreito. Conta a FC no eletro: entre um QRS e o seguinte cabem 2 quadradões, e 300 ÷ 2 dá 150. Olha DII, DIII, aVF e V1: as ondas em serrote estão ali. O átrio bate a 300 e só passa um estímulo a cada dois. Viu 150 regular e estreito? Olha com calma: é flutter até prova em contrário." } },
     { chave: "caso4", tipo: "caso", d: 3, ecg: "ecg/qz-c4.svg", ecg_wh: [528, 312], ecg_alt: "Eletro do paciente 4: DII e V1", derivs: "DII · V1",
       fc: "~220", pa: "124x80",
       paciente: "Homem, 41 anos, palpitação súbita há 1 hora. Consciente, conversando, PA 124x80. FC em torno de 220.",
@@ -158,7 +159,7 @@ window.QUIZ = {
 
   /* por onde começar: o primeiro D (1 → 4) em Ponto cego ou A preparar; se não houver, o primeiro em Sabe mais */
   comeco: [
-    { t: "Comece pelo 1º D: Detectar.", p: "Antes de pensar em droga, a pergunta é se aquilo é arritmia ou uma taquicardia sinusal respondendo a febre, dor ou sangramento." },
+    { t: "Comece pelo 1º D: Detectar.", p: "Antes de pensar em droga ou choque, a pergunta é se a arritmia é o problema ou a resposta a uma infecção, dor ou sangramento." },
     { t: "Comece pelo 2º D: Determinar.", p: "Quando a arritmia está deixando o paciente instável, a conduta é sempre a mesma: cardioversão elétrica." },
     { t: "Comece pelo 3º D: Diferenciar.", p: "Com o paciente estável, você precisa saber qual é a arritmia. É aqui que o flutter a 150 passa batido." },
     { t: "Comece pelo 4º D: Decidir.", p: "Tem taquiarritmia em que a droga que parece servir pra tudo pode piorar o paciente." }

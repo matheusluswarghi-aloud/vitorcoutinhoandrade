@@ -17,7 +17,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const $ = s => app.querySelector(s);
   const SETA = '<svg class="seta" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
-  const V = "20261222e";
+  const V = "20261222f";
   // a faixa vermelha da página aberta, com as mesmas frases (Matheus, 17/12)
   const FAIXA = ["Do eletro à cardioversão", "Imersão ao vivo", "Caso atrás de caso", "Domine a conduta", "Sábado, 30/01 · 9h"].map(x => `<span>${x}</span>`).join("");
 
@@ -512,7 +512,6 @@
       <section class="revela">
         <h2 class="hc">${revT}</h2><i class="mon" aria-hidden="true"></i>
         <p class="sub">${esc(Q.revela.texto)}</p>
-        <div class="mapa mapa-revela" id="mapa-revela"></div>
         <ol class="ds-lista">${DS.map((D, i) => `<li><span class="num">${i + 1}</span><div><b>${esc(D.nome)}</b><span>${esc(D.pergunta)}</span></div></li>`).join("")}</ol>
         <div class="comeco${R.comeco > -1 ? "" : " firme"}">${R.comeco > -1 ? `<span class="fr">${R.comeco + 1}</span>` : ""}<div><p class="perfil-n">${esc(Q.revela.perfil.replace("{perfil}", P.nome))}</p><p class="c-t">${esc(C.t)}</p><p>${esc(C.p)}</p></div></div>
       </section>
@@ -522,7 +521,6 @@
       </section>
       <section class="transicao" id="transicao">
         <h2 class="hc">Esses 4 pacientes foram <mark>o seu ponto de partida.</mark></h2><i class="mon" aria-hidden="true"></i>
-        <div class="mapa mapa-imersao" id="mapa-imersao"></div>
         <p class="sub">${Q.transicao.texto}</p>
         ${btn("comprar1")}
       </section>
@@ -560,31 +558,16 @@
     </div>`, { classe: "no-res", volta: false, depois: () => {
       document.getElementById("slot-res").appendChild(caixaMapa);
       mapa.pinta(estadoMapa("resultado", { tam: "grande", status: R.status, certo: R.certo }));
-      const cx = document.getElementById("mapa-revela"), m2 = new Mapa(cx, Q), est2 = estadoMapa("resultado", { tam: "grande", status: R.status, certo: R.certo, revela: false });
-      m2.pinta(est2);
-      // a lista dos 4 Ds entra junto com o nome de cada galho (o espaço já está reservado: a página não pula)
+      // o mapa aparece uma vez só, no topo (Vitor, 21/12: "não precisa ficar aparecendo duas vezes a mais"). Na revelação,
+      // a lista dos 4 Ds entra em sequência quando chega à vista (o espaço já está reservado: a página não pula)
       const lista = app.querySelector(".ds-lista"), lis = [].slice.call(lista.children);
-      lis.forEach((li, i) => { li.classList.add("rv"); li.style.setProperty("--d", PARADO ? "0s" : (0.4 + i * 0.55) + "s"); });
+      lis.forEach((li, i) => { li.classList.add("rv"); li.style.setProperty("--d", PARADO ? "0s" : (0.2 + i * 0.45) + "s"); });
       let revelou = false;
-      const revelar = () => { if (revelou) return; revelou = true; m2.pinta(Object.assign({}, est2, { revela: true })); lis.forEach(li => li.classList.add("in")); };
+      const revelar = () => { if (revelou) return; revelou = true; lis.forEach(li => li.classList.add("in")); };
       if (PARADO || !("IntersectionObserver" in window)) revelar();
       else {
-        // dispara com o mapa inteiro à vista, longe da borda de baixo; se a rolagem passar rápido, dispara quando a lista chega no meio da tela
-        const vai = () => { io1.disconnect(); io2.disconnect(); setTimeout(revelar, 250); };
-        const io1 = new IntersectionObserver(es => { if (es[0].isIntersecting) vai(); }, { threshold: 0.9, rootMargin: "0px 0px -18% 0px" });
-        const io2 = new IntersectionObserver(es => { if (es[0].isIntersecting) vai(); }, { rootMargin: "0px 0px -45% 0px" });
-        io1.observe(cx); io2.observe(lista);
-      }
-      const cx3 = document.getElementById("mapa-imersao"), m3 = new Mapa(cx3, Q), est3 = Object.assign({}, est2, { revela: true, imersao: false });
-      m3.pinta(est3);
-      let entrou = false;
-      const imersao = () => { if (entrou) return; entrou = true; m3.pinta(Object.assign({}, est3, { imersao: true })); };
-      if (PARADO || !("IntersectionObserver" in window)) imersao();
-      else {
-        const vai3 = () => { io3.disconnect(); io4.disconnect(); setTimeout(imersao, 250); };
-        const io3 = new IntersectionObserver(es => { if (es[0].isIntersecting) vai3(); }, { threshold: 0.9, rootMargin: "0px 0px -18% 0px" });
-        const io4 = new IntersectionObserver(es => { if (es[0].isIntersecting) vai3(); }, { rootMargin: "0px 0px -45% 0px" });
-        io3.observe(cx3); io4.observe(cx3.nextElementSibling);
+        const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(revelar, 150); } }, { rootMargin: "0px 0px -30% 0px" });
+        io.observe(lista);
       }
       montaResultado(R);
     } });

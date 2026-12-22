@@ -347,6 +347,8 @@ body.no-caso #slot-mapa{padding-top:calc(8*var(--u))}
 .comeco{margin-top:calc(22*var(--u));display:flex;gap:calc(12*var(--u));align-items:flex-start;border-left:calc(3*var(--u)) solid var(--alarme);background:linear-gradient(90deg,rgba(242,85,60,.11),transparent 85%);padding:calc(18*var(--u)) calc(18*var(--u)) calc(18*var(--u)) calc(14*var(--u))}
 .comeco .fr{flex:none;width:calc(28*var(--u));height:calc(28*var(--u));margin-top:1px;border-radius:calc(5*var(--u));background:var(--alarme);color:var(--chao);font:900 calc(18*var(--u))/calc(28*var(--u)) var(--cond);text-align:center}
 .comeco .c-t{font:800 calc(18*var(--u))/1.3 var(--sans);letter-spacing:-.012em}
+/* 21/12: o perfil entra no mesmo bloco do "por onde começar", como um chapéu (80/20) */
+.comeco .perfil-n{margin-bottom:calc(6*var(--u));font:900 calc(13.5*var(--u))/1.15 var(--cond);text-transform:uppercase;letter-spacing:.04em;color:var(--alarme)}
 .comeco p+p{margin-top:calc(8*var(--u));font-size:calc(16*var(--u));line-height:1.55;color:var(--texto2)}
 .revela>.bt,.transicao>.bt{margin-top:calc(22*var(--u))}
 /* a transição para a Imersão: o terceiro mapa troca o ponto final quando aparece na tela */

@@ -17,7 +17,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const $ = s => app.querySelector(s);
   const SETA = '<svg class="seta" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
-  const V = "20261219a";
+  const V = "20261221a";
   // a faixa vermelha da página aberta, com as mesmas frases (Matheus, 17/12)
   const FAIXA = ["Do eletro à cardioversão", "Imersão ao vivo", "Caso atrás de caso", "Domine a conduta", "Sábado, 30/01 · 9h"].map(x => `<span>${x}</span>`).join("");
 
@@ -61,7 +61,7 @@
 
   // ---------- gravação ----------
   function salvar(extra) {
-    const d = Object.assign({ id: st.id, versao: Q.VERSAO, etapa: st.pos || "inicio", respostas: st.r, origem, teste: TESTE }, extra || {});
+    const d = Object.assign({ id: st.id, versao: Q.VERSAO, etapa: st.pos || "inicio", respostas: st.r, origem, teste: TESTE }, st.r.profissao === "outra" ? { fora_publico: true } : {}, extra || {});
     return fetch(SUPA + "/rest/v1/rpc/itp27_quiz_salvar", {
       method: "POST", keepalive: true,
       headers: { "Content-Type": "application/json", apikey: ANON, Authorization: "Bearer " + ANON },
@@ -166,7 +166,7 @@
       <p class="lead">${esc(Q.capa.texto)}</p>
       ${slot}
       <button class="bt" id="comecar" type="button"><span>${esc(Q.capa.botao)}</span>${SETA}</button>
-      <div class="assina"><img src="img/vitor-perfil.webp?v=${V}" alt="" width="44" height="44" draggable="false"><p>${esc(Q.capa.assinatura).replace("InCor (USP)", "InCor (USP)")}</p></div>
+      <div class="assina"><img src="img/vitor-perfil.webp?v=${V}" alt="" width="44" height="44" draggable="false"><p>${esc(Q.capa.assinatura).split("|").join("<br>")}</p></div>
     </div>`, { classe: "na-capa", volta: false, legenda: ["", ""] , depois: () => {
       document.getElementById("slot-capa").appendChild(caixaMapa);
       mapa.pinta(estadoMapa("capa"));
@@ -243,7 +243,10 @@
     app.querySelectorAll(".nota").forEach(li => {
       const i = +li.dataset.i, D = DS[i], r = li.querySelector("input"), out = li.querySelector("output");
       const marca = () => {
-        const v = +r.value, nova = typeof st.r[D.conf] !== "number";
+        // nota sempre inteira: um toque durante a dica de arrastar (step "any") vinha com casas decimais (21/12)
+        if (r.step !== "1") r.step = "1";
+        const v = Math.round(+r.value), nova = typeof st.r[D.conf] !== "number";
+        if (+r.value !== v) r.value = v;
         st.r[D.conf] = v; guardar();
         li.classList.add("tocada"); out.textContent = v; r.style.setProperty("--p", v * 10 + "%");
         if (nova && !PARADO) { li.classList.remove("pulsa"); void li.offsetWidth; li.classList.add("pulsa"); }
@@ -453,7 +456,7 @@
     const firmeTodos = !R.frentes.length;
     const base = firmeTodos ? Q.resultado_titulo_firme : Q.resultado_titulo;
     const titulo = nome ? base.replace("{nome}", nome) : base.replace("{nome}, ", "").replace(/^./, c => c.toUpperCase());
-    const tit = esc(titulo).replace(/(conduta trava\.|pelas 4 decisões\.)$/, "<mark>$1</mark>");
+    const tit = esc(titulo).replace(/(se saiu no desafio\.|pelas 4 decisões\.)$/, "<mark>$1</mark>");
     const disse = (Q.voce_disse[st.r.dor] ? Q.voce_disse[st.r.dor] + " " : "") + (st.r.dor === "dor_de_primeira" ? Q.olha_primeira : Q.olha);
     const revT = esc(Q.revela.titulo).replace(/(Método dos 4 Ds\.)$/, "<mark>$1</mark>");
     const C = R.comeco > -1 ? Q.comeco[R.comeco] : Q.comeco_firme;
@@ -476,9 +479,7 @@
 
     const telaImg = (nome, foco) => `<img class="mini${foco === false ? " apaga" : foco ? " foco" : ""}" src="img/${nome}.webp?v=${V}" width="840" height="525" alt="" loading="lazy" draggable="false">`;
     const degraus = Q.evolucao.etapas.map((E, k) => {
-      let linhas = "";
-      if (E.por_d) linhas = frentes.map(i => `<li><span class="fr" data-i="${i + 1}">${i + 1}</span><span><b>${esc(DS[i].nome)}:</b> ${esc(E.por_d[i])}</span></li>`).join("");
-      else linhas = `<li class="todas"><span class="frs">${frentes.map(i => `<span class="fr" data-i="${i + 1}">${i + 1}</span>`).join("")}</span><span class="tx">${esc(E.todas)}</span></li>`;
+      // 21/12 (80/20): sem os parágrafos por frente; a parte pessoal fica nas aulas acesas e nos galhos da trilha
       const usadas = E.aulas_d ? new Set([].concat(...frentes.map(i => E.aulas_d[i]))) : null;
       const imgs = E.telas.map((nm, j) => telaImg(nm, usadas ? usadas.has(j) : null)).join("");
       return `<li class="degrau dg${E.n}${E.vivo ? " vivo-dg" : ""}">
@@ -486,7 +487,6 @@
         <p class="quando">${E.vivo ? '<i class="vivo" aria-hidden="true"></i>' : ""}${E.n} · ${esc(E.quando)}</p>
         <div class="telas t${E.telas.length}">${imgs}</div>
         <p class="o-que">${E.texto}</p>
-        <ul class="linhas">${linhas}</ul>
       </li>`;
     }).join("");
 
@@ -512,8 +512,7 @@
         <p class="sub">${esc(Q.revela.texto)}</p>
         <div class="mapa mapa-revela" id="mapa-revela"></div>
         <ol class="ds-lista">${DS.map((D, i) => `<li><span class="num">${i + 1}</span><div><b>${esc(D.nome)}</b><span>${esc(D.pergunta)}</span></div></li>`).join("")}</ol>
-        <div class="perfil"><p class="chapeu">${esc(Q.revela.perfil.replace("{perfil}", P.nome))}</p><p>${esc(P.texto)}</p></div>
-        <div class="comeco${R.comeco > -1 ? "" : " firme"}">${R.comeco > -1 ? `<span class="fr">${R.comeco + 1}</span>` : ""}<div><p class="c-t">${esc(C.t)}</p><p>${esc(C.p)}</p></div></div>
+        <div class="comeco${R.comeco > -1 ? "" : " firme"}">${R.comeco > -1 ? `<span class="fr">${R.comeco + 1}</span>` : ""}<div><p class="perfil-n">${esc(Q.revela.perfil.replace("{perfil}", P.nome))}</p><p class="c-t">${esc(C.t)}</p><p>${esc(C.p)}</p></div></div>
       </section>
       <section class="gab">
         <h2 class="hc">Os 4 casos, <mark>com a resposta.</mark></h2><i class="mon" aria-hidden="true"></i>

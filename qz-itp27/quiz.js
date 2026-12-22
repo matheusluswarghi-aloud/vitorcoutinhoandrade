@@ -7,10 +7,11 @@
    `d` num caso = o índice do D que ele testa (0 Detectar, 1 Determinar, 2 Diferenciar, 3 Decidir).
    `galho` = o rótulo exato que entra no mapa depois da resposta (copy v5, "O caminho que se desenha"). */
 window.QUIZ = {
-  VERSAO: "2026-12-19a",   // 19/12: as réguas começam em 5 (sem mexer, vale 5)
-  nome: "Onde você trava na taquiarritmia?",
-  // o ponto final do caminho: até a transição do resultado ele é "Onde você trava" (copy 6.1: a Imersão só aparece lá)
-  destino: { t: "Imersão", data: "sáb 30/01", longo: "Imersão · sábado, 30/01", neutro: ["Onde você", "trava"] },
+  VERSAO: "2026-12-21a",   // 21/12: outra profissão segue o quiz, capa do Vitor, sem "travar", resultado enxuto
+  nome: "Desafio do Plantonista",
+  // o ponto final do caminho: até a transição do resultado ele é "Seu resultado" (a Imersão só aparece lá; sem "travar",
+  // pedido do Vitor em 21/12: "o 'travar' me remete automaticamente a 'foi IA que fez'")
+  destino: { t: "Imersão", data: "sáb 30/01", longo: "Imersão · sábado, 30/01", neutro: ["Seu", "resultado"] },
 
   /* os 4 Ds, com a pergunta do Vitor (texto exato da imagem dele, 18/12) */
   ds: [
@@ -37,16 +38,15 @@ window.QUIZ = {
   ],
 
   capa: {
-    nome: "Onde você trava na taquiarritmia?",
-    // headline e sub-headline escolhidas pelo Matheus em 18/12 (opção 1 de 3); titulo1 vazio: o título é uma frase só
+    // capa proposta pelo Vitor no grupo (21/12, 22:23), palavra por palavra, aprovada pelo Matheus: curiosidade, desafio
+    // e segurança, falando também com quem acha que já está preparado. titulo1 vazio: o título é uma frase só
+    nome: "Desafio do Plantonista",
     titulo1: "",
-    titulo2: "Descubra antes que o\u00a0próximo paciente taquicárdico\u00a0chegue.",   // quebra à mão (o título não passa pelo cola)
-    destaque: "paciente taquicárdico",   // no vermelho de acento, como os destaques do H1 da página aberta (Matheus, 19/12)
-    // sub escolhida pelo Matheus (18/12, à noite): a opção 2 do Copywriter com o acréscimo dele, palavra por palavra;
-    // "por um cardiologista." fica colado para não sobrar palavra sozinha na última linha
-    texto: "Veja em que decisão a sua conduta trava e receba a resposta comentada de cada caso por\u00a0um\u00a0cardiologista.",
-    botao: "Ver onde eu travo",
-    assinatura: "Dr. Vitor Coutinho · cardiologista · InCor (USP) · 10 anos de emergência"
+    titulo2: "Você está preparado para conduzir uma taquiarritmia no\u00a0plantão?",   // quebra à mão (o título não passa pelo cola)
+    destaque: "taquiarritmia no\u00a0plantão?",   // no vermelho de acento, como na imagem do Vitor
+    texto: "Teste seus conhecimentos em situações clínicas e receba a resolução comentada de cada caso por\u00a0um\u00a0cardiologista.",
+    botao: "Testar meus conhecimentos",
+    assinatura: "Dr. Vitor Coutinho · Cardiologista|InCor\u2011USP · 10 anos de experiência médica"   // "|" = quebra de linha
   },
 
   /* rótulos simples dos 4 galhos até a revelação (copy v6, "O caminho que se desenha") */
@@ -55,7 +55,7 @@ window.QUIZ = {
   telas: [
     /* v6: a identificação com a dor vem logo depois da capa e vira o primeiro galho do caminho (chave `dor`) */
     { chave: "dor", tipo: "escolha", titulo: "Quando chega um paciente taquicárdico no seu plantão, o que mais parece com você hoje?", opcoes: [
-      { v: "dor_trava", t: "A FC bate 180 no monitor, a enfermeira pergunta “faço o quê?” e eu preciso de um tempo pra pensar", galho: "Trava com a FC em 180" },
+      { v: "dor_trava", t: "A FC bate 180 no monitor, a enfermeira pergunta “faço o quê?” e eu preciso de um tempo pra pensar", galho: "Um tempo pra pensar" },
       { v: "dor_droga_choque", t: "Fico entre a droga e o choque, sem saber o que vem primeiro", galho: "Droga ou choque?" },
       { v: "dor_foto_grupo", t: "Tiro foto do eletro e mando no grupo antes de decidir", galho: "Foto no grupo" },
       { v: "dor_confirmar", t: "Resolvo, mas preciso de alguém do lado pra confirmar", galho: "Precisa de confirmação" },
@@ -67,7 +67,8 @@ window.QUIZ = {
       { v: "medico_menos2", t: "Médico formado há menos de 2 anos", galho: "Médico há menos de 2 anos" },
       { v: "residente", t: "Residente", galho: "Residente" },
       { v: "estudante", t: "Estudante de medicina", galho: "Estudante de medicina" },
-      { v: "outra", t: "Outra profissão da saúde", fora: true }
+      // Matheus, 21/12: outra profissão segue o quiz até a oferta ("não vamos não vender"); no banco vai fora_publico = true
+      { v: "outra", t: "Outra profissão da saúde", galho: "Profissional da saúde" }
     ] },
     { chave: "seguranca", tipo: "reguas",
       cena: "Paciente taquicárdico na sua frente.",
@@ -130,7 +131,7 @@ window.QUIZ = {
     ] },
     { chave: "captura", tipo: "captura", titulo: "Seu resultado está pronto.",
       galho: "Seu resultado está pronto",
-      texto: "Na próxima tela: onde a sua conduta trava, o que fazer com isso e a resposta comentada de cada um dos 4 casos.",
+      texto: "Na próxima tela: como você se saiu em cada decisão e a resolução comentada dos 4 casos.",
       email_obrigatorio: false,
       botao: "Ver meu resultado",
       aviso: "Ao continuar, você aceita receber mensagens do Dr. Vitor Coutinho no WhatsApp e no e‑mail. Você pode pedir para sair a qualquer momento. Seus dados não são repassados a ninguém." }
@@ -152,20 +153,20 @@ window.QUIZ = {
     melhor: { nome: "Você decide melhor do que acha", texto: "Você acertou os 4 pacientes, mas a sua nota não acompanhou. A conduta já está aí. Falta a segurança de falar em voz alta, na frente da equipe, sem precisar de alguém do lado pra confirmar. O próximo passo é treinar cada frente até a nota bater com o que você já sabe." },
     uma: { nome: "Uma conduta a acertar", texto: "Em três dos quatro pacientes a sua conduta saiu certa. Em um, ainda pega, e é o tipo de buraco que só aparece com o paciente na frente, e dá pra fechar antes que ele apareça de verdade." },
     duas: { nome: "Duas condutas a acertar", texto: "Metade dos pacientes você conduziu certo. Nos outros dois, a conduta ainda não saiu de primeira. Treinando essas duas frentes, uma de cada vez, as quatro entram em ordem." },
-    tudo: { nome: "Tudo chega ao mesmo tempo", texto: "Hoje o eletro, a pressão, a droga e o choque chegam juntos na sua cabeça, e a decisão trava. Isso é falta de ordem. Os 4 Ds são essa ordem, e quem está assim é quem mais ganha seguindo ela." }
+    tudo: { nome: "Tudo chega ao mesmo tempo", texto: "Hoje o eletro, a pressão, a droga e o choque chegam juntos na sua cabeça, e a decisão demora. Isso é falta de ordem. Os 4 Ds são essa ordem, e quem está assim é quem mais ganha seguindo ela." }
   },
 
   /* por onde começar: o primeiro D (1 → 4) em Ponto cego ou A preparar; se não houver, o primeiro em Sabe mais */
   comeco: [
-    { t: "Comece pelo 1º D: Detectar.", p: "Antes de pensar em droga, a pergunta é se aquilo é arritmia ou uma taquicardia sinusal respondendo a febre, dor ou sangramento. Quem pula esse passo trata o número do monitor e não o paciente." },
-    { t: "Comece pelo 2º D: Determinar.", p: "Quando a arritmia está deixando o paciente instável, a conduta é sempre a mesma: cardioversão elétrica. Não dá pra atrasar o choque testando droga. É o passo que mais pesa quando a sala inteira está olhando pra você." },
-    { t: "Comece pelo 3º D: Diferenciar.", p: "Com o paciente estável, você precisa saber qual é a arritmia: QRS estreito ou largo, regular ou irregular, tem onda P ou não tem. É aqui que o flutter a 150 passa batido." },
-    { t: "Comece pelo 4º D: Decidir.", p: "Você chega no ritmo, mas a conduta ainda pega. E tem taquiarritmia em que a droga que parece servir pra tudo pode piorar o paciente." }
+    { t: "Comece pelo 1º D: Detectar.", p: "Antes de pensar em droga, a pergunta é se aquilo é arritmia ou uma taquicardia sinusal respondendo a febre, dor ou sangramento." },
+    { t: "Comece pelo 2º D: Determinar.", p: "Quando a arritmia está deixando o paciente instável, a conduta é sempre a mesma: cardioversão elétrica." },
+    { t: "Comece pelo 3º D: Diferenciar.", p: "Com o paciente estável, você precisa saber qual é a arritmia. É aqui que o flutter a 150 passa batido." },
+    { t: "Comece pelo 4º D: Decidir.", p: "Tem taquiarritmia em que a droga que parece servir pra tudo pode piorar o paciente." }
   ],
-  comeco_firme: { t: "Você está firme nos quatro.", p: "Você passou pelos quatro Ds sem tropeçar e confia em cada um. O que falta agora é velocidade, com o caso na tela e o tempo correndo." },
+  comeco_firme: { t: "Você está firme nos quatro.", p: "O que falta agora é velocidade, com o caso na tela e o tempo correndo." },
 
   /* topo do resultado: o problema (ainda sem o nome dos Ds) */
-  resultado_titulo: "{nome}, é aqui que a sua conduta trava.",
+  resultado_titulo: "{nome}, veja como você se saiu no desafio.",
   resultado_titulo_firme: "{nome}, a sua conduta passou pelas 4 decisões.",
   voce_disse: {
     dor_trava: "Você disse que, quando a FC bate 180 e a enfermeira pergunta “faço o quê?”, precisa de um tempo pra pensar.",
@@ -175,12 +176,12 @@ window.QUIZ = {
     dor_sem_apoio: "Você disse que ainda não pegou esse paciente sem ninguém do lado.",
     dor_de_primeira: "Você disse que sabe a conduta de primeira."
   },
-  olha: "Olha onde isso acontece, decisão por decisão:",
-  olha_primeira: "Olha se ela se sustenta, decisão por decisão:",
+  olha: "Veja decisão por decisão:",
+  olha_primeira: "Veja se ela se sustentou, decisão por decisão:",
   /* a revelação: o método como solução */
   revela: {
     titulo: "Essas 4 decisões, sempre nesta ordem, são o Método dos 4 Ds.",
-    texto: "É a ordem que eu sigo em todo paciente taquicárdico. A medicação só entra na última. Quem começa pela droga se enrola. Quem segue a ordem chega na conduta sem precisar de alguém do lado pra confirmar.",
+    texto: "É a ordem que eu sigo em todo paciente taquicárdico. A medicação só entra na última.",
     perfil: "O seu perfil: {perfil}"
   },
 
@@ -207,7 +208,7 @@ window.QUIZ = {
         // (Matheus: nada do argumento "na hora da compra", memória sem-argumento-na-compra)
         todas: "Você vê o quanto andou, e as suas frentes a preparar chegam no sábado com uma semana de treino." },
       { n: 4, quando: "Sábado, 30/01 · a Imersão, ao vivo comigo", telas: ["tela-sala"], vivo: true,
-        texto: "Das 9h às 13h, online. Eu coloco o paciente na tela, com o eletro, e você me manda a sua conduta antes de eu mostrar a minha. Fibrilação atrial, taquicardia supraventricular, flutter, taquicardia ventricular: caso atrás de caso, pelos 4 Ds, até a droga e a cardioversão.",
+        texto: "Das 9h às 13h, online. Eu coloco o paciente na tela e você me manda a sua conduta antes de eu mostrar a minha.",
         todas: "Detectar, Determinar, Diferenciar e Decidir: as quatro perguntas, na ordem, em todo paciente." }
     ],
     fecho: "Você chega na Imersão com {frentes} bem mais {preparada}. E no sábado coloca tudo em prática comigo.",
@@ -221,7 +222,7 @@ window.QUIZ = {
      vem o primeiro botão de ingresso e a barra fixa passa a aparecer */
   transicao: {
     titulo: "Esses 4 pacientes foram o seu ponto de partida.",
-    texto: "Pra fechar essas frentes, eu montei a <b>Imersão Taquiarritmias na Prática</b>: uma jornada que começa de imediato e termina num sábado ao vivo comigo. Você aprende qual droga usar, como prescrever e quando cardioverter, do eletro à decisão, pra saber a conduta no próximo paciente taquicárdico do seu plantão."
+    texto: "Pra fechar essas frentes, eu montei a <b>Imersão Taquiarritmias na Prática</b>: uma jornada que começa de imediato e termina num sábado ao vivo comigo."
   },
   quando: "Sábado, 30 de janeiro · 9h às 13h (horário de Brasília) · ao vivo e online",
   /* o que vem com o ingresso: os itens do bilhete da página aberta (copy/01, aprovada) */
@@ -239,7 +240,7 @@ window.QUIZ = {
     ["E se eu tenho dificuldade com ECG?", "Vem do mesmo jeito. A Aula 1 da semana do evento é pra isso, e no sábado eu vou do traçado até a conduta."],
     ["E se eu tiver plantão no sábado?", "Se der, troca. São 4 horas, das 9h às 13h, e a Imersão foi feita pra ser vivida ao vivo: você manda a conduta e eu respondo na hora."],
     ["Como recebo o acesso?", "Assim que o pagamento é aprovado, o acesso chega no e‑mail e no WhatsApp que você colocou no checkout."],
-    ["Sou estudante, posso?", "Pode. É para médicos e estudantes de medicina."]
+    ["Não sou médico, posso?", "Pode. Estudantes de medicina e outros profissionais da saúde também participam."]
   ],
 
   fora: {

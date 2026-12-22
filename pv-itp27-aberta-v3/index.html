@@ -13,7 +13,7 @@
 <link rel="preload" href="../itp27/fontes/Archivo-cond68.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../itp27/fontes/Schibsted-400-800.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches?"js-parado":"js")</script>
-<script src="../itp27/oferta.js?v=20261218f"></script>
+<script src="../itp27/oferta.js?v=20261222d"></script>
 <style>
 @font-face{font-family:"Archivo Cond";src:url(../itp27/fontes/Archivo-cond68.woff2) format("woff2");font-weight:600 900;font-display:swap}
 @font-face{font-family:"Schibsted Grotesk";src:url(../itp27/fontes/Schibsted-400-800.woff2) format("woff2");font-weight:400 800;font-display:swap}
@@ -610,13 +610,253 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
   .d3 h1{font-size:calc(32*var(--u));line-height:1.12}
 }
 
+/* ===== 21/12 · redesenho no padrão da pv-ecg-bio: mais margem, mais respiro, títulos grandes, no máximo 8 blocos ===== */
+:root{--lado:calc(22*var(--u))}
+section{padding:calc(88*var(--u)) 0 0}
+h2{font-size:calc(34*var(--u));line-height:1.02}
+.sub{font-size:calc(18*var(--u));line-height:1.55;margin-top:calc(18*var(--u))}
+.dobra .fatos-d{margin-top:calc(22*var(--u));gap:calc(10*var(--u))}
+.linha-v1 li{font-size:calc(16*var(--u))}
+.dobra .bt.vai{margin-top:calc(26*var(--u))}
+/* o H1 e o nome do evento da V2 cabem na largura: a conta usa a margem nova (22 px de cada lado) */
+@media (max-width:759px){
+  .d2 h1{font-size:min(calc(30*var(--u)),calc((100vw - calc(44*var(--u))) / 14.2))}
+  .logo-ev b{font-size:min(calc(46*var(--u)),calc((100vw - calc(44*var(--u))) / 7.15))}
+}
+/* dores: três cenas de uma linha, com o ponto vermelho da pv-ecg-bio */
+.cenas{list-style:none;margin:calc(34*var(--u)) 0 0;border-top:1px solid var(--linha);text-align:left}
+.cenas li{position:relative;padding:calc(20*var(--u)) calc(4*var(--u)) calc(20*var(--u)) calc(32*var(--u));border-bottom:1px solid var(--linha);font-size:calc(18*var(--u));line-height:1.45;color:var(--texto)}
+.cenas li::before{content:"";position:absolute;left:calc(5*var(--u));top:calc(29*var(--u));width:calc(10*var(--u));height:calc(10*var(--u));border-radius:50%;background:var(--alarme);box-shadow:0 0 0 calc(4*var(--u)) rgba(242,85,60,.18)}
+.fecho-d{margin-top:calc(28*var(--u));font-size:calc(19*var(--u));line-height:1.45;color:var(--texto);text-wrap:balance}
+.fecho-d em{font-style:normal;color:var(--alarme);font-weight:700}
+/* os 4 Ds: quatro cartões, o número grande e a pergunta do Vitor */
+.ds{list-style:none;margin:calc(34*var(--u)) 0 0;display:grid;gap:calc(14*var(--u));text-align:left}
+.ds li{display:grid;grid-template-columns:calc(44*var(--u)) 1fr;column-gap:calc(14*var(--u));padding:calc(20*var(--u)) calc(18*var(--u));border:1px solid var(--linha);border-radius:calc(10*var(--u));background:rgba(243,236,230,.03)}
+.ds .n{grid-row:1 / span 2;font:900 calc(44*var(--u))/.9 var(--cond);color:var(--alarme)}
+.ds b{font:800 calc(20*var(--u))/1.2 var(--sans);color:var(--texto);letter-spacing:-.01em}
+.ds li>span:last-child{margin-top:calc(6*var(--u));font-size:calc(16*var(--u));line-height:1.45;color:var(--texto2)}
+.metodo4 .ami{margin-top:calc(28*var(--u));font-size:calc(17*var(--u));line-height:1.5;color:var(--texto2);text-wrap:pretty}
+.metodo4 .ami b{color:var(--texto)}
+/* vitrine: a área de membros por dentro (modelo do "Por dentro do ECG Descomplicado") */
+.plataforma{margin:calc(34*var(--u)) 0 0;background:#0C0908;border:1px solid var(--linha);border-radius:calc(10*var(--u));overflow:hidden}
+.plataforma .barra-p{display:flex;align-items:center;gap:calc(10*var(--u));padding:calc(14*var(--u)) calc(18*var(--u));border-bottom:1px solid var(--linha)}
+.plataforma .barra-p b{font:800 calc(15*var(--u))/1.2 var(--sans);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plataforma .barra-p span{margin-left:auto;font-size:calc(13*var(--u));color:var(--texto3);white-space:nowrap}
+.trilho-c{display:grid;grid-auto-flow:column;grid-auto-columns:min(80%,calc(380*var(--u)));gap:calc(14*var(--u));overflow-x:auto;scroll-snap-type:x mandatory;padding:calc(18*var(--u)) calc(18*var(--u)) calc(20*var(--u));scroll-padding:0 calc(18*var(--u));scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.trilho-c::-webkit-scrollbar{display:none}
+.cartao{scroll-snap-align:start;display:flex;flex-direction:column;text-align:left}
+.cartao .banner{position:relative;aspect-ratio:16/9;border-radius:calc(6*var(--u));overflow:hidden;background:linear-gradient(135deg,#2B211D,#15100E);border:1px dashed rgba(243,236,230,.16);display:grid;place-items:center;text-align:center;padding:calc(12*var(--u))}
+.cartao .banner span{font:700 calc(13*var(--u))/1.3 var(--sans);color:var(--texto3)}
+.cartao .banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cartao .qd{margin-top:calc(14*var(--u));font:700 calc(14*var(--u))/1.2 var(--sans);color:var(--alarme)}
+.cartao h3{margin-top:calc(6*var(--u));font:800 calc(19*var(--u))/1.22 var(--sans);letter-spacing:-.015em;color:var(--texto);text-wrap:balance}
+.cartao .prom{margin-top:calc(6*var(--u));font-size:calc(15.5*var(--u));line-height:1.45;color:var(--texto2);text-wrap:pretty}
+.setas{display:flex;justify-content:flex-end;gap:calc(10*var(--u));padding:0 calc(18*var(--u)) calc(18*var(--u))}
+.setas button{width:calc(44*var(--u));height:calc(44*var(--u));border-radius:50%;border:1px solid var(--linha);background:#1B1513;color:var(--texto);font:400 calc(18*var(--u))/1 var(--sans);cursor:pointer}
+.setas button:disabled{opacity:.35;cursor:default}
+/* quem conduz: a credencial em linhas leves (saem os 4 cartões com borda vermelha) */
+.quem .lista-c{gap:0;margin-top:calc(26*var(--u));border-top:1px solid var(--linha)}
+.quem .lista-c li{position:relative;background:none;border:0;border-bottom:1px solid var(--linha);border-radius:0;padding:calc(14*var(--u)) calc(2*var(--u)) calc(14*var(--u)) calc(22*var(--u));font:500 calc(16*var(--u))/1.45 var(--sans);color:var(--texto2)}
+.quem .lista-c li::before{content:"";position:absolute;left:calc(3*var(--u));top:calc(23*var(--u));width:calc(7*var(--u));height:calc(7*var(--u));border-radius:50%;background:var(--alarme)}
+/* 21/12 · copy enxuta */
+.linha-d{margin-top:calc(22*var(--u))}
+.linha-d li{font-size:calc(16*var(--u))}
+.dobra .linha-d+.bt.vai{margin-top:calc(22*var(--u))}
+.pre-h{font-size:calc(18*var(--u));line-height:1.4;color:var(--texto2);margin-bottom:calc(12*var(--u));text-align:center}
+.ds li{grid-template-rows:auto auto auto}
+.ds .n{grid-row:1 / span 3}
+.ds b{font:900 calc(30*var(--u))/1 var(--cond);text-transform:uppercase;letter-spacing:.004em}
+.ds .q{margin-top:calc(8*var(--u));font-size:calc(16*var(--u));line-height:1.45;color:var(--texto2)}
+.ds .faz{margin-top:calc(10*var(--u));padding-top:calc(10*var(--u));border-top:1px solid var(--linha);font:600 calc(16*var(--u))/1.45 var(--sans);color:var(--texto)}
+.cartao.alto .banner{border:calc(2*var(--u)) solid var(--alarme);box-shadow:0 0 0 calc(4*var(--u)) rgba(242,85,60,.16),0 calc(18*var(--u)) calc(40*var(--u)) -18px rgba(242,85,60,.55)}
+.cartao.alto .qd{font-weight:800}
+.numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(10*var(--u));margin-top:calc(26*var(--u))}
+.numeros div{display:grid;gap:calc(6*var(--u));align-content:start;padding:calc(16*var(--u)) calc(12*var(--u));border:1px solid var(--linha);border-radius:calc(10*var(--u));background:rgba(243,236,230,.03);text-align:left}
+.numeros b{font:900 calc(30*var(--u))/1 var(--cond);letter-spacing:.004em;color:var(--texto);white-space:nowrap}
+.numeros span{font-size:calc(14*var(--u));line-height:1.35;color:var(--texto2)}
+.ingresso .pag{margin-top:calc(12*var(--u));font-size:calc(14*var(--u));line-height:1.4;color:var(--texto2);text-align:center}
+/* linhas sem sobra de duas palavras: o navegador equilibra as linhas destes textos curtos */
+.cenas li,.ds .q,.ds .faz,.cartao .prom,.cartao h3,.numeros span,.praquem-l,.ingresso .leva li{text-wrap:balance}
+.praquem-l{text-align:center}
+/* oferta: pra quem é, em duas linhas */
+.praquem-l{margin:calc(22*var(--u)) auto 0;max-width:calc(520*var(--u));font-size:calc(16*var(--u));line-height:1.5;color:var(--texto2);text-wrap:balance}
+.praquem-l b{color:var(--texto)}
+/* barra fixa: o lote e o preço, como a "Quero o curso" do ECG */
+.barra .pr b{font:800 calc(19*var(--u))/1.15 var(--sans);letter-spacing:-.01em}
+@media (min-width:760px){
+  :root{--lado:calc(32*var(--u))}
+  section{padding:calc(120*var(--u)) 0 0}
+  h2{font-size:calc(52*var(--u))}
+  .sub{font-size:calc(19*var(--u))}
+  .ds{grid-template-columns:1fr 1fr;gap:calc(16*var(--u))}
+  .trilho-c{grid-auto-columns:calc(330*var(--u));padding:calc(20*var(--u)) calc(26*var(--u)) calc(22*var(--u));scroll-padding:0 calc(26*var(--u))}
+  .plataforma .barra-p{padding:calc(16*var(--u)) calc(26*var(--u))}
+  .setas{padding:0 calc(26*var(--u)) calc(20*var(--u))}
+  .linha-v1{display:flex;flex-wrap:wrap;gap:calc(8*var(--u)) calc(22*var(--u))}
+}
+
+/* 22/12 · a jornada em linha vertical com os banners (sai o carrossel de área de membros) */
+.vitrine .passos{margin-top:calc(36*var(--u));gap:calc(34*var(--u));text-align:left}
+.vitrine .passos::before,.vitrine .passos li.enche{top:calc(24*var(--u));bottom:calc(40*var(--u))}
+.vitrine .passo .cx{background:none;border:0;border-radius:0;padding:0;box-shadow:none}
+.vitrine .passo h3{font:800 calc(20*var(--u))/1.2 var(--sans);color:var(--texto);padding-top:calc(4*var(--u))}
+.vitrine .passo h3 small{margin-top:calc(4*var(--u));font:600 calc(14.5*var(--u))/1.35 var(--sans);color:var(--alarme)}
+.etapas{list-style:none;display:grid;gap:calc(24*var(--u));margin-top:calc(16*var(--u))}
+.etapas.dupla{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(20*var(--u)) calc(12*var(--u))}
+.etapa{display:flex;flex-direction:column;min-width:0}
+.etapa .banner{position:relative;aspect-ratio:16/9;border-radius:calc(6*var(--u));overflow:hidden;background:linear-gradient(135deg,#2B211D,#15100E);border:1px dashed rgba(243,236,230,.16);display:grid;place-items:center;text-align:center;padding:calc(8*var(--u))}
+.etapa .banner span{font:700 calc(12.5*var(--u))/1.3 var(--sans);color:var(--texto3)}
+.etapa .banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.etapa .qd{margin-top:calc(12*var(--u));font:700 calc(14*var(--u))/1.2 var(--sans);color:var(--alarme)}
+.etapa b{margin-top:calc(10*var(--u));font:800 calc(17*var(--u))/1.25 var(--sans);color:var(--texto);letter-spacing:-.01em;text-wrap:balance}
+.etapa .qd+b{margin-top:calc(4*var(--u))}
+.etapa .um{margin-top:calc(5*var(--u));font-size:calc(15*var(--u));line-height:1.45;color:var(--texto2);text-wrap:balance}
+.etapas.dupla .etapa b{font-size:calc(15*var(--u))}
+.etapas.dupla .etapa .um{font-size:calc(14*var(--u))}
+.etapa.alto .banner{border:calc(2*var(--u)) solid var(--alarme);box-shadow:0 0 0 calc(4*var(--u)) rgba(242,85,60,.14),0 calc(18*var(--u)) calc(40*var(--u)) -18px rgba(242,85,60,.55)}
+.etapa.alto b{font-size:calc(19*var(--u))}
+@media (min-width:760px){
+  .etapas{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(26*var(--u)) calc(18*var(--u))}
+  .etapas.dupla{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .passo.ao-vivo .etapas{grid-template-columns:minmax(0,1fr);max-width:calc(520*var(--u))}
+}
+
+/* 22/12 · cartão da oferta (Matheus): o preço do lote centralizado e um pouco maior; sai a linha solta embaixo dos lotes e a do pagamento embaixo do botão */
+.ing .precos{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:calc(26*var(--u))}
+.ing .agora{justify-content:center}
+.ing .agora .n{font-size:calc(78*var(--u))}
+.ing .precos .lotes.publico{align-self:center}
+.ing .precos+.bt{margin-top:calc(28*var(--u))}
+
+/* 22/12 · primeira dobra nova (Matheus: "mais bonito, mais forte e menos poluído"): o H1 no estilo dos títulos de bloco, com o
+   grifo vermelho e a mesma animação; sub menor; cartão de ingresso pequeno (o desenho do bilhete, com o picote), sem preço;
+   sai a linha do Vitor (ele aparece em "Prazer, eu sou o Dr. Vitor") */
+.dobra h1{font:900 calc(36*var(--u))/1 var(--cond);text-transform:uppercase;letter-spacing:.002em;text-wrap:balance}
+/* o maior pedaço que não quebra ("QUANDO CARDIOVERTER", com o grifo) mede ~10 vezes o tamanho da letra: a letra acompanha a
+   largura para ele caber com folga a 360 px (fica ~33 px a 390 e ~30 a 360) */
+@media (max-width:759px){.dobra h1{font-size:min(calc(36*var(--u)),calc((100vw - calc(44*var(--u))) / 10.4))}}
+.dobra h1 span,.dobra h1 em{color:inherit;font:inherit;font-style:normal}
+.dobra h1 mark{background:linear-gradient(var(--alarme),var(--alarme)) no-repeat 0 0/100% 100%;color:var(--chao);padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.js .dobra h1 mark{background-size:0% 100%;color:var(--texto);transition:background-size .75s cubic-bezier(.7,0,.2,1) .35s,color .2s .65s}
+.js .dobra.on h1 mark{background-size:100% 100%;color:var(--chao)}
+.dobra .dsub{font-size:calc(15*var(--u));line-height:1.5;margin-top:calc(16*var(--u))}
+@media (max-width:379px){.dobra .dsub{font-size:calc(14*var(--u))}}
+.ing.mini{margin-top:calc(22*var(--u));padding:calc(14*var(--u)) calc(16*var(--u)) calc(14*var(--u));text-align:left}
+/* no cartão pequeno, a linha de cima volta a ser "Ingresso" à esquerda e "Ao vivo" à direita, pequeno e vermelho
+   (as regras .dobra .ing .l1 eram do cartão antigo, em que o <b> era o nome do evento) */
+.dobra .ing.mini .l1{flex-direction:row;justify-content:space-between;align-items:center;gap:calc(10*var(--u))}
+.dobra .ing.mini .l1 b.ao{display:inline-flex;align-items:center;gap:calc(7*var(--u));font:800 calc(14*var(--u))/1.2 var(--sans);text-transform:none;letter-spacing:0;color:var(--alarme)}
+.ing.mini .titulo{font-size:calc(24*var(--u));margin-top:calc(6*var(--u))}
+.ing.mini .quando{margin-top:calc(10*var(--u))}
+.ing.mini .picote{margin:calc(14*var(--u)) -16px calc(12*var(--u))}
+.ing.mini .leva{margin:0;gap:calc(7*var(--u))}
+.ing.mini .leva li{font-size:calc(15*var(--u))}
+.dobra .ing.mini+.bt.vai{margin-top:calc(18*var(--u))}
+@media (min-width:760px){
+  .dobra h1{font-size:calc(60*var(--u));line-height:.98}
+  .ing.mini{max-width:calc(460*var(--u))}
+}
+
+/* 22/12 · decidido pela Gerente: H1 entre 32 e 34 px no celular, o mesmo nas 4 versões; cada ação ("qual droga usar",
+   "como prescrever", "quando cardioverter") fica inteira numa linha, menos abaixo de 371 px, onde não cabe a 32 px */
+@media (max-width:759px){.dobra h1{font-size:clamp(calc(32*var(--u)),calc((100vw - calc(44*var(--u))) / 10.4),calc(34*var(--u)))}}
+.dobra h1 .uma{white-space:nowrap}
+@media (max-width:370px){.dobra h1 .uma{white-space:normal}}
+/* banners da jornada: a imagem real no lugar do placeholder; no celular, um por linha, para o título do banner ser legível */
+.etapa img.banner{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:calc(6*var(--u));border:1px solid rgba(243,236,230,.1);padding:0;background:#160F0E;object-fit:cover}
+.etapa.alto img.banner{border:calc(2*var(--u)) solid var(--alarme)}
+.etapas.dupla{grid-template-columns:minmax(0,1fr);gap:calc(24*var(--u))}
+.etapas.dupla .etapa b{font-size:calc(17*var(--u))}
+.etapas.dupla .etapa .um{font-size:calc(15*var(--u))}
+@media (min-width:760px){
+  .etapas.dupla{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(26*var(--u)) calc(18*var(--u))}
+}
+
+/* 22/12 · Matheus: "Essa headline tá achatada… Deixa na mesma margem da sub-headline… aumenta o tamanho". Na V1 (e alunos) o H1
+   ocupa a largura da sub (sem o balance, que estreitava as linhas) e cresce com a tela: a linha mais longa enche a coluna */
+@media (max-width:759px){.dobra:not(.d2) h1{font-size:clamp(calc(38*var(--u)),calc((100vw - calc(44*var(--u))) / 7.85),calc(46*var(--u)));text-wrap:pretty}}
+/* cartão do ingresso com acabamento (Matheus: "bota algum frufru… tá muito cru"): o papel quadriculado do ECG ao fundo, a linha
+   de monitor desenhando embaixo do nome e "na Prática" em vermelho, como no nome do evento */
+.ing.mini{background:linear-gradient(rgba(242,85,60,.085) 1px,transparent 1px) 0 0/calc(22*var(--u)) calc(22*var(--u)),linear-gradient(90deg,rgba(242,85,60,.085) 1px,transparent 1px) 0 0/calc(22*var(--u)) calc(22*var(--u)),linear-gradient(rgba(242,85,60,.035) 1px,transparent 1px) 0 0/calc(5.5*var(--u)) calc(5.5*var(--u)),linear-gradient(90deg,rgba(242,85,60,.035) 1px,transparent 1px) 0 0/calc(5.5*var(--u)) calc(5.5*var(--u)),linear-gradient(180deg,#251A18,#151010);box-shadow:0 0 0 1px rgba(242,85,60,.16),0 calc(26*var(--u)) calc(60*var(--u)) -30px rgba(242,85,60,.6)}
+.ing.mini .titulo .r{color:var(--alarme)}
+.ing.mini .mon{height:calc(30*var(--u));max-width:none;margin:calc(8*var(--u)) 0 0}
+/* V2 (22/12): a cena no topo, o nome pequeno sobre ela e o texto à esquerda, saindo do escuro da foto */
+.d2 .cena{position:relative;height:clamp(calc(300*var(--u)),50svh,calc(420*var(--u)));margin:0 calc(var(--lado)*-1);overflow:hidden}
+.d2 .cena img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.d2 .cena::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,14,13,.6) 0%,rgba(18,14,13,0) 26%,rgba(18,14,13,.2) 55%,var(--chao) 97%)}
+.d2 .cena .logo-ev.mini{position:absolute;z-index:2;left:var(--lado);top:calc(18*var(--u));margin:0;text-align:left}
+.logo-ev.mini span{font-size:calc(13*var(--u))}
+.logo-ev.mini b{font-size:calc(24*var(--u));margin-top:calc(2*var(--u))}
+.d2 .cena+.texto{position:relative;z-index:2;margin-top:-92px;text-align:left}
+@media (max-width:759px){.d2 h1{text-align:left;text-wrap:pretty;font-size:min(calc(40*var(--u)),calc((100vw - calc(44*var(--u))) / 8.9))}.d2 h1 .uma{white-space:normal}}
+.d2 .dsub{text-align:left}
+@media (min-width:760px){
+  .d2 .grade{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+  .d2 .cena{grid-column:2;grid-row:1;height:auto;align-self:stretch;margin:0 calc(var(--lado)*-1) 0 0}
+  .d2 .cena img{object-position:50% 62%}
+  .d2 .cena::after{background:linear-gradient(90deg,var(--chao) 0%,rgba(18,14,13,0) 34%),linear-gradient(0deg,var(--chao) 0%,rgba(18,14,13,0) 22%)}
+  .d2 .cena .logo-ev.mini{left:auto;right:calc(32*var(--u));top:calc(28*var(--u));text-align:right}
+  .d2 .cena+.texto{grid-column:1;grid-row:1;margin-top:0;align-self:center}
+  .d2 h1{font-size:calc(46*var(--u));text-wrap:pretty}
+}
+
+/* V3 no computador: a semana em banners empilhados à direita, o sábado na frente (no celular, escondido) */
+.d3 .pilha{display:none}
+@media (min-width:760px){
+  .d3 .grade{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;column-gap:calc(48*var(--u))}
+  .d3 .texto{grid-column:1;grid-row:1}
+  .d3 .pilha{display:block;position:relative;grid-column:2;grid-row:1;align-self:center;height:calc(440*var(--u))}
+  .d3 h1{font-size:calc(50*var(--u));line-height:.98}
+  .d3 .pilha img{position:absolute;right:0;width:86%;height:auto;aspect-ratio:16/9;border-radius:calc(10*var(--u));border:1px solid rgba(243,236,230,.14);box-shadow:0 calc(34*var(--u)) calc(70*var(--u)) -24px rgba(0,0,0,.85)}
+  .d3 .pilha img:nth-child(1){top:0;right:2%;transform:rotate(3deg);opacity:.75}
+  .d3 .pilha img:nth-child(2){top:24%;right:12%;transform:rotate(-2.5deg);opacity:.88}
+  .d3 .pilha img:nth-child(3){top:50%;right:4%;transform:rotate(1.5deg);border:calc(2*var(--u)) solid var(--alarme);box-shadow:0 0 0 calc(4*var(--u)) rgba(242,85,60,.14),0 calc(34*var(--u)) calc(70*var(--u)) -24px rgba(242,85,60,.55)}
+}
+
+/* 22/12 · Matheus: "os textos meio bugados nos cards" (os três números, a 3 colunas, estouravam o cartão no celular).
+   No celular viram linhas: o número à esquerda e o texto ao lado, com folga; no computador, as 3 colunas */
+@media (max-width:759px){
+  .numeros{grid-template-columns:minmax(0,1fr);gap:calc(8*var(--u))}
+  .numeros div{display:flex;align-items:center;gap:calc(16*var(--u));padding:calc(14*var(--u)) calc(18*var(--u))}
+  .numeros b{flex:none;width:calc(104*var(--u));font-size:calc(32*var(--u))}
+  .numeros span{font-size:calc(15.5*var(--u));line-height:1.35}
+}
+
+/* 22/12, Matheus: "Aplica na v3" (blocos modelados da página do Baldan, workshop.orbyka.com/wslp2) */
+/* conclusão com âncora: faixa vermelha de ponta a ponta, papel de eletro ao fundo, uma frase só */
+.conclusao{margin-top:calc(88*var(--u));padding:calc(84*var(--u)) 0 calc(90*var(--u));text-align:center;color:var(--chao);
+  background:linear-gradient(rgba(18,14,13,.13) 1px,transparent 1px) 0 0/calc(25*var(--u)) calc(25*var(--u)),linear-gradient(90deg,rgba(18,14,13,.13) 1px,transparent 1px) 0 0/calc(25*var(--u)) calc(25*var(--u)),
+    linear-gradient(rgba(18,14,13,.06) 1px,transparent 1px) 0 0/calc(5*var(--u)) calc(5*var(--u)),linear-gradient(90deg,rgba(18,14,13,.06) 1px,transparent 1px) 0 0/calc(5*var(--u)) calc(5*var(--u)),var(--alarme)}
+.conclusao h2{max-width:calc(860*var(--u));margin:0 auto;font-size:clamp(calc(31*var(--u)),calc((100vw - calc(44*var(--u))) / 9.4),calc(40*var(--u)));line-height:1.04;color:var(--chao);text-wrap:balance}
+.conclusao h2 mark{background:linear-gradient(var(--chao),var(--chao)) no-repeat 0 0/100% 100%;color:var(--alarme)}
+/* o grifo entra como nos outros títulos, mas invertido: tarja escura e letra vermelha (o .js h2.in mark pintaria a letra de escuro) */
+.js .conclusao h2 mark{background-size:0% 100%;color:var(--chao)}
+.js .conclusao h2.in mark{background-size:100% 100%;color:var(--alarme)}
+@media (min-width:760px){
+  .conclusao{margin-top:calc(120*var(--u));padding:calc(130*var(--u)) 0 calc(140*var(--u))}
+  .conclusao h2{font-size:calc(66*var(--u));line-height:1.02}
+}
+/* suporte no WhatsApp depois das perguntas */
+.suporte{margin-top:calc(28*var(--u));padding:calc(20*var(--u)) calc(18*var(--u));border:1px solid var(--linha);border-radius:calc(12*var(--u));background:var(--chao2);text-align:left}
+.suporte p{font:700 calc(17.5*var(--u))/1.35 var(--sans);color:var(--texto)}
+.suporte p span{display:block;margin-top:calc(4*var(--u));font-weight:400;font-size:calc(16*var(--u));color:var(--texto2)}
+.zap{display:flex;align-items:center;justify-content:center;gap:calc(10*var(--u));width:100%;min-height:calc(52*var(--u));margin-top:calc(16*var(--u));padding:calc(12*var(--u)) calc(18*var(--u));border:calc(2*var(--u)) solid var(--verde2);border-radius:calc(8*var(--u));
+  background:rgba(31,163,91,.08);color:#fff;font:800 calc(16.5*var(--u))/1.15 var(--sans);text-decoration:none;transition:background .15s}
+.zap:hover{background:rgba(31,163,91,.2)}
+.zap svg{width:calc(21*var(--u));height:calc(21*var(--u));flex:none;color:var(--verde2)}
+@media (min-width:760px){
+  .suporte{display:flex;align-items:center;justify-content:space-between;gap:calc(28*var(--u));padding:calc(24*var(--u)) calc(28*var(--u))}
+  .zap{width:auto;flex:none;margin-top:0;padding:calc(12*var(--u)) calc(26*var(--u))}
+}
+
 @media (min-width:760px){:root{--u:clamp(1px,min(calc(100vw / 1300),calc(100vh / 756)),1.6px)}}
 .mon{height:calc(40*var(--u));margin-top:calc(6*var(--u))}
 @media (min-width:760px){.dobra{--u:clamp(.7px,min(calc(100vw / 1300),calc((100vh - var(--topo) - 1px) / 820)),1.6px)}}</style>
+
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-cadeado" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7.5" rx="1.6" fill="currentColor"/><path d="M5.2 7V5.2a2.8 2.8 0 0 1 5.6 0V7" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol><symbol id="i-tela" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="3.5" width="15" height="10.5" rx="1.6"/><path d="M7 17.5h6M10 14v3.5"/></symbol><symbol id="i-gente" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="6.4" r="3.2"/><path d="M3.6 17.4c.8-3.3 3.3-5.1 6.4-5.1s5.6 1.8 6.4 5.1"/></symbol><symbol id="i-aula" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7.5"/><path d="M8.4 7.2v5.6l4.4-2.8z" fill="currentColor" stroke="none"/></symbol><symbol id="i-trilha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="4.5" cy="15.5" r="2"/><circle cx="15.5" cy="4.5" r="2"/><path d="M6.5 15.5h4a2.5 2.5 0 0 0 0-5h-1a2.5 2.5 0 0 1 0-5h4"/></symbol><symbol id="i-agenda" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4" width="15" height="13.5" rx="2"/><path d="M2.5 8.5h15M6.5 2v4M13.5 2v4"/></symbol></svg>
-<header class="topo"><div class="lado">
+<!-- 22/12: na V2 não há barra de cima; a cena começa no alto da tela --><header class="topo"><div class="lado">
   <a class="marca" href="#" aria-label="Imersão Taquiarritmias na Prática"><span class="m1">Imersão</span><span class="m2">Taquiarritmias <i>na Prática</i></span></a>
   <div class="centro">
     <span class="conta-r">Começa<br>em</span>
@@ -632,124 +872,98 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
 <section class="dobra d3"><div class="luz" aria-hidden="true"></div><div class="lado"><div class="grade">
   <div class="texto">
     <p class="logo-ev pq"><span>Imersão</span><b>Taquiarritmias <b class="r">na Prática</b></b></p>
-    <h1>Em 3 aulas<br class="q"> e&nbsp;um&nbsp;sábado&nbsp;ao&nbsp;vivo,<br class="q"> aprenda&nbsp;<em>qual&nbsp;droga&nbsp;usar</em>, <em>como&nbsp;prescrever</em> e&nbsp;<em>quando&nbsp;cardioverter</em> na taquiarritmia do&nbsp;plantão.</h1>
-    <p class="sub dsub">Um treinamento online para médicos e estudantes de medicina, guiado pelo Método dos 4 Ds: quatro perguntas, sempre na mesma ordem, do eletro à decisão.</p>
-    <ul class="fatos-d ficha">
-      <li><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-gente"/></svg><span><small>Para quem</small>Médicos e estudantes de medicina</span></li>
-      <li><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-trilha"/></svg><span><small>O que é</small>Uma jornada de treinamento em 4&nbsp;etapas</span></li>
-      <li><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-aula"/></svg><span><small>Na semana do evento</small>3 aulas e o Desafio&nbsp;2</span></li>
-      <li><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-agenda"/></svg><span><small>O ponto alto</small>Sábado, 30/01, das 9h às 13h, <span class="nw">ao vivo e online</span></span></li>
-    </ul>
+    <h1>Uma semana conduzindo taquiarritmias, <mark>do eletro ao choque.</mark></h1>
+    <p class="sub dsub">Um treinamento online e ao vivo, da interpretação do ECG à tomada de decisão.</p>
+    <!-- 22/12, Matheus: "Ingresso · 1º lote" em cima, sem o "Ao vivo"; o sábado desce para a lista, para ela não parecer o
+         único entregável, e entra "Desafios, grupo VIP e suporte" -->
+    <div class="ing mini">
+      <div class="l1"><span>Ingresso · <span data-o="lote">1º lote</span></span></div>
+      <p class="titulo">Imersão Taquiarritmias <span class="r">na Prática</span></p>
+      <i class="mon" aria-hidden="true"></i>
+      <div class="picote"></div>
+      <ul class="leva">
+        <li><b>Sábado, 30/01 · 9h&nbsp;às&nbsp;13h</b><br>ao vivo e online</li>
+        <li>3 aulas gravadas durante a semana</li>
+        <li>Desafios, grupo VIP e suporte</li>
+      </ul>
+    </div>
     <a class="bt vai" href="#bilhete"><span>Garantir meu ingresso</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-    <p class="quem-l">Com o <b>Dr. Vitor Coutinho</b>, cardiologista com residência e doutorado no InCor&nbsp;(USP).</p>
   </div>
-  <div class="trilha" aria-label="Sua jornada em 4 etapas">
-    <p class="t">Sua jornada em 4 etapas</p>
-    <ol>
-      <li><span>Assim que se inscrever</span><b>2 aulas, o Desafio&nbsp;1 e o grupo VIP</b></li>
-      <li><span>Segunda a quarta</span><b>Aulas 1, 2 e 3</b></li>
-      <li><span>Quinta</span><b>Desafio&nbsp;2</b></li>
-      <li class="v"><span>Sábado, 30/01 · 9h às 13h</span><b><i class="vivo" aria-hidden="true"></i>A Imersão ao vivo</b></li>
-    </ol>
-  </div>
+  <!-- 22/12: no computador, a semana em banners empilhados à direita (o sábado na frente); no celular não aparece -->
+  <div class="pilha" aria-hidden="true"><img src="../qz-itp27/img/banner-aula1.webp?v=20261222d" width="960" height="540" alt="" draggable="false"><img src="../qz-itp27/img/banner-aula3.webp?v=20261222d" width="960" height="540" alt="" draggable="false"><img src="../qz-itp27/img/banner-aovivo.webp?v=20261222d" width="960" height="540" alt="" draggable="false"></div>
 </div></div>
-<div class="faixa" aria-hidden="true"><div class="trilho"><span>Do eletro à cardioversão</span><span>Imersão ao vivo</span><span>Caso atrás de caso</span><span>Domine a conduta</span><span>Sábado, 30/01 · 9h</span><span>Do eletro à cardioversão</span><span>Imersão ao vivo</span><span>Caso atrás de caso</span><span>Domine a conduta</span><span>Sábado, 30/01 · 9h</span></div></div>
+<div class="faixa" aria-hidden="true"><div class="trilho"><span>Do eletro à cardioversão</span><span>Imersão ao vivo</span><span>Seja a referência</span><span>Domine a conduta</span><span>Sábado, 30/01 · 9h</span><span>Do eletro à cardioversão</span><span>Imersão ao vivo</span><span>Seja a referência</span><span>Domine a conduta</span><span>Sábado, 30/01 · 9h</span></div></div>
 </section>
 
-<!-- V3 · o caminho, centro da página (copy/06, bloco 2): o texto do Vitor e o que entra em cada degrau, subindo até o sábado -->
-<section class="jornada"><div class="lado estreito">
-  <h2>Você não está comprando<br class="q"> <mark>apenas uma aula.</mark></h2><i class="mon" aria-hidden="true"></i>
-  <p class="sub">Está entrando em uma jornada de treinamento, em que cada etapa te prepara para a próxima, até o sábado ao vivo&nbsp;comigo.</p>
-  <ol class="passos">
+<!-- 22/12 · a jornada em linha do tempo vertical (Matheus: "uma linha que vai indo de cima para baixo… Não precisa ser carrossel de
+     área de membros"). A linha da jornada antiga, agora com os banners 16:9: cada parada com a data, o banner, o nome e uma linha;
+     o sábado ao vivo fecha como ponto alto. Banners do Web Designer 2 (sem foto do Vitor), os mesmos do quiz e da Hotmart: lidos de qz-itp27/img/. A linha de cada etapa é a mesma da capa do banner (Copywriter, 22/12). Datas das aulas pela jornada de 15/12: falta o Vitor confirmar. -->
+<section class="vitrine" id="vitrine"><div class="lado estreito">
+  <h2>As datas<br class="q"> <mark>da sua jornada.</mark></h2><i class="mon" aria-hidden="true"></i>
+  <p class="sub">Cada etapa prepara a próxima, até o grande dia: o sábado ao vivo comigo.</p>
+  <ol class="passos linha-j">
     <li class="enche" aria-hidden="true"></li>
     <li class="passo"><span class="n" aria-hidden="true">1</span><div class="cx">
-      <h3>Assim que se inscrever</h3>
-      <p class="d">Descubra seu nível atual de conhecimento com o primeiro desafio e acesse sua área de membros.</p>
-      <ul class="pontos lista-p"><li>Aula de boas-vindas: eu te mostro como vai ser a jornada.</li><li>Aula bônus <b>Como se tornar a referência no plantão</b>: pra você parar de precisar de alguém do lado pra confirmar o que está fazendo.</li><li><b>Desafio&nbsp;1:</b> “Você está preparado para conduzir uma&nbsp;taquiarritmia?”</li><li><b>Grupo VIP</b> no WhatsApp.</li></ul>
-      <div class="mini-fila"><img src="../itp27/img/tela-boas.webp?v=20261218f" width="840" height="525" alt="Capa da aula de boas-vindas" draggable="false" loading="lazy"><img src="../itp27/img/tela-bonus.webp?v=20261218f" width="840" height="525" alt="Capa da aula bônus" draggable="false" loading="lazy"><img src="../itp27/img/tela-des1.webp?v=20261218f" width="840" height="525" alt="Tela do Desafio 1" draggable="false" loading="lazy"><img src="../itp27/img/tela-grupo.webp?v=20261218f" width="840" height="525" alt="O grupo VIP no WhatsApp" draggable="false" loading="lazy"></div>
+      <h3>De imediato</h3>
+      <ul class="etapas dupla">
+        <li class="etapa"><img class="banner" src="../qz-itp27/img/banner-boas.webp?v=20261222d" width="960" height="540" alt="" loading="lazy" draggable="false"><b>Aula de boas-vindas</b><span class="um">O caminho até sábado, passo a passo.</span></li>
+        <li class="etapa"><img class="banner" src="../qz-itp27/img/banner-referencia.webp?v=20261222d" width="960" height="540" alt="" loading="lazy" draggable="false"><b>Aula bônus · Como se tornar a referência no plantão</b><span class="um">Pare de depender de alguém do lado.</span></li>
+        <li class="etapa"><img class="banner" src="../qz-itp27/img/banner-desafio1.webp?v=20261222d" width="960" height="540" alt="" loading="lazy" draggable="false"><b>Desafio 1</b><span class="um">Descubra de onde você parte.</span></li>
+        <li class="etapa"><img class="banner" src="../qz-itp27/img/banner-grupo.webp?v=20261222d" width="960" height="540" alt="" loading="lazy" draggable="false"><b>Grupo VIP</b><span class="um">Cada aula liberada e o link do sábado chegam direto no seu celular.</span></li>
+      </ul>
     </div></li>
     <li class="passo"><span class="n" aria-hidden="true">2</span><div class="cx">
-      <h3>Segunda a quarta-feira</h3>
-      <p class="d">Aprenda a reconhecer as taquiarritmias, indicar a cardioversão e prescrever os antiarrítmicos.</p>
-      <ul class="pontos lista-p"><li><b>Aula 1</b> · Como identificar as taquiarritmias no ECG</li><li><b>Aula 2</b> · Quando e como realizar a cardioversão elétrica</li><li><b>Aula 3</b> · Como prescrever antiarrítmicos no plantão</li></ul>
-      <div class="mini-fila"><img src="../itp27/img/tela-aula1.webp?v=20261218f" width="840" height="525" alt="Capa da Aula 1" draggable="false" loading="lazy"><img src="../itp27/img/tela-aula2.webp?v=20261218f" width="840" height="525" alt="Capa da Aula 2" draggable="false" loading="lazy"><img src="../itp27/img/tela-aula3.webp?v=20261218f" width="840" height="525" alt="Capa da Aula 3" draggable="false" loading="lazy"></div>
+      <h3>Segunda a quarta<small>25 a 27/01, uma aula por dia</small></h3>
+      <ul class="etapas">
+        <li class="etapa"><img class="banner" src="../qz-itp27/img/banner-aula1.webp?v=20261222d" width="960" height="540" alt="" loading="lazy" draggable="false"><span class="qd">Seg, 25/01</span><b>Aula 1 · Como identificar as taquiarritmias no ECG</b><span class="um">Do traçado ao nome do ritmo.</span></li>
+        <li class="etapa"><img class="banner" src="../qz-itp27/img/banner-aula2.webp?v=20261222d" width="960" height="540" alt="" loading="lazy" draggable="false"><span class="qd">Ter, 26/01</span><b>Aula 2 · Quando e como realizar a cardioversão elétrica</b><span class="um">Quando o choque vem antes da droga.</span></li>
+        <li class="etapa"><img class="banner" src="../qz-itp27/img/banner-aula3.webp?v=20261222d" width="960" height="540" alt="" loading="lazy" draggable="false"><span class="qd">Qua, 27/01</span><b>Aula 3 · Como prescrever antiarrítmicos no plantão</b><span class="um">Qual droga, como prescrever e quando ela não pode.</span></li>
+      </ul>
     </div></li>
     <li class="passo"><span class="n" aria-hidden="true">3</span><div class="cx">
-      <h3>Quinta-feira</h3>
-      <p class="d">Teste novamente seus conhecimentos e compare seu desempenho.</p>
-      <ul class="pontos lista-p"><li><b>Desafio&nbsp;2:</b> você compara o seu desempenho com o do Desafio&nbsp;1.</li><li>Na sexta, a preparação para&nbsp;o&nbsp;sábado.</li></ul>
+      <h3>Quinta, 28/01</h3>
+      <ul class="etapas">
+        <li class="etapa"><img class="banner" src="../qz-itp27/img/banner-desafio2.webp?v=20261222d" width="960" height="540" alt="" loading="lazy" draggable="false"><b>Desafio 2</b><span class="um">Compare com o Desafio 1 e veja o quanto você evoluiu.</span></li>
+      </ul>
     </div></li>
     <li class="passo ao-vivo"><span class="n" aria-hidden="true">4</span><div class="cx">
-      <h3>Sábado, 30/01 · a Imersão<small><i class="vivo" aria-hidden="true"></i>o ponto alto da jornada</small></h3>
-      <p class="d">Coloque tudo em prática comigo, discutindo casos clínicos e tomando decisões em cenários simulados de plantão.</p>
-      <ul class="pontos lista-p"><li>Das 9h às 13h, ao vivo e online.</li><li>Eu coloco o paciente na tela, com o eletro. Você manda a sua conduta antes de eu mostrar a&nbsp;minha.</li></ul>
-      <img class="grande" src="../itp27/img/tela-sala.webp?v=20261218f" width="840" height="525" alt="A sala ao vivo da Imersão, com o caso na tela" draggable="false" loading="lazy">
+      <h3>Sábado, 30/01 · o grande dia<small><i class="vivo" aria-hidden="true"></i>das 9h às 13h, ao vivo e online</small></h3>
+      <ul class="etapas">
+        <li class="etapa alto"><img class="banner" src="../qz-itp27/img/banner-aovivo.webp?v=20261222d" width="960" height="540" alt="" loading="lazy" draggable="false"><b>Imersão Taquiarritmias na Prática</b><span class="um">O sábado em que você domina as taquiarritmias e vira o médico que o plantão chama.</span></li>
+      </ul>
     </div></li>
   </ol>
-  <p class="fecho-j">Você chega na Imersão com a base da semana inteira, e lá a gente decide&nbsp;junto.</p>
-  <a class="bt ir" href="#ingresso"><span>Garantir meu ingresso</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
 </div></section>
 
-<!-- 4 · isso é com você? -->
-<section class="com-voce"><div class="lado estreito">
-  <h2>Isso já aconteceu<br class="q"> <mark>no seu plantão?</mark></h2><i class="mon" aria-hidden="true"></i>
-  <p class="sub">Se pelo menos duas destas frases já aconteceram com você, a Imersão foi feita pra você.</p>
-  <ul class="xis">
+<!-- 21/12 · identificação (copy enxuta): três cenas de uma linha; na V2, a linha do "te ensinaram" -->
+<section class="dores"><div class="lado estreito">
+  <p class="pre-h">Se isso já aconteceu no seu plantão</p>
+  <h2>A Imersão foi feita<br class="q"> <mark>pra você.</mark></h2><i class="mon" aria-hidden="true"></i>
+  <ul class="cenas">
     <li>A FC está em 180 no monitor, e a enfermeira vira pra você: “faço o quê?”</li>
-    <li>Vem tudo junto na cabeça: adenosina, amiodarona, metoprolol… ou será que é pra chocar?</li>
-    <li>Você tira uma foto do eletro, manda no grupo e fica esperando alguém responder, com o paciente na frente.</li>
-    <li>Você fica do lado do cardioversor esperando alguém decidir.</li>
+    <li>Você manda foto do eletro no grupo e fica esperando, com o paciente na frente.</li>
     <li>Na hora de prescrever o antiarrítmico, a caneta para: qual, como diluir, em que dose.</li>
-    <li>Te ensinaram o eletro numa matéria, as drogas na farmacologia e a cardioversão num boneco. Nunca tudo junto.</li>
-      </ul>
-  <p class="virada">Você estudou tudo isso. O que ninguém te deu foi <em>a ordem pra seguir</em> quando chega tudo no mesmo paciente, na mesma&nbsp;hora.</p>
+  </ul>
+  
 </div></section>
 
-<!-- V3 · conteúdo do evento (copy/06, bloco 4): o Método dos 4 Ds por extenso, o que cada etapa cobre e o sábado -->
-<section class="conteudo"><div class="lado estreito">
-  <h2>A ordem que você vai&nbsp;aprender:<br class="q"> <mark>o Método dos 4 Ds.</mark></h2><i class="mon" aria-hidden="true"></i>
-  <p class="sub">Quatro perguntas, sempre nesta ordem. A escolha da medicação é só a&nbsp;última.</p>
-  <ol class="ds4">
-    <li><span class="dd" aria-hidden="true">D<small>1</small></span><span><b>Detectar</b><span>É uma taquiarritmia ou uma resposta fisiológica a&nbsp;outra&nbsp;condição?</span></span></li>
-    <li><span class="dd" aria-hidden="true">D<small>2</small></span><span><b>Determinar</b><span>Existe instabilidade relacionada à&nbsp;arritmia?</span></span></li>
-    <li><span class="dd" aria-hidden="true">D<small>3</small></span><span><b>Diferenciar</b><span>Qual taquiarritmia estamos&nbsp;enfrentando?</span></span></li>
-    <li><span class="dd" aria-hidden="true">D<small>4</small></span><span><b>Decidir</b><span>Qual estratégia terapêutica é apropriada para esse&nbsp;paciente?</span></span></li>
+<!-- 21/12 · os 4 Ds (copy enxuta): cada cartão com o D, a pergunta do Vitor (vitor-4ds.jpg) e o que você passa a fazer -->
+<section class="metodo4"><div class="lado estreito">
+  <h2>Quatro perguntas, sempre nesta ordem, e a droga só entra <mark>na última.</mark></h2><i class="mon" aria-hidden="true"></i>
+  <ol class="ds">
+    <li><span class="n">1</span><b>Detectar</b><span class="q">É uma taquiarritmia ou uma resposta fisiológica a&nbsp;outra&nbsp;condição?</span><span class="faz">Você separa a arritmia da taquicardia que responde a febre, dor ou sangramento.</span></li>
+    <li><span class="n">2</span><b>Determinar</b><span class="q">Existe instabilidade relacionada à&nbsp;arritmia?</span><span class="faz">Você sabe, na hora, quando o caminho é a cardioversão.</span></li>
+    <li><span class="n">3</span><b>Diferenciar</b><span class="q">Qual taquiarritmia estamos&nbsp;enfrentando?</span><span class="faz">Você reconhece o ritmo no eletro.</span></li>
+    <li><span class="n">4</span><b>Decidir</b><span class="q">Qual estratégia terapêutica é apropriada para esse&nbsp;paciente?</span><span class="faz">Você escolhe a droga, dilui, acerta a dose, ou indica o choque.</span></li>
   </ol>
-  <p class="ami">Quem começa pela medicação se enrola. <b>Tem uma taquiarritmia em que a amiodarona, aquela que parece servir pra tudo, pode levar o paciente a uma fibrilação ventricular.</b> Na Imersão você vai ver qual é, e por quê.</p>
-  <h3 class="subt">O que cada etapa cobre</h3>
-  <div class="aulas">
-    <article class="aula"><img src="../itp27/img/tela-aula1.webp?v=20261218f" width="840" height="525" alt="Capa da Aula 1" draggable="false" loading="lazy"><div class="cab"><span class="q">Aula 1</span><h3>Como identificar as taquiarritmias no ECG</h3></div><p>Pegar o eletro e saber com qual taquiarritmia você está lidando: QRS estreito ou largo, regular ou irregular, com onda&nbsp;P ou&nbsp;sem.</p></article>
-    <article class="aula"><img src="../itp27/img/tela-aula2.webp?v=20261218f" width="840" height="525" alt="Capa da Aula 2" draggable="false" loading="lazy"><div class="cab"><span class="q">Aula 2</span><h3>Quando e como realizar a cardioversão elétrica</h3></div><p>Quando o paciente está instável por causa da arritmia, quando cardioverter e como configurar o cardioversor. Pra parar de esperar alguém decidir do lado do&nbsp;aparelho.</p></article>
-    <article class="aula"><img src="../itp27/img/tela-aula3.webp?v=20261218f" width="840" height="525" alt="Capa da Aula 3" draggable="false" loading="lazy"><div class="cab"><span class="q">Aula 3</span><h3>Como prescrever antiarrítmicos no plantão</h3></div><p>Qual antiarrítmico, como diluir, em que dose, e quando ele não&nbsp;pode.</p></article>
-  </div>
-  <div class="vivo-b">
-    <span class="q"><i class="vivo" aria-hidden="true"></i>Sábado, 30/01 · das 9h às 13h</span>
-    <h3>A Imersão ao vivo</h3>
-    <p>Na aula ao vivo, a gente discute as particularidades das principais taquiarritmias do seu plantão: fibrilação atrial, taquicardia supraventricular, flutter, taquicardia ventricular. Caso atrás de caso, pelos 4 Ds, do eletro à conduta. Se hoje você tem dificuldade com eletro, eu começo do traçado. Se já tem estrada, levo os casos que fazem até médico experiente ter&nbsp;dúvida.</p>
-    <figure class="caso"><div class="papel"><img src="../itp27/img/caso-flutter.svg?v=20261218f" width="791" height="154" alt="Eletro em DII: flutter atrial com condução 2:1, frequência de 150" draggable="false" loading="lazy"></div><figcaption>Um eletro como o dos casos. O paciente vem pra tela assim, e a conduta é sua.</figcaption></figure>
-  </div>
-</div></section>
-
-<!-- V3 · cronograma (copy/06, bloco 5). As datas da semana saem da jornada do Vitor (segunda a quinta antes do sábado) e ainda não foram confirmadas por ele -->
-<section class="cronograma"><div class="lado">
-  <div class="estreito"><h2>As datas<br class="q"> <mark>da sua jornada.</mark></h2><i class="mon" aria-hidden="true"></i></div>
-  <ol class="dias">
-    <li><span class="d">De imediato</span><span><b>Aula de <span class="nw">boas-vindas</span>, aula&nbsp;bônus, Desafio&nbsp;1 e grupo VIP</b></span></li>
-    <li><span class="d">Seg 25/01</span><span><b>Aula 1</b><span class="o">Como identificar as taquiarritmias no ECG</span></span></li>
-    <li><span class="d">Ter 26/01</span><span><b>Aula 2</b><span class="o">Quando e como realizar a cardioversão elétrica</span></span></li>
-    <li><span class="d">Qua 27/01</span><span><b>Aula 3</b><span class="o">Como prescrever antiarrítmicos no plantão</span></span></li>
-    <li><span class="d">Qui 28/01</span><span><b>Desafio&nbsp;2</b></span></li>
-    <li><span class="d">Sex 29/01</span><span><b>Preparação para a Imersão</b></span></li>
-    <li class="ao-vivo"><span class="d">Sáb 30/01<small>9h às 13h</small></span><span><b>A Imersão, ao vivo comigo</b></span></li>
-  </ol>
-  <p class="nota-dias">As aulas da semana ficam na área de membros. O sábado é ao vivo e online, no horário de Brasília.</p>
+  <p class="ami"><b>Tem uma taquiarritmia em que a amiodarona pode levar o paciente a uma fibrilação ventricular.</b> Na Imersão você vê qual é.</p>
 </div></section>
 
 <!-- prova (18/12, Matheus: os prints "cada um de um tamanho diferente, frases fracas"). Cards de texto do mesmo tamanho com as
      frases mais fortes de alunos reais, palavra por palavra ("(…)" marca o corte). Fontes: ~/.coutinho-dados/prova-social e
      09-site-vsl/img/depo-01 e depo-02. Nada inventado: o Vitor vai mandar depoimentos de conduta (mentoria e Clube) -->
 <section class="prova"><div class="lado">
-  <h2>O que os meus alunos<br class="q"> <mark>me mandam.</mark></h2><i class="mon" aria-hidden="true"></i>
+  <h2>O que dizem os alunos<br class="q"> <mark>do Dr. Vitor.</mark></h2><i class="mon" aria-hidden="true"></i>
 </div>
   <div class="mural" aria-label="Depoimentos de alunos">
     <div class="fila"><div class="anda"><figure class="cita"><p>O ECG Descomplicado já salvou a vida de muitos pacientes nos meus plantões.</p></figure><figure class="cita"><p>Já tinha uma boa noção de ECG, mas não tinha a diretriz que o curso está me dando. Está valendo cada centavo.</p></figure><figure class="cita"><p>O curso é muito bom. Bastante prático e direcionado. (…) Vem ajudando bastante no dia a dia de plantão.</p></figure><figure class="cita"><p>Sempre tive bastante dúvidas em ECG. (…) Por que ninguém me explicou assim antes?</p></figure></div></div>
@@ -759,20 +973,19 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
 
 <!-- 10 · ingresso -->
 <section class="ingresso" id="ingresso"><div class="lado estreito">
-  <h2>Garanta o seu<br class="q"> <mark>ingresso.</mark></h2><i class="mon" aria-hidden="true"></i>
-  <p class="sub">Um curso online de emergências cardiológicas, você não acha por menos de 2 mil. Eu quero na Imersão até quem ainda nem me conhece, então o preço não podia ser barreira.</p>
+  <!-- 22/12, Matheus: "Aplica na v3". Título do preço modelado da página do Baldan ("Quanto custa?") --><h2>Quanto <mark>custa?</mark></h2><i class="mon" aria-hidden="true"></i>
+  <p class="sub">Um curso de emergência sai por 2 mil, e aqui o preço não podia ser barreira.</p>
   <div class="ing grande" id="bilhete">
     <div class="l1"><span>Ingresso</span><b data-o="lote">1º lote</b></div>
     <p class="titulo">Imersão Taquiarritmias na Prática</p>
-    <p class="quando"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-agenda"/></svg><span>Sábado, 30/01 · 9h às 13h · <span class="nw">ao vivo e online</span></span></p>
     <ul class="leva">
-      <li>A Imersão ao vivo comigo, sábado, 30/01, das 9h às 13h</li>
+      <li>O grande dia: a Imersão ao vivo comigo, sábado, 30/01, das 9h às 13h</li>
+      <li>As 3 aulas da semana do evento e os 2&nbsp;desafios</li>
       <li>Aula de boas-vindas e a aula bônus <b>Como se tornar a referência no plantão</b></li>
-      <li>Desafio&nbsp;1 e o grupo VIP</li>
-      <li>As 3 aulas da semana do evento, o Desafio&nbsp;2 e a preparação</li>
+      <li>O grupo VIP</li>
     </ul>
     <div class="picote"></div>
-    <div class="vagas" id="vagas"><p><span data-v="frase">O <span data-o="lote">1º lote</span> <b>está acabando</b></span></p><div class="trilho"><i data-v="barra"></i></div></div>
+    
     <div class="precos escada">
       <div class="agora"><span class="n"><small>R$</small><span class="num"><span data-o="preco">97</span><svg class="rabisco" viewBox="0 0 200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17 C 40 9, 90 7, 196 11 M 22 22 C 70 16, 120 15, 178 18"/></svg></span></span></div>
       <ul class="lotes" aria-label="Preço de cada lote">
@@ -781,61 +994,63 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
         <li data-lote="3"><span>3º lote</span><b>R$ 147</b><i><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-cadeado"/></svg></i></li>
       </ul>
     </div>
-    <p class="obs">valor total, à vista</p>
-    <a class="bt ir" href="#ingresso"><span>Garantir meu ingresso · R$ <span data-o="preco">97</span></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+    <a class="bt ir" href="#ingresso"><span>Garantir meu ingresso</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
   </div>
-  
+  <p class="praquem-l"><b>Pra quem é:</b> médicos e estudantes de medicina que dão plantão ou estão perto de começar. Não é revisão de arritmia para prova.</p>
+  <div class="garantia"><div class="selo" aria-hidden="true"><svg class="anel" viewBox="0 0 80 80"><text x="40" y="10.2" transform="rotate(0 40 40)">G</text><text x="40" y="10.2" transform="rotate(9 40 40)">A</text><text x="40" y="10.2" transform="rotate(18 40 40)">R</text><text x="40" y="10.2" transform="rotate(27 40 40)">A</text><text x="40" y="10.2" transform="rotate(36 40 40)">N</text><text x="40" y="10.2" transform="rotate(45 40 40)">T</text><text x="40" y="10.2" transform="rotate(54 40 40)">I</text><text x="40" y="10.2" transform="rotate(63 40 40)">A</text><text x="40" y="10.2" transform="rotate(81 40 40)">·</text><text x="40" y="10.2" transform="rotate(99 40 40)">7</text><text x="40" y="10.2" transform="rotate(117 40 40)">D</text><text x="40" y="10.2" transform="rotate(126 40 40)">I</text><text x="40" y="10.2" transform="rotate(135 40 40)">A</text><text x="40" y="10.2" transform="rotate(144 40 40)">S</text><text x="40" y="10.2" transform="rotate(162 40 40)">·</text><text x="40" y="10.2" transform="rotate(180 40 40)">G</text><text x="40" y="10.2" transform="rotate(189 40 40)">A</text><text x="40" y="10.2" transform="rotate(198 40 40)">R</text><text x="40" y="10.2" transform="rotate(207 40 40)">A</text><text x="40" y="10.2" transform="rotate(216 40 40)">N</text><text x="40" y="10.2" transform="rotate(225 40 40)">T</text><text x="40" y="10.2" transform="rotate(234 40 40)">I</text><text x="40" y="10.2" transform="rotate(243 40 40)">A</text><text x="40" y="10.2" transform="rotate(261 40 40)">·</text><text x="40" y="10.2" transform="rotate(279 40 40)">7</text><text x="40" y="10.2" transform="rotate(297 40 40)">D</text><text x="40" y="10.2" transform="rotate(306 40 40)">I</text><text x="40" y="10.2" transform="rotate(315 40 40)">A</text><text x="40" y="10.2" transform="rotate(324 40 40)">S</text><text x="40" y="10.2" transform="rotate(342 40 40)">·</text></svg><svg class="miolo" viewBox="0 0 80 80"><circle cx="40" cy="40" r="22" fill="#F2553C"/><text class="n" x="40" y="43" text-anchor="middle">7</text><text class="u" x="40" y="53" text-anchor="middle">dias</text></svg></div><div><p><b>7 dias de garantia.</b> Assista ao que já está liberado e entre no grupo VIP. Se não for pra você, eu devolvo todo o seu dinheiro.</p></div></div>
 </div></section>
 
-<!-- 2 · quem conduz -->
+<!-- 22/12, Matheus: "Aplica na v3". Conclusão com âncora, modelada da página do Baldan (workshop.orbyka.com/wslp2): uma faixa
+     vermelha com uma frase só, entre o preço e o "Prazer, eu sou o Dr. Vitor.". O fundo é papel de eletro. O preço segue o lote
+     (oferta.js). Frase do Copywriter (22/12), no verbo do Baldan ("entregar"). A pílula "Conclusão:" dele não entra: é rótulo
+     acima do título, vetado pelo Matheus -->
+<section class="conclusao"><div class="lado">
+  <h2>Eu vou te entregar a conduta da taquiarritmia, <span class="nw">do eletro ao choque,</span> <mark>por R$ <span data-o="preco">97</span>.</mark></h2>
+</div></section>
+
+<!-- 21/12 · quem conduz (copy enxuta): duas linhas e três números, como no ECG Descomplicado -->
 <section class="quem"><div class="lado">
-  <figure class="foto"><div class="tr-fundo"><svg aria-hidden="true" viewBox="52 -11.6 618.0 118.7" aria-label="Taquicardia regular a 180 por minuto com as marcas de sincronismo do cardioversor sobre cada QRS" xmlns="http://www.w3.org/2000/svg"><path class="tr" d="M60 86L60.3 86.5L60.5 86.4L61.2 88.5L61.5 88.4L62.2 90.4L62.7 90.7L63.5 92.4L63.9 92.8L65 95.3L65.2 95.6L65.5 95.5L65.7 95.9L66.3 96.4L66.6 96.2L67.2 96.3L67.3 96L67.7 96.1L68 96.8L68.2 97L68.4 96.7L68.8 97.1L69.9 96.4L70.5 96.5L70.7 96.6L71 96.2L71.4 96.1L71.7 96.5L71.8 96L72.2 96.2L72.8 97.3L72.9 96.9L73.5 97L74.2 96.2L74.5 96.3L75 95.8L75.8 96.2L76.2 96.8L76.8 96.4L77.1 96.8L77.4 96.4L77.7 96.4L77.8 97L78.2 97.1L78.8 96.3L78.9 96.8L79.2 96.2L79.8 96.1L80.1 95.8L80.5 94.3L81 90.9L81.5 84.5L83.4 34L83.7 28.9L84.2 27.2L84.8 37L86 70.9L86.8 90L87.5 97.4L88.2 99.5L88.5 99.7L88.8 99.1L89 99.6L89.4 99.2L90 100.7L90.2 100.4L90.8 101L91.3 100.5L91.8 101L92.7 99L92.8 99.2L94 96.7L94.2 96.8L94.3 96.1L95 95.4L95.1 95.4L95.7 94.4L96.3 94.2L96.6 93.3L96.9 93.3L97.2 93.6L97.5 93L98.1 93.4L99.2 92.2L99.6 91.2L99.9 91.1L100.2 90.5L100.8 90.2L102.2 87.8L102.5 88.1L102.8 87.8L103 86.7L104.5 86L104.8 86.1L105.5 85.4L105.6 85L106.3 84.8L108.3 83L108.5 83.4L108.6 83.3L109 84.6L110 85.4L110.2 86.5L110.7 87L110.8 86.8L113 92L113.4 92.3L114.9 95.7L115.2 96.1L115.3 96L115.7 96.6L116 96.6L116.2 96.2L116.4 96.6L116.8 95.8L117.3 96.1L117.6 96L117.8 96.4L118.2 96.3L118.3 96.4L118.5 95.8L118.7 96.1L119.2 96.4L119.4 96.1L119.5 96.5L119.8 96L120 96.4L120.3 95.8L120.9 96.2L121 95.9L121.2 96.3L121.5 96L121.7 96.3L121.8 95.9L122.2 95.8L123.5 96.7L124.3 95.7L124.5 96L124.8 95.9L125 96.3L125.7 95.4L125.8 95.8L126.5 95.5L126.8 95.9L127 95.8L127.2 96.3L127.7 95.6L127.8 95.8L128 95.6L128.2 95.7L128.6 96.1L128.7 95.8L129 96L129.8 95.6L130.2 94.9L130.7 93.2L131.4 85.2L132 73.8L133.3 36.3L133.9 28.4L134.2 29.6L134.7 37.1L136.1 73.4L136.8 88.3L137.2 94.9L137.7 98.2L138 99.2L138.4 99.5L138.9 98.6L139.3 98.5L140.2 100L140.6 100L140.8 100.5L141.2 100.6L141.4 100L141.8 100.2L142.1 100.1L143.7 97.1L144.2 95.7L144.9 94.8L145.8 94.4L146.2 93.7L146.4 93.8L146.7 93.6L147 93.8L147.6 93L147.8 93.5L148.7 91.8L149.4 91.5L149.8 90.5L150.3 90.5L151.2 88.6L151.5 88.7L151.8 88.1L151.9 88.4L152.2 88L152.4 88.5L152.7 87.9L153.2 87.6L154.3 85.2L155.2 84.7L155.4 84L155.8 83.6L156.2 84.1L156.4 83.9L156.9 84.1L157.2 83.7L158.1 84.2L158.7 83.6L159.3 84.6L159.4 84.3L159.8 85L160.1 85L160.7 86.5L162.2 88.9L163.2 91.7L163.5 91.5L163.9 92.6L164.4 93.2L164.7 93.9L165 94L165.6 95.3L166.2 95L166.7 95.4L166.9 95L167.4 95.3L167.8 95L168.2 95.7L168.3 95.4L168.4 95.4L169.1 96L169.2 95.7L169.7 95.5L169.9 95.6L170.1 95.3L170.7 95.7L171.3 95.2L172.1 96L172.5 95.6L172.7 95.7L173.1 95.2L173.2 95.5L173.8 95.6L174.3 94.8L174.6 94.7L175.3 95.9L175.5 95.7L176.2 95.7L176.4 95.4L176.6 95.5L176.7 95.2L177 95.6L177.2 95.4L177.6 95.5L177.8 95.8L177.9 95.3L178.3 95.1L178.7 94.5L178.9 94.9L179.6 94.5L179.8 94.6L180.2 94L180.6 92.5L181.1 88.7L181.8 74.6L183.2 38.5L183.6 30.7L183.9 29L184.2 30.9L184.7 38.4L186.4 83.9L187.2 94.9L187.8 98.4L188.4 98.8L189 98L189.4 98L190.3 100.2L190.8 100.8L190.9 100.7L191.6 99.5L191.7 99.6L191.8 99L192.4 98.4L192.6 97.6L194.1 95.4L194.4 94.7L194.6 94.5L194.7 94.9L195 94.7L196.5 92.2L196.8 92.3L197.4 91.9L198 90.6L198.2 91L198.3 90.4L198.8 90.4L198.9 90.1L199.2 90.3L200.2 88.7L200.7 88.9L200.8 88.5L201.8 87.5L202.1 86.8L202.5 86.5L202.7 86.7L202.8 86.2L203.1 86.1L203.7 84.7L203.8 85L204.6 84.8L205.2 83.4L205.7 84L206.1 83.2L206.2 83.3L206.6 83L206.7 83.3L207.6 82.2L207.8 82.5L208.1 82.4L208.7 83.4L208.8 82.9L209.2 83.7L209.4 83.4L210 84.7L210.6 85.2L211.2 86.3L211.5 87.4L213.3 90.7L213.8 92.1L213.9 92.4L214.2 92.3L214.5 92.5L215.4 94.6L215.8 94.3L216.2 94.5L216.4 94L216.9 94.4L217.3 94.6L217.8 94.4L218.1 94.5L218.6 94.4L219.2 95.1L219.3 94.5L220.1 93.9L221.6 94.5L221.8 94.9L222.4 94.4L222.8 94.6L223.1 94.4L223.9 95.5L224.1 95.1L224.4 95.1L224.6 94.6L224.7 94.8L225 94.6L225.6 93.4L226.2 94.2L226.3 94L226.7 94.5L226.9 94.7L227.6 94.5L227.8 94.8L228.2 94.3L228.3 94.5L228.6 93.6L229.1 93.4L229.5 92.6L229.8 93L230.1 92.4L230.6 90.5L231 86.8L231.9 71.4L233.2 36.1L233.8 29.7L234.2 31L234.6 38.2L236.4 83L237.3 95.5L237.8 97.4L238.1 97.6L238.5 97.2L238.7 97.3L238.9 96.6L239.1 96.6L239.6 97.9L239.8 97.6L240.2 98.2L240.3 98L241.1 99L241.8 98.2L242.1 97.4L242.2 97.5L242.7 96L243 96.2L243.4 95.7L243.6 95.8L244.3 93.5L244.8 92.9L245.2 92.9L245.7 92.1L246.2 91.9L246.6 90.9L246.9 91L248.1 90L248.4 90.3L249.3 88.7L249.6 88.7L249.8 88L250.1 88.4L250.3 88.1L250.7 87.2L250.9 87.3L251.1 86.9L251.4 87L251.7 86.2L252.9 84.5L253.1 84.8L253.3 84.2L253.5 84.7L253.9 84.4L255 82.2L255.3 82.3L255.6 81.9L256.2 82.5L256.6 82.4L256.9 81.7L257.7 81L258 81.8L258.1 81.4L258.8 82.4L259.1 82.3L260.2 84.6L260.6 84.8L261.4 86.9L261.6 87.1L261.8 86.8L262.1 87.1L262.4 88.4L262.9 89.5L263.2 89.8L263.4 89.7L264.1 91.8L264.9 92.7L265.2 92.6L266.1 93.7L266.6 93.2L267 93.6L267.3 93.5L267.6 93.9L267.9 93.7L268.6 93.8L269.1 93.3L269.4 93.9L269.9 93.3L270.1 93.8L270.8 93.5L270.9 93.7L271.2 93.1L271.5 93.2L271.8 93.6L272.6 93.4L272.7 93.8L273 93.7L273.1 93.8L273.4 93.4L273.8 93.5L274.2 93L274.6 93.7L275.4 92.9L275.9 92.9L276 92.6L276.1 93.3L276.4 92.5L277.6 93.8L277.8 93.9L278.2 93.2L279 94.2L279.3 94L279.6 93.4L280.4 91.3L280.9 86.2L281.7 73.1L283.2 35.4L283.8 29.6L284.1 30.6L284.4 34.8L285.9 73.5L286.6 87.8L287.1 92.6L287.9 96.3L288.1 96.2L288.3 96.5L288.6 96.1L288.9 96.5L289.2 96.3L289.8 96.8L290.1 97.4L290.4 97.5L290.6 97.8L290.9 97.8L291.1 98.2L293.6 93.9L293.9 92.6L294.1 92.3L294.3 92.2L294.4 92.6L294.8 91.9L295.4 91.3L295.6 91.5L295.8 90.9L296.4 90.8L297 89.7L297.3 90L297.6 89L297.8 89.4L298.8 88.6L299.1 88.5L299.2 88.7L299.9 86.8L300.1 87.2L300.6 86.2L301.1 86.3L301.5 85.2L301.8 85.3L301.9 85L302.2 85.3L302.6 84.6L302.9 84.4L303 84.5L303.8 83.2L303.9 83.6L304.4 83.1L304.5 82.5L305.4 82L305.7 81.2L306 81.5L306.8 80.4L307.1 81L307.4 80.7L307.6 81.3L308.1 81.2L308.2 81.7L308.4 81.3L308.7 81.5L309 81.3L309.6 82.1L309.8 82L312 86.9L312.4 87.3L312.9 89.1L313.5 90.1L313.8 90.2L315.1 92L315.4 91.7L315.8 92.8L316.1 92.7L316.5 92.8L316.9 92.5L317.1 92.6L317.4 92.1L318.4 92.8L318.6 92.7L318.8 93.2L319.1 92.7L319.2 93.3L320.4 92.7L320.9 92.3L321.1 92.9L321.8 92.2L322.1 92.7L322.2 92.5L322.6 92.9L322.9 92.9L323.9 92.1L324 92.4L324.8 92.5L324.9 92.2L325.1 92.4L325.2 92.2L325.9 92.1L326.2 92.8L326.4 92.4L326.7 93L327.1 92.6L327.4 93.1L327.9 92.5L328.1 92.9L328.6 93L329.9 91.7L330.3 90.7L330.9 86.1L331.6 73.5L333.1 35.9L333.6 29.1L333.9 27.8L334.5 36L336.6 85.8L337.1 91.5L337.6 95.4L337.9 96L338.2 95.7L338.4 95.9L338.6 95.4L338.9 95.2L339.3 95.8L339.4 95.2L340.2 96.6L340.4 96.4L340.6 96.9L340.8 96.7L341.1 97.1L341.9 96.7L342.8 94.4L343.1 94.3L343.8 93L343.9 93.3L344.7 91.6L345.1 91.2L345.3 91.5L345.6 90.7L345.8 90.8L346.1 90.1L346.4 89.8L346.5 90.2L346.8 89.5L347.1 89.3L347.4 89.5L347.9 88.8L348.1 88.9L348.4 88.6L348.8 89L349.2 88.4L349.6 87.2L350.2 86.2L351.1 85.5L351.3 85.1L351.8 84.9L352.4 84.4L352.5 83.7L352.8 83.8L353.2 83L353.6 83.2L354.1 82.3L354.3 82.4L354.6 81.7L354.8 81.8L355.2 81.5L355.5 81.7L355.6 81.2L355.9 81.6L356.9 80.4L357.3 80.5L357.4 81L357.8 80.5L358.2 81L358.6 80.9L358.9 81.1L359.1 81.8L359.7 82.2L360 83.2L360.3 83.3L360.9 84.2L361.8 86.4L361.9 86.2L362.4 86.9L363.3 89.3L363.8 89.5L364.5 91.1L365.6 91.9L366 91.6L366.1 91.9L367.2 92.6L367.6 92.1L367.8 92.3L367.9 92.1L368.4 92.7L368.9 92.4L369.1 92.9L369.4 92.4L369.6 92.6L369.8 92.3L370.4 92.7L371.2 91.2L371.7 92.2L371.9 92.2L372.3 93L372.6 92.3L372.9 92.5L373.9 92.1L374.1 92.4L374.2 92.1L374.6 92.4L375 91.6L376.1 93.1L376.2 93L376.4 93.2L376.6 92.6L377.1 92.9L377.2 92.4L377.6 92.6L377.7 92.3L378 92.8L378.3 92.2L378.9 93.1L379.4 92.4L379.6 92.5L380.2 91.1L380.7 89L380.9 87.2L381.8 70.9L383.1 36.5L383.6 28.3L383.9 26.9L384.4 33.7L385.8 69.5L386.6 84.5L387 90.8L387.8 95.8L388.4 95.7L388.6 96.1L388.9 96L389.4 95.5L389.9 96.9L390 96.5L390.4 96.4L390.9 97L391.4 96.7L391.8 96.8L392.6 95L393.1 94L393.4 94L394.2 92.2L394.6 92.2L395.1 91.1L395.4 91.1L396 90.5L396.1 90.7L396.8 89.4L397.1 89.9L397.8 88.7L397.9 88.9L398.2 88.6L399.1 87.3L399.3 87.8L399.6 87.5L399.8 87.6L400.1 86.5L400.5 86.7L400.8 86.5L401.6 85.3L402 84.1L402.3 84L403.8 82L404.1 82.5L404.4 81.8L404.7 82.2L405.3 81.3L405.4 81.5L406.1 80.8L406.4 81.1L406.8 80.9L407.1 81L407.4 80.7L407.6 81L407.9 80.5L408.4 81.3L408.6 81L408.8 81.4L409.1 81.7L409.2 81.5L410.2 82.8L410.4 83.4L411.3 84.6L412.4 86.8L413.2 88.8L414 91.2L414.1 90.9L414.9 92.3L415.1 92L415.6 92.7L416.1 91.9L416.7 93L417.6 92.4L417.8 92.7L418.4 92.7L418.5 93L418.6 92.9L419.1 93.2L419.7 92.5L420 92.5L420.4 92.2L421.4 92.9L421.6 92.9L421.9 92.5L422.4 93L423.1 92L423.4 92.5L423.8 92.7L424.2 92.3L424.5 91.7L424.6 92L424.9 91.8L425.1 92.4L425.4 92.4L425.7 92.7L426 92.5L426.3 93.2L426.4 92.9L426.8 93L427.1 92.4L427.6 92.9L427.8 92.4L428.4 93.2L430.1 91.9L430.4 91L431.1 83.1L433.1 35L433.5 27.7L433.8 26.1L433.9 26.4L434.4 33.2L435.6 66L436.5 85.4L437.1 92.7L437.4 95L437.7 95.9L438.1 95.8L438.6 96L438.8 95.8L439.1 96.1L439.4 95.7L439.8 96.8L440.1 97.2L440.2 97.1L440.7 97.9L440.9 97.4L441.3 97.6L441.9 96.8L442.9 94.3L443.4 93.5L443.9 93.6L444.9 91.4L445.2 91.3L445.5 91.7L446.9 89.4L447 89.6L447.3 89.4L447.4 89.7L448.4 88.8L450 86.8L450.3 87L450.4 86.8L450.6 87L450.9 86.2L451.2 86.1L451.8 85.5L451.9 85.6L452.7 83.6L453.3 83.5L453.9 82.2L454.4 82.2L454.5 82.5L454.8 81.6L455.4 81L455.6 81.3L455.9 80.9L456.3 80.8L456.6 80.4L456.9 80.9L457.9 80.3L458.2 81.3L458.9 82L459.1 82.1L459.9 83.1L460.4 84.6L460.9 85.2L461.9 87.1L462.1 87L463.1 89.1L463.2 89.1L463.6 89.7L463.9 90.6L464.6 91.4L464.9 91.6L465.6 92.9L466.5 93.1L466.8 92.7L467.1 93.2L467.6 92.7L467.9 92.8L468.1 92.3L468.9 93.1L469.5 92.1L470.2 93.1L470.4 93L471.1 93.6L471.4 93.2L471.8 93.7L471.9 93.2L472.2 93.6L472.5 93.3L472.6 93.3L472.9 93.1L473.6 93.4L474 92.6L474.3 93L474.6 92.7L475.1 93.2L475.6 93.2L476.2 92.7L476.9 93.6L477.1 93.7L477.6 93.5L477.8 93.1L478.2 93.6L478.6 93.3L478.9 93.5L479.7 92.3L479.9 92.4L480.1 92L480.6 90.1L481.1 85.7L481.6 75.1L483.3 31L483.9 24.4L484.4 28.9L486.4 82.2L487.1 91.4L487.4 94.5L487.8 96.3L488.1 96.7L488.4 96.2L488.7 96.6L489 96.5L489.1 96.8L489.3 96.6L490.5 98.7L490.9 98.5L492 96.7L492.6 96.1L493.2 94.5L493.9 93.6L494.9 91.8L495.6 91.5L495.9 91L496.2 91.2L496.9 90.5L497.1 90.8L497.4 90.6L497.7 89.8L498.1 89.6L498.6 89L498.9 89.2L499.1 89L499.2 89.1L499.9 87.9L500.1 88L500.6 87.5L500.7 87L501 87.2L501.4 86.7L502.1 85.1L502.4 85.3L503.1 83.9L504 82.7L504.9 83.3L505.4 82.9L505.5 82.9L505.8 82.2L506.1 82.5L506.7 81.2L507.3 81.6L507.4 81.1L507.9 81.3L508.4 81.9L508.8 82.1L509.1 81.4L509.9 82.9L510.3 83.3L510.4 84.2L510.9 84.8L511.9 87.8L512.2 87.9L512.5 88.5L513 89.9L513.3 89.8L513.6 90.9L513.8 90.4L514.5 92.1L514.8 92.4L515 92.1L515.4 93.2L515.7 93.5L515.9 93.3L516 93.5L516.3 93.4L516.6 93.9L517 94L517.4 93.7L518 94.2L518.2 93.7L518.7 94.1L519.1 93.6L519.6 93.6L519.8 94.3L519.9 94.4L520.5 93.6L520.8 93.8L521.2 93.7L521.5 94L522 93.5L522.6 94.4L523 94L523.2 94.4L523.5 94L523.8 94.1L524.1 93.7L524.9 93.3L525.3 94L525.6 93.7L525.8 93.9L525.9 93.7L526.5 94L527.2 93.9L527.4 93.4L527.7 94L528.5 94.1L528.6 93.8L529.4 94.1L529.8 93.6L530.7 90.4L531.1 85.8L532 66.7L533.2 32.2L533.7 24.5L534 23.2L534.3 25.2L534.6 30.8L536.5 82.9L537.5 95.6L538 97.8L538.4 97.2L539.4 96.2L539.5 96.7L539.9 96.8L540.8 98.9L541.4 98.2L541.5 98.4L543.1 95.2L543.3 95.4L543.6 94.5L543.9 94.1L544.4 93.9L544.6 93L544.8 93.4L545.2 93.2L546.3 91.3L546.9 91.2L547.2 90.6L547.5 90.5L547.6 90.7L548.2 89.5L548.5 89.6L548.7 89.2L548.9 89.5L549.3 88.8L549.8 88.8L550.5 86.8L550.8 86.8L551 87L551.2 86.3L551.9 86L552 85.6L552.6 85.9L552.9 85L553.5 84.6L553.6 84.8L554.7 82.9L555 83.4L555.8 81.8L556 82.3L556.5 82.3L557.1 81.9L557.2 81.6L557.4 81.8L557.7 81.5L558.8 82.5L559.2 81.9L559.5 82.3L560 83L560.5 84.7L561.1 85.3L561.9 88.3L562.2 88.5L562.5 89.4L563.1 89.9L564.3 92.4L564.8 92.9L565.4 93.2L565.8 93.9L566 93.8L566.2 94.4L566.7 94.3L566.9 94L567.1 94.5L567.5 94.5L567.6 94.8L568.4 94L568.8 94.3L569.1 94.1L569.2 94.3L569.5 93.8L569.7 94.3L570.1 94.6L570.6 94L571.5 94L572.2 93.1L573.1 94.4L573.3 94.2L573.6 94.5L573.8 94.1L574 94.2L574.5 93.2L575.4 94.2L575.5 93.7L576 94.3L576.6 94.4L576.9 93.8L577.5 93.8L577.8 94.1L578 93.8L578.2 94L578.5 93.7L578.7 94L579.5 93.5L579.6 92.9L579.8 93L580.2 92.1L580.5 90.5L581.1 84.4L581.9 69L583.4 27.4L583.6 23.5L584 22.4L584.5 31.6L586.5 84.3L587 91.8L587.4 95.5L587.9 96.9L588.1 97.1L588.3 96.9L588.5 97.3L588.8 97.4L589 97.1L589.4 97.3L589.5 97.7L590 97.8L590.9 99.2L591.3 98.4L591.5 98.7L592.4 97.8L593.1 95.3L593.7 94.3L593.9 94.5L594.3 93.8L594.6 93.9L595.5 93.1L595.8 92.7L596 91.8L596.5 91.5L597 91.5L597.3 90.6L597.8 90.1L597.9 90.3L598.4 90.1L598.5 89.8L598.6 90L599.5 88.3L600.1 88.1L600.3 88.3L601.2 87.5L602 85.4L602.2 85.5L603.3 84.3L603.5 83.9L603.9 83.9L604.8 82.5L605 82.7L605.2 82.3L605.4 82.6L605.5 82.4L606 82.8L606.8 82.3L606.9 82.6L607.5 81.3L608 81.7L608.1 81.3L608.5 82.3L608.9 82L609.1 82.9L609.5 82.6L610 84.2L610.4 84.2L611.1 86L611.4 85.9L611.5 86.4L612 87L614 92.4L614.7 93.5L615 93.7L615.1 93.5L615.6 94.3L616 93.7L616.5 94.3L616.8 94.2L617.4 93.5L617.9 94L618 94.4L619 94.5L619.4 94.1L619.8 94.4L620.2 94L620.4 94.3L620.9 94.4L621.1 94.8L621.5 94.1L621.6 94.3L622.2 93.8L622.4 94L622.5 93.9L623 94.7L623.2 93.9L623.5 93.9L623.7 93.6L623.9 93.9L624.3 93.8L624.8 94.5L624.9 94.3L625.8 95.2L626.2 94.2L626.7 94.5L626.9 94L627.1 94.2L627.3 94L627.6 94.4L628.6 93.4L628.8 93.7L629 93.3L629.4 93.9L630.5 91.8L631.4 80.9L633.1 31.7L633.6 24.2L633.9 22.7L634.5 31.3L636.3 80L636.9 90.7L637.4 95L637.8 97.5L638.1 97.8L638.2 97.3L639 96.5L639.6 96.9L640.4 98.7L640.5 98.6L641 98.8L641.1 99.3L641.5 98.5L641.9 98.6L642.1 98L643.6 94.5L644.2 94.3L644.9 92.7L645.3 92.5L646 91.2L646.5 91L646.8 91.7L647.1 91L647.2 91.1L647.9 90.2L648.3 88.7L648.6 88.6L648.9 88.7L649 88.5L649.5 88.7L649.6 88.2L650 88.1L650.1 88.4L650.9 86.9L652 85.9L653 84.4L653.2 84L653.5 84L653.9 83.6L654.3 83.3L654.5 83.5L654.6 83.3L654.9 83.4L655.4 82.5L655.5 82.7L655.8 82.2L656.2 82L656.9 82.4L657.5 82.1L657.6 82.3L658.2 81.7L659.1 82.7L659.4 82.7L659.9 83.7" stroke="#F2553C"/><path d="M75.2 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M124.9 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M174.9 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M224.8 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M274.8 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M324.9 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M374.9 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M424.8 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M474.9 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M525.0 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M575.0 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M624.9 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/></svg></div><div class="perfil" aria-hidden="true"><img src="../itp27/img/vitor-perfil.webp?v=20261218f" alt="" draggable="false"><div><b>Dr. Vitor Coutinho <svg class="vf" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1.5 L24.8 5.6 L31 5.1 L32.5 11.2 L37.9 14.5 L35.3 20.2 L37.9 25.9 L32.5 29.2 L31 35.3 L24.8 34.8 L20 38.9 L15.2 34.8 L9 35.3 L7.5 29.2 L2.1 25.9 L4.7 20.2 L2.1 14.5 L7.5 11.2 L9 5.1 L15.2 5.6 Z" fill="#1d9bf0"/><path d="M12.8 20.4 L17.9 25.4 L27.6 15.2" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>@vitorcoutinhoandrade</span></div></div><img class="vq" src="../itp27/img/vitor-quem.webp?v=20261218f" alt="Dr. Vitor Coutinho, de jaleco e estetoscópio" draggable="false" loading="lazy"><figcaption class="leg">Dr. Vitor Coutinho<span>Cardiologista · 10 anos de emergência</span></figcaption></figure>
+  <figure class="foto"><div class="tr-fundo"><svg aria-hidden="true" viewBox="52 -11.6 618.0 118.7" aria-label="Taquicardia regular a 180 por minuto com as marcas de sincronismo do cardioversor sobre cada QRS" xmlns="http://www.w3.org/2000/svg"><path class="tr" d="M60 86L60.3 86.5L60.5 86.4L61.2 88.5L61.5 88.4L62.2 90.4L62.7 90.7L63.5 92.4L63.9 92.8L65 95.3L65.2 95.6L65.5 95.5L65.7 95.9L66.3 96.4L66.6 96.2L67.2 96.3L67.3 96L67.7 96.1L68 96.8L68.2 97L68.4 96.7L68.8 97.1L69.9 96.4L70.5 96.5L70.7 96.6L71 96.2L71.4 96.1L71.7 96.5L71.8 96L72.2 96.2L72.8 97.3L72.9 96.9L73.5 97L74.2 96.2L74.5 96.3L75 95.8L75.8 96.2L76.2 96.8L76.8 96.4L77.1 96.8L77.4 96.4L77.7 96.4L77.8 97L78.2 97.1L78.8 96.3L78.9 96.8L79.2 96.2L79.8 96.1L80.1 95.8L80.5 94.3L81 90.9L81.5 84.5L83.4 34L83.7 28.9L84.2 27.2L84.8 37L86 70.9L86.8 90L87.5 97.4L88.2 99.5L88.5 99.7L88.8 99.1L89 99.6L89.4 99.2L90 100.7L90.2 100.4L90.8 101L91.3 100.5L91.8 101L92.7 99L92.8 99.2L94 96.7L94.2 96.8L94.3 96.1L95 95.4L95.1 95.4L95.7 94.4L96.3 94.2L96.6 93.3L96.9 93.3L97.2 93.6L97.5 93L98.1 93.4L99.2 92.2L99.6 91.2L99.9 91.1L100.2 90.5L100.8 90.2L102.2 87.8L102.5 88.1L102.8 87.8L103 86.7L104.5 86L104.8 86.1L105.5 85.4L105.6 85L106.3 84.8L108.3 83L108.5 83.4L108.6 83.3L109 84.6L110 85.4L110.2 86.5L110.7 87L110.8 86.8L113 92L113.4 92.3L114.9 95.7L115.2 96.1L115.3 96L115.7 96.6L116 96.6L116.2 96.2L116.4 96.6L116.8 95.8L117.3 96.1L117.6 96L117.8 96.4L118.2 96.3L118.3 96.4L118.5 95.8L118.7 96.1L119.2 96.4L119.4 96.1L119.5 96.5L119.8 96L120 96.4L120.3 95.8L120.9 96.2L121 95.9L121.2 96.3L121.5 96L121.7 96.3L121.8 95.9L122.2 95.8L123.5 96.7L124.3 95.7L124.5 96L124.8 95.9L125 96.3L125.7 95.4L125.8 95.8L126.5 95.5L126.8 95.9L127 95.8L127.2 96.3L127.7 95.6L127.8 95.8L128 95.6L128.2 95.7L128.6 96.1L128.7 95.8L129 96L129.8 95.6L130.2 94.9L130.7 93.2L131.4 85.2L132 73.8L133.3 36.3L133.9 28.4L134.2 29.6L134.7 37.1L136.1 73.4L136.8 88.3L137.2 94.9L137.7 98.2L138 99.2L138.4 99.5L138.9 98.6L139.3 98.5L140.2 100L140.6 100L140.8 100.5L141.2 100.6L141.4 100L141.8 100.2L142.1 100.1L143.7 97.1L144.2 95.7L144.9 94.8L145.8 94.4L146.2 93.7L146.4 93.8L146.7 93.6L147 93.8L147.6 93L147.8 93.5L148.7 91.8L149.4 91.5L149.8 90.5L150.3 90.5L151.2 88.6L151.5 88.7L151.8 88.1L151.9 88.4L152.2 88L152.4 88.5L152.7 87.9L153.2 87.6L154.3 85.2L155.2 84.7L155.4 84L155.8 83.6L156.2 84.1L156.4 83.9L156.9 84.1L157.2 83.7L158.1 84.2L158.7 83.6L159.3 84.6L159.4 84.3L159.8 85L160.1 85L160.7 86.5L162.2 88.9L163.2 91.7L163.5 91.5L163.9 92.6L164.4 93.2L164.7 93.9L165 94L165.6 95.3L166.2 95L166.7 95.4L166.9 95L167.4 95.3L167.8 95L168.2 95.7L168.3 95.4L168.4 95.4L169.1 96L169.2 95.7L169.7 95.5L169.9 95.6L170.1 95.3L170.7 95.7L171.3 95.2L172.1 96L172.5 95.6L172.7 95.7L173.1 95.2L173.2 95.5L173.8 95.6L174.3 94.8L174.6 94.7L175.3 95.9L175.5 95.7L176.2 95.7L176.4 95.4L176.6 95.5L176.7 95.2L177 95.6L177.2 95.4L177.6 95.5L177.8 95.8L177.9 95.3L178.3 95.1L178.7 94.5L178.9 94.9L179.6 94.5L179.8 94.6L180.2 94L180.6 92.5L181.1 88.7L181.8 74.6L183.2 38.5L183.6 30.7L183.9 29L184.2 30.9L184.7 38.4L186.4 83.9L187.2 94.9L187.8 98.4L188.4 98.8L189 98L189.4 98L190.3 100.2L190.8 100.8L190.9 100.7L191.6 99.5L191.7 99.6L191.8 99L192.4 98.4L192.6 97.6L194.1 95.4L194.4 94.7L194.6 94.5L194.7 94.9L195 94.7L196.5 92.2L196.8 92.3L197.4 91.9L198 90.6L198.2 91L198.3 90.4L198.8 90.4L198.9 90.1L199.2 90.3L200.2 88.7L200.7 88.9L200.8 88.5L201.8 87.5L202.1 86.8L202.5 86.5L202.7 86.7L202.8 86.2L203.1 86.1L203.7 84.7L203.8 85L204.6 84.8L205.2 83.4L205.7 84L206.1 83.2L206.2 83.3L206.6 83L206.7 83.3L207.6 82.2L207.8 82.5L208.1 82.4L208.7 83.4L208.8 82.9L209.2 83.7L209.4 83.4L210 84.7L210.6 85.2L211.2 86.3L211.5 87.4L213.3 90.7L213.8 92.1L213.9 92.4L214.2 92.3L214.5 92.5L215.4 94.6L215.8 94.3L216.2 94.5L216.4 94L216.9 94.4L217.3 94.6L217.8 94.4L218.1 94.5L218.6 94.4L219.2 95.1L219.3 94.5L220.1 93.9L221.6 94.5L221.8 94.9L222.4 94.4L222.8 94.6L223.1 94.4L223.9 95.5L224.1 95.1L224.4 95.1L224.6 94.6L224.7 94.8L225 94.6L225.6 93.4L226.2 94.2L226.3 94L226.7 94.5L226.9 94.7L227.6 94.5L227.8 94.8L228.2 94.3L228.3 94.5L228.6 93.6L229.1 93.4L229.5 92.6L229.8 93L230.1 92.4L230.6 90.5L231 86.8L231.9 71.4L233.2 36.1L233.8 29.7L234.2 31L234.6 38.2L236.4 83L237.3 95.5L237.8 97.4L238.1 97.6L238.5 97.2L238.7 97.3L238.9 96.6L239.1 96.6L239.6 97.9L239.8 97.6L240.2 98.2L240.3 98L241.1 99L241.8 98.2L242.1 97.4L242.2 97.5L242.7 96L243 96.2L243.4 95.7L243.6 95.8L244.3 93.5L244.8 92.9L245.2 92.9L245.7 92.1L246.2 91.9L246.6 90.9L246.9 91L248.1 90L248.4 90.3L249.3 88.7L249.6 88.7L249.8 88L250.1 88.4L250.3 88.1L250.7 87.2L250.9 87.3L251.1 86.9L251.4 87L251.7 86.2L252.9 84.5L253.1 84.8L253.3 84.2L253.5 84.7L253.9 84.4L255 82.2L255.3 82.3L255.6 81.9L256.2 82.5L256.6 82.4L256.9 81.7L257.7 81L258 81.8L258.1 81.4L258.8 82.4L259.1 82.3L260.2 84.6L260.6 84.8L261.4 86.9L261.6 87.1L261.8 86.8L262.1 87.1L262.4 88.4L262.9 89.5L263.2 89.8L263.4 89.7L264.1 91.8L264.9 92.7L265.2 92.6L266.1 93.7L266.6 93.2L267 93.6L267.3 93.5L267.6 93.9L267.9 93.7L268.6 93.8L269.1 93.3L269.4 93.9L269.9 93.3L270.1 93.8L270.8 93.5L270.9 93.7L271.2 93.1L271.5 93.2L271.8 93.6L272.6 93.4L272.7 93.8L273 93.7L273.1 93.8L273.4 93.4L273.8 93.5L274.2 93L274.6 93.7L275.4 92.9L275.9 92.9L276 92.6L276.1 93.3L276.4 92.5L277.6 93.8L277.8 93.9L278.2 93.2L279 94.2L279.3 94L279.6 93.4L280.4 91.3L280.9 86.2L281.7 73.1L283.2 35.4L283.8 29.6L284.1 30.6L284.4 34.8L285.9 73.5L286.6 87.8L287.1 92.6L287.9 96.3L288.1 96.2L288.3 96.5L288.6 96.1L288.9 96.5L289.2 96.3L289.8 96.8L290.1 97.4L290.4 97.5L290.6 97.8L290.9 97.8L291.1 98.2L293.6 93.9L293.9 92.6L294.1 92.3L294.3 92.2L294.4 92.6L294.8 91.9L295.4 91.3L295.6 91.5L295.8 90.9L296.4 90.8L297 89.7L297.3 90L297.6 89L297.8 89.4L298.8 88.6L299.1 88.5L299.2 88.7L299.9 86.8L300.1 87.2L300.6 86.2L301.1 86.3L301.5 85.2L301.8 85.3L301.9 85L302.2 85.3L302.6 84.6L302.9 84.4L303 84.5L303.8 83.2L303.9 83.6L304.4 83.1L304.5 82.5L305.4 82L305.7 81.2L306 81.5L306.8 80.4L307.1 81L307.4 80.7L307.6 81.3L308.1 81.2L308.2 81.7L308.4 81.3L308.7 81.5L309 81.3L309.6 82.1L309.8 82L312 86.9L312.4 87.3L312.9 89.1L313.5 90.1L313.8 90.2L315.1 92L315.4 91.7L315.8 92.8L316.1 92.7L316.5 92.8L316.9 92.5L317.1 92.6L317.4 92.1L318.4 92.8L318.6 92.7L318.8 93.2L319.1 92.7L319.2 93.3L320.4 92.7L320.9 92.3L321.1 92.9L321.8 92.2L322.1 92.7L322.2 92.5L322.6 92.9L322.9 92.9L323.9 92.1L324 92.4L324.8 92.5L324.9 92.2L325.1 92.4L325.2 92.2L325.9 92.1L326.2 92.8L326.4 92.4L326.7 93L327.1 92.6L327.4 93.1L327.9 92.5L328.1 92.9L328.6 93L329.9 91.7L330.3 90.7L330.9 86.1L331.6 73.5L333.1 35.9L333.6 29.1L333.9 27.8L334.5 36L336.6 85.8L337.1 91.5L337.6 95.4L337.9 96L338.2 95.7L338.4 95.9L338.6 95.4L338.9 95.2L339.3 95.8L339.4 95.2L340.2 96.6L340.4 96.4L340.6 96.9L340.8 96.7L341.1 97.1L341.9 96.7L342.8 94.4L343.1 94.3L343.8 93L343.9 93.3L344.7 91.6L345.1 91.2L345.3 91.5L345.6 90.7L345.8 90.8L346.1 90.1L346.4 89.8L346.5 90.2L346.8 89.5L347.1 89.3L347.4 89.5L347.9 88.8L348.1 88.9L348.4 88.6L348.8 89L349.2 88.4L349.6 87.2L350.2 86.2L351.1 85.5L351.3 85.1L351.8 84.9L352.4 84.4L352.5 83.7L352.8 83.8L353.2 83L353.6 83.2L354.1 82.3L354.3 82.4L354.6 81.7L354.8 81.8L355.2 81.5L355.5 81.7L355.6 81.2L355.9 81.6L356.9 80.4L357.3 80.5L357.4 81L357.8 80.5L358.2 81L358.6 80.9L358.9 81.1L359.1 81.8L359.7 82.2L360 83.2L360.3 83.3L360.9 84.2L361.8 86.4L361.9 86.2L362.4 86.9L363.3 89.3L363.8 89.5L364.5 91.1L365.6 91.9L366 91.6L366.1 91.9L367.2 92.6L367.6 92.1L367.8 92.3L367.9 92.1L368.4 92.7L368.9 92.4L369.1 92.9L369.4 92.4L369.6 92.6L369.8 92.3L370.4 92.7L371.2 91.2L371.7 92.2L371.9 92.2L372.3 93L372.6 92.3L372.9 92.5L373.9 92.1L374.1 92.4L374.2 92.1L374.6 92.4L375 91.6L376.1 93.1L376.2 93L376.4 93.2L376.6 92.6L377.1 92.9L377.2 92.4L377.6 92.6L377.7 92.3L378 92.8L378.3 92.2L378.9 93.1L379.4 92.4L379.6 92.5L380.2 91.1L380.7 89L380.9 87.2L381.8 70.9L383.1 36.5L383.6 28.3L383.9 26.9L384.4 33.7L385.8 69.5L386.6 84.5L387 90.8L387.8 95.8L388.4 95.7L388.6 96.1L388.9 96L389.4 95.5L389.9 96.9L390 96.5L390.4 96.4L390.9 97L391.4 96.7L391.8 96.8L392.6 95L393.1 94L393.4 94L394.2 92.2L394.6 92.2L395.1 91.1L395.4 91.1L396 90.5L396.1 90.7L396.8 89.4L397.1 89.9L397.8 88.7L397.9 88.9L398.2 88.6L399.1 87.3L399.3 87.8L399.6 87.5L399.8 87.6L400.1 86.5L400.5 86.7L400.8 86.5L401.6 85.3L402 84.1L402.3 84L403.8 82L404.1 82.5L404.4 81.8L404.7 82.2L405.3 81.3L405.4 81.5L406.1 80.8L406.4 81.1L406.8 80.9L407.1 81L407.4 80.7L407.6 81L407.9 80.5L408.4 81.3L408.6 81L408.8 81.4L409.1 81.7L409.2 81.5L410.2 82.8L410.4 83.4L411.3 84.6L412.4 86.8L413.2 88.8L414 91.2L414.1 90.9L414.9 92.3L415.1 92L415.6 92.7L416.1 91.9L416.7 93L417.6 92.4L417.8 92.7L418.4 92.7L418.5 93L418.6 92.9L419.1 93.2L419.7 92.5L420 92.5L420.4 92.2L421.4 92.9L421.6 92.9L421.9 92.5L422.4 93L423.1 92L423.4 92.5L423.8 92.7L424.2 92.3L424.5 91.7L424.6 92L424.9 91.8L425.1 92.4L425.4 92.4L425.7 92.7L426 92.5L426.3 93.2L426.4 92.9L426.8 93L427.1 92.4L427.6 92.9L427.8 92.4L428.4 93.2L430.1 91.9L430.4 91L431.1 83.1L433.1 35L433.5 27.7L433.8 26.1L433.9 26.4L434.4 33.2L435.6 66L436.5 85.4L437.1 92.7L437.4 95L437.7 95.9L438.1 95.8L438.6 96L438.8 95.8L439.1 96.1L439.4 95.7L439.8 96.8L440.1 97.2L440.2 97.1L440.7 97.9L440.9 97.4L441.3 97.6L441.9 96.8L442.9 94.3L443.4 93.5L443.9 93.6L444.9 91.4L445.2 91.3L445.5 91.7L446.9 89.4L447 89.6L447.3 89.4L447.4 89.7L448.4 88.8L450 86.8L450.3 87L450.4 86.8L450.6 87L450.9 86.2L451.2 86.1L451.8 85.5L451.9 85.6L452.7 83.6L453.3 83.5L453.9 82.2L454.4 82.2L454.5 82.5L454.8 81.6L455.4 81L455.6 81.3L455.9 80.9L456.3 80.8L456.6 80.4L456.9 80.9L457.9 80.3L458.2 81.3L458.9 82L459.1 82.1L459.9 83.1L460.4 84.6L460.9 85.2L461.9 87.1L462.1 87L463.1 89.1L463.2 89.1L463.6 89.7L463.9 90.6L464.6 91.4L464.9 91.6L465.6 92.9L466.5 93.1L466.8 92.7L467.1 93.2L467.6 92.7L467.9 92.8L468.1 92.3L468.9 93.1L469.5 92.1L470.2 93.1L470.4 93L471.1 93.6L471.4 93.2L471.8 93.7L471.9 93.2L472.2 93.6L472.5 93.3L472.6 93.3L472.9 93.1L473.6 93.4L474 92.6L474.3 93L474.6 92.7L475.1 93.2L475.6 93.2L476.2 92.7L476.9 93.6L477.1 93.7L477.6 93.5L477.8 93.1L478.2 93.6L478.6 93.3L478.9 93.5L479.7 92.3L479.9 92.4L480.1 92L480.6 90.1L481.1 85.7L481.6 75.1L483.3 31L483.9 24.4L484.4 28.9L486.4 82.2L487.1 91.4L487.4 94.5L487.8 96.3L488.1 96.7L488.4 96.2L488.7 96.6L489 96.5L489.1 96.8L489.3 96.6L490.5 98.7L490.9 98.5L492 96.7L492.6 96.1L493.2 94.5L493.9 93.6L494.9 91.8L495.6 91.5L495.9 91L496.2 91.2L496.9 90.5L497.1 90.8L497.4 90.6L497.7 89.8L498.1 89.6L498.6 89L498.9 89.2L499.1 89L499.2 89.1L499.9 87.9L500.1 88L500.6 87.5L500.7 87L501 87.2L501.4 86.7L502.1 85.1L502.4 85.3L503.1 83.9L504 82.7L504.9 83.3L505.4 82.9L505.5 82.9L505.8 82.2L506.1 82.5L506.7 81.2L507.3 81.6L507.4 81.1L507.9 81.3L508.4 81.9L508.8 82.1L509.1 81.4L509.9 82.9L510.3 83.3L510.4 84.2L510.9 84.8L511.9 87.8L512.2 87.9L512.5 88.5L513 89.9L513.3 89.8L513.6 90.9L513.8 90.4L514.5 92.1L514.8 92.4L515 92.1L515.4 93.2L515.7 93.5L515.9 93.3L516 93.5L516.3 93.4L516.6 93.9L517 94L517.4 93.7L518 94.2L518.2 93.7L518.7 94.1L519.1 93.6L519.6 93.6L519.8 94.3L519.9 94.4L520.5 93.6L520.8 93.8L521.2 93.7L521.5 94L522 93.5L522.6 94.4L523 94L523.2 94.4L523.5 94L523.8 94.1L524.1 93.7L524.9 93.3L525.3 94L525.6 93.7L525.8 93.9L525.9 93.7L526.5 94L527.2 93.9L527.4 93.4L527.7 94L528.5 94.1L528.6 93.8L529.4 94.1L529.8 93.6L530.7 90.4L531.1 85.8L532 66.7L533.2 32.2L533.7 24.5L534 23.2L534.3 25.2L534.6 30.8L536.5 82.9L537.5 95.6L538 97.8L538.4 97.2L539.4 96.2L539.5 96.7L539.9 96.8L540.8 98.9L541.4 98.2L541.5 98.4L543.1 95.2L543.3 95.4L543.6 94.5L543.9 94.1L544.4 93.9L544.6 93L544.8 93.4L545.2 93.2L546.3 91.3L546.9 91.2L547.2 90.6L547.5 90.5L547.6 90.7L548.2 89.5L548.5 89.6L548.7 89.2L548.9 89.5L549.3 88.8L549.8 88.8L550.5 86.8L550.8 86.8L551 87L551.2 86.3L551.9 86L552 85.6L552.6 85.9L552.9 85L553.5 84.6L553.6 84.8L554.7 82.9L555 83.4L555.8 81.8L556 82.3L556.5 82.3L557.1 81.9L557.2 81.6L557.4 81.8L557.7 81.5L558.8 82.5L559.2 81.9L559.5 82.3L560 83L560.5 84.7L561.1 85.3L561.9 88.3L562.2 88.5L562.5 89.4L563.1 89.9L564.3 92.4L564.8 92.9L565.4 93.2L565.8 93.9L566 93.8L566.2 94.4L566.7 94.3L566.9 94L567.1 94.5L567.5 94.5L567.6 94.8L568.4 94L568.8 94.3L569.1 94.1L569.2 94.3L569.5 93.8L569.7 94.3L570.1 94.6L570.6 94L571.5 94L572.2 93.1L573.1 94.4L573.3 94.2L573.6 94.5L573.8 94.1L574 94.2L574.5 93.2L575.4 94.2L575.5 93.7L576 94.3L576.6 94.4L576.9 93.8L577.5 93.8L577.8 94.1L578 93.8L578.2 94L578.5 93.7L578.7 94L579.5 93.5L579.6 92.9L579.8 93L580.2 92.1L580.5 90.5L581.1 84.4L581.9 69L583.4 27.4L583.6 23.5L584 22.4L584.5 31.6L586.5 84.3L587 91.8L587.4 95.5L587.9 96.9L588.1 97.1L588.3 96.9L588.5 97.3L588.8 97.4L589 97.1L589.4 97.3L589.5 97.7L590 97.8L590.9 99.2L591.3 98.4L591.5 98.7L592.4 97.8L593.1 95.3L593.7 94.3L593.9 94.5L594.3 93.8L594.6 93.9L595.5 93.1L595.8 92.7L596 91.8L596.5 91.5L597 91.5L597.3 90.6L597.8 90.1L597.9 90.3L598.4 90.1L598.5 89.8L598.6 90L599.5 88.3L600.1 88.1L600.3 88.3L601.2 87.5L602 85.4L602.2 85.5L603.3 84.3L603.5 83.9L603.9 83.9L604.8 82.5L605 82.7L605.2 82.3L605.4 82.6L605.5 82.4L606 82.8L606.8 82.3L606.9 82.6L607.5 81.3L608 81.7L608.1 81.3L608.5 82.3L608.9 82L609.1 82.9L609.5 82.6L610 84.2L610.4 84.2L611.1 86L611.4 85.9L611.5 86.4L612 87L614 92.4L614.7 93.5L615 93.7L615.1 93.5L615.6 94.3L616 93.7L616.5 94.3L616.8 94.2L617.4 93.5L617.9 94L618 94.4L619 94.5L619.4 94.1L619.8 94.4L620.2 94L620.4 94.3L620.9 94.4L621.1 94.8L621.5 94.1L621.6 94.3L622.2 93.8L622.4 94L622.5 93.9L623 94.7L623.2 93.9L623.5 93.9L623.7 93.6L623.9 93.9L624.3 93.8L624.8 94.5L624.9 94.3L625.8 95.2L626.2 94.2L626.7 94.5L626.9 94L627.1 94.2L627.3 94L627.6 94.4L628.6 93.4L628.8 93.7L629 93.3L629.4 93.9L630.5 91.8L631.4 80.9L633.1 31.7L633.6 24.2L633.9 22.7L634.5 31.3L636.3 80L636.9 90.7L637.4 95L637.8 97.5L638.1 97.8L638.2 97.3L639 96.5L639.6 96.9L640.4 98.7L640.5 98.6L641 98.8L641.1 99.3L641.5 98.5L641.9 98.6L642.1 98L643.6 94.5L644.2 94.3L644.9 92.7L645.3 92.5L646 91.2L646.5 91L646.8 91.7L647.1 91L647.2 91.1L647.9 90.2L648.3 88.7L648.6 88.6L648.9 88.7L649 88.5L649.5 88.7L649.6 88.2L650 88.1L650.1 88.4L650.9 86.9L652 85.9L653 84.4L653.2 84L653.5 84L653.9 83.6L654.3 83.3L654.5 83.5L654.6 83.3L654.9 83.4L655.4 82.5L655.5 82.7L655.8 82.2L656.2 82L656.9 82.4L657.5 82.1L657.6 82.3L658.2 81.7L659.1 82.7L659.4 82.7L659.9 83.7" stroke="#F2553C"/><path d="M75.2 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M124.9 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M174.9 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M224.8 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M274.8 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M324.9 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M374.9 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M424.8 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M474.9 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M525.0 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M575.0 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/><path d="M624.9 -4.2h18l-9 13.5z" fill="rgba(243,236,230,.55)"/></svg></div><div class="perfil" aria-hidden="true"><img src="../itp27/img/vitor-perfil.webp?v=20261222d" alt="" draggable="false"><div><b>Dr. Vitor Coutinho <svg class="vf" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1.5 L24.8 5.6 L31 5.1 L32.5 11.2 L37.9 14.5 L35.3 20.2 L37.9 25.9 L32.5 29.2 L31 35.3 L24.8 34.8 L20 38.9 L15.2 34.8 L9 35.3 L7.5 29.2 L2.1 25.9 L4.7 20.2 L2.1 14.5 L7.5 11.2 L9 5.1 L15.2 5.6 Z" fill="#1d9bf0"/><path d="M12.8 20.4 L17.9 25.4 L27.6 15.2" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>@vitorcoutinhoandrade</span></div></div><img class="vq" src="../itp27/img/vitor-quem.webp?v=20261222d" alt="Dr. Vitor Coutinho, de jaleco e estetoscópio" draggable="false" loading="lazy"><figcaption class="leg">Dr. Vitor Coutinho<span>Cardiologista · 10 anos de emergência</span></figcaption></figure>
   <div>
-    <h2>Quem conduz a Imersão<br class="q"> é o Dr. Vitor <mark>Coutinho.</mark></h2><i class="mon" aria-hidden="true"></i>
-    
-    <ul class="lista-c">
-      <li>Residência e doutorado no InCor, o hospital cardiológico da USP</li>
-      <li>Emergência do Einstein e time de resposta rápida da Beneficência Portuguesa</li>
-      <li>10 anos de emergência e professor de emergências no UNIFAGOC</li>
-      <li>Mais de 700 alunos aprendendo ECG e emergências cardiológicas</li>
-    </ul>
-    <p class="virada">Todo plantão tem aquele médico que os outros chamam quando chega um paciente grave. <em>Eu quero que no seu seja você.</em></p>
+    <h2>Prazer, eu sou<br class="q"> <mark>o Dr. Vitor.</mark></h2><i class="mon" aria-hidden="true"></i>
+    <p class="sub">Sou cardiologista, com residência e doutorado no InCor (USP), e passei pela emergência do Einstein e pelo time de resposta rápida da Beneficência Portuguesa. Hoje sou professor de emergências cardiológicas.</p>
+    <div class="numeros">
+      <div><b>+700</b><span>alunos de ECG e emergências</span></div>
+      <div><b>10 anos</b><span>de emergência</span></div>
+      <div><b>USP</b><span>doutorado em Cardiologia</span></div>
+    </div>
   </div>
 </div></section>
 
-<!-- garantia como bloco próprio (V3: preço → sobre → garantia → FAQ) -->
-<section class="garantia-s"><div class="lado estreito">
-  <div class="garantia"><div class="selo" aria-hidden="true"><svg class="anel" viewBox="0 0 80 80"><text x="40" y="10.2" transform="rotate(0 40 40)">G</text><text x="40" y="10.2" transform="rotate(9 40 40)">A</text><text x="40" y="10.2" transform="rotate(18 40 40)">R</text><text x="40" y="10.2" transform="rotate(27 40 40)">A</text><text x="40" y="10.2" transform="rotate(36 40 40)">N</text><text x="40" y="10.2" transform="rotate(45 40 40)">T</text><text x="40" y="10.2" transform="rotate(54 40 40)">I</text><text x="40" y="10.2" transform="rotate(63 40 40)">A</text><text x="40" y="10.2" transform="rotate(81 40 40)">·</text><text x="40" y="10.2" transform="rotate(99 40 40)">7</text><text x="40" y="10.2" transform="rotate(117 40 40)">D</text><text x="40" y="10.2" transform="rotate(126 40 40)">I</text><text x="40" y="10.2" transform="rotate(135 40 40)">A</text><text x="40" y="10.2" transform="rotate(144 40 40)">S</text><text x="40" y="10.2" transform="rotate(162 40 40)">·</text><text x="40" y="10.2" transform="rotate(180 40 40)">G</text><text x="40" y="10.2" transform="rotate(189 40 40)">A</text><text x="40" y="10.2" transform="rotate(198 40 40)">R</text><text x="40" y="10.2" transform="rotate(207 40 40)">A</text><text x="40" y="10.2" transform="rotate(216 40 40)">N</text><text x="40" y="10.2" transform="rotate(225 40 40)">T</text><text x="40" y="10.2" transform="rotate(234 40 40)">I</text><text x="40" y="10.2" transform="rotate(243 40 40)">A</text><text x="40" y="10.2" transform="rotate(261 40 40)">·</text><text x="40" y="10.2" transform="rotate(279 40 40)">7</text><text x="40" y="10.2" transform="rotate(297 40 40)">D</text><text x="40" y="10.2" transform="rotate(306 40 40)">I</text><text x="40" y="10.2" transform="rotate(315 40 40)">A</text><text x="40" y="10.2" transform="rotate(324 40 40)">S</text><text x="40" y="10.2" transform="rotate(342 40 40)">·</text></svg><svg class="miolo" viewBox="0 0 80 80"><circle cx="40" cy="40" r="22" fill="#F2553C"/><text class="n" x="40" y="43" text-anchor="middle">7</text><text class="u" x="40" y="53" text-anchor="middle">dias</text></svg></div><div><b>7 dias pra você sentir como é.</b><p>Garante o ingresso, assiste ao que já está liberado e entra no grupo VIP. Se achar que não é pra você, é só pedir que eu devolvo todo o seu dinheiro.</p></div></div>
-</div></section>
-
-<!-- 11 · perguntas -->
+<!-- 21/12 · FAQ (copy enxuta): seis perguntas, só o que trava a compra. Gravação: pendente, o Matheus decide -->
 <section class="perguntas"><div class="lado estreito">
   <h2>Perguntas<br class="q"> <mark>frequentes.</mark></h2><i class="mon" aria-hidden="true"></i>
   <div class="perg">
-    <details><summary>Que dia e que horas é?</summary><p>O dia ao vivo é no sábado, 30 de janeiro de 2027, das 9h às 13h, no horário de Brasília, ao vivo e online. Antes dele, você passa pelas aulas e pelos desafios da jornada.</p></details>
-    <details><summary>Como eu recebo o acesso?</summary><p>Assim que o pagamento é aprovado, o acesso à área de membros chega no seu e-mail e no seu WhatsApp. O link da transmissão do sábado chega no e-mail e no grupo VIP.</p></details>
-    <details><summary>Preciso saber ECG?</summary><p>Não. Se hoje você tem dificuldade com eletro, a Aula 1 da semana do evento é pra isso, e no sábado eu vou do traçado até a conduta. Se você já lê bem, os casos vão além do óbvio.</p></details>
-    <details><summary>E se eu tiver plantão no sábado?</summary><p>Abre a sua escala agora e vê com alguém pra trocar. A Imersão foi feita pra ser vivida ao vivo: é ao vivo que você manda a sua conduta e eu discuto com você.</p></details>
-    <!-- EM ABERTO (Matheus e Vitor decidem): gravação. Não prometer replay nem dizer que não haverá. -->
-    <details><summary>Vai ficar gravado?</summary><p>A Imersão foi feita pra ser vivida ao vivo. Reserve o sábado.</p></details>
-    <details><summary>Dá pra parcelar?</summary><p>O checkout mostra as opções de pagamento. O preço do lote é o valor à vista.</p></details>
-    <details><summary>Como funciona a garantia?</summary><p>Você tem 7 dias para pedir o reembolso, sem precisar explicar. Dá tempo de assistir ao que já está liberado e de entrar no grupo antes de decidir.</p></details>
-    <details><summary>Sou estudante de medicina. Posso participar?</summary><p>Pode. A Imersão é para médicos e estudantes de medicina. Se você está perto de começar a dar plantão, é a hora de chegar no primeiro paciente taquicárdico sabendo a ordem do que fazer.</p></details>
+    <details><summary>Que dia e que horas é?</summary><p>Sábado, 30 de janeiro, das 9h às 13h (Brasília), ao vivo e online. As aulas da semana chegam antes, na área de membros.</p></details>
+    <details><summary>Como recebo o acesso?</summary><p>Assim que o pagamento é aprovado, o acesso chega no seu e-mail e no seu WhatsApp.</p></details>
+    <details><summary>Preciso saber ECG?</summary><p>Não. A Aula 1 é pra isso, e no sábado eu começo do traçado. Se você já lê bem, os casos vão além do óbvio.</p></details>
+    <details><summary>E se eu tiver plantão no sábado?</summary><p>Troca, se der. É ao vivo que você manda a sua conduta e eu discuto com você.</p></details>
+    <details><summary>Fica gravado?</summary><p>A Imersão foi feita pra ser vivida ao vivo. Reserve o sábado.</p></details>
+    <details><summary>Dá pra parcelar?</summary><p>O checkout mostra as opções. O preço do lote é o valor à vista.</p></details>
+  </div>
+  <!-- 22/12, Matheus: "Aplica na v3". Suporte no WhatsApp depois das perguntas, como na página do Baldan. Vai para o
+       WhatsApp pessoal do Matheus (+55 14 98809-9094), pedido dele em 22/12. Não é .bt: a barra fixa com o ingresso continua à vista -->
+  <div class="suporte">
+    <p>Ficou alguma dúvida?<span>A minha equipe te responde no WhatsApp.</span></p>
+    <a class="zap" href="https://wa.me/5514988099094?text=Oi!%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20Imers%C3%A3o%20Taquiarritmias%20na%20Pr%C3%A1tica." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.1 7.2c.4-.2.8-.1 1 .3l.9 2c.2.4.1.8-.2 1.1l-.6.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.6c.3-.3.7-.4 1.1-.2l2 .9c.4.2.5.6.3 1l-.5.9c-.4.7-1.2 1.1-2 .9-3-.7-5.4-3.1-6.1-6.1-.2-.8.2-1.6.9-2z" fill="currentColor"/></svg><span>Falar com a equipe</span></a>
   </div>
 </div></section>
 
-<!-- 12 · chamada final -->
+<!-- 21/12 · fecho (copy enxuta) -->
 <section class="final"><div class="lado">
-  <p class="data">Sábado, 30/01 · 9h às 13h · ao vivo e online</p>
-  <h2>A próxima<br class="q"> taquicardia<br class="q"> <mark>vai chegar.</mark></h2><i class="mon" aria-hidden="true"></i>
-  <p class="sub">Até lá, você pode ter passado pela jornada inteira: o primeiro desafio, as 3 aulas, o segundo desafio e o sábado ao vivo comigo.</p>
-  <a class="bt ir" href="#ingresso"><span>Garantir meu ingresso · R$ <span data-o="preco">97</span></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-  <p class="pl"><span data-o="lote">1º lote</span>. Quem deixa pra depois paga mais caro pelo mesmo dia.</p>
+  <h2>A próxima taquicardia<br class="q"> <mark>vai chegar.</mark></h2><i class="mon" aria-hidden="true"></i>
+  <p class="sub">Todo plantão tem aquele médico que os outros chamam quando chega um paciente grave. Eu quero que no seu seja você.</p>
+  <a class="bt ir" href="#ingresso"><span>Garantir meu ingresso</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
 </div></section>
 </main>
 <footer>Instituto VC de Ensino Médico LTDA · <span class="nw">CNPJ 62.218.072/0001&#8209;67</span> · Ubá/MG</footer>
-<div class="barra" id="barra" aria-hidden="true"><div class="pr">Ingresso da Imersão<b><i class="vivo" aria-hidden="true"></i><span class="lg">O </span><span data-o="lote">1º lote</span><span class="lg"> está</span> acabando</b></div><a class="bt vai" href="#bilhete" tabindex="-1">Garantir ingresso</a></div>
-<script src="../itp27/paginas.js?v=20261218f"></script>
+<div class="barra" id="barra" aria-hidden="true"><div class="pr">Ingresso da Imersão<b><span data-o="lote">1º lote</span> · R$ <span data-o="preco">97</span></b></div><a class="bt vai" href="#bilhete" tabindex="-1">Garantir ingresso</a></div>
+<script src="../itp27/paginas.js?v=20261222d"></script>
 <script>(function(){
   // linha de monitor: batida da TPSV do gerador, espaçada; desenha com rastro apagando
   var B=[[-19.8, -0.22], [-19.35, 0.4], [-18.9, 0.87], [-18.45, 0.73], [-18.15, 1.81], [-17.7, 1.79], [-17.1, 1.6], [-16.8, 1.56], [-16.35, 1.18], [-15.75, 1.67], [-15.3, 1.68], [-14.85, 1.68], [-14.4, 2.04], [-14.1, 2.04], [-13.5, 1.73], [-13.05, 1.32], [-12.75, 1.92], [-12.15, 1.15], [-11.7, 1.46], [-11.25, 1.87], [-10.8, 1.72], [-10.35, 1.4], [-9.9, 1.4], [-9.6, 1.38], [-9.0, 1.15], [-8.7, 1.17], [-8.1, 1.16], [-7.65, 1.76], [-7.2, 2.05], [-6.75, 1.57], [-6.45, 2.12], [-5.85, 1.92], [-5.4, 1.87], [-4.95, 1.82], [-4.5, 1.13], [-4.05, 0.73], [-3.6, -0.32], [-3.15, -3.34], [-2.7, -9.32], [-2.25, -17.48], [-1.8, -28.49], [-1.35, -39.87], [-0.9, -51.53], [-0.45, -59.86], [0.0, -63.25], [0.45, -57.93], [0.9, -47.85], [1.35, -35.2], [1.8, -24.05], [2.25, -13.84], [2.7, -5.22], [3.15, 0.45], [3.6, 3.6], [4.05, 4.96], [4.5, 4.88], [4.95, 4.19], [5.4, 4.82], [5.85, 5.03], [6.3, 5.63], [6.75, 5.89], [7.2, 6.12], [7.5, 5.83], [8.1, 5.45], [8.55, 4.13], [8.85, 3.41], [9.45, 2.8], [9.9, 2.0], [10.35, 1.52], [10.8, 0.64], [11.25, 0.19], [11.7, -0.34], [12.15, -0.88], [12.6, -0.8], [12.9, -1.49], [13.5, -1.49], [13.95, -2.16], [14.25, -2.13], [14.85, -2.05], [15.3, -2.58], [15.75, -3.82], [16.2, -4.43], [16.5, -4.85], [16.95, -5.27], [17.4, -5.93], [17.85, -6.06], [18.45, -6.62], [18.9, -7.23], [19.35, -7.99], [19.8, -8.25], [20.25, -8.73], [20.7, -9.26], [21.15, -9.4], [21.6, -9.33], [22.05, -9.44], [22.5, -10.18], [22.95, -10.56], [23.4, -10.47], [23.85, -10.46], [24.3, -9.96], [24.75, -10.14], [25.2, -9.22], [25.65, -8.95], [26.1, -7.76], [26.55, -7.48], [27.0, -6.84], [27.45, -5.68], [27.9, -4.62], [28.35, -4.31], [28.8, -3.48], [29.25, -2.21], [29.55, -1.51]],BASE=30,SX=.62,SY=.3,G=96,T=170,P=34,V=150,ns="http://www.w3.org/2000/svg";
@@ -877,7 +1092,8 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
   function tic(){var t=Math.max(0,alvo-Date.now())/1000;
     c.d.textContent=z(Math.floor(t/86400));c.h.textContent=z(Math.floor(t%86400/3600));c.m.textContent=z(Math.floor(t%3600/60));c.s.textContent=z(Math.floor(t%60));}
   var mov=document.documentElement.classList.contains("js");
-  tic();setInterval(function(){tic();if(mov){c.s.classList.remove("tique");void c.s.offsetWidth;c.s.classList.add("tique");}},1000);
+  // sem a barra de cima (V2), não há cronômetro
+  if(c.d){tic();setInterval(function(){tic();if(mov){c.s.classList.remove("tique");void c.s.offsetWidth;c.s.classList.add("tique");}},1000);}
 
   // teste dos 4 Ds: as duas menores acendem
   var notas=[].slice.call(document.querySelectorAll("#notas .nota"));
@@ -944,7 +1160,7 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
   var bil=document.getElementById("bilhete");
   [].slice.call(document.querySelectorAll("a.vai")).forEach(function(a){a.addEventListener("click",function(e){
     e.preventDefault();var y0=0,el=bil;while(el){y0+=el.offsetTop;el=el.offsetParent;}  // offsetTop: não sofre o deslocamento da revelação
-    var topo=document.querySelector(".topo").offsetHeight,livre=innerHeight-topo,y=y0-topo-Math.max(12,(livre-bil.offsetHeight)/2);
+    var tp=document.querySelector(".topo"),topo=tp?tp.offsetHeight:0,livre=innerHeight-topo,y=y0-topo-Math.max(12,(livre-bil.offsetHeight)/2);
     scrollTo({top:Math.max(0,y),behavior:mov?"smooth":"auto"});
     if(window.ITP27&&ITP27.track)ITP27.track("ViewContent",{content_category:"bilhete"});});});
 
@@ -958,6 +1174,16 @@ footer{border-top:1px solid var(--linha);padding:calc(22*var(--u)) var(--lado) c
 
   document.addEventListener("contextmenu",function(e){if(e.target.closest("img,.foto,.foto-d,.retrato,.mock,.passos,.aulas,.visual,.mural"))e.preventDefault();});
   document.addEventListener("dragstart",function(e){if(e.target.closest("img,svg"))e.preventDefault();});
+})();
+</script>
+<script>
+(function(){
+  var t=document.getElementById("trilho-v"); if(!t) return;
+  var bs=t.parentNode.querySelectorAll(".setas button");
+  function passo(){var c=t.querySelector(".cartao");return c?c.getBoundingClientRect().width+14:300;}
+  function estado(){var m=t.scrollWidth-t.clientWidth-2;bs[0].disabled=t.scrollLeft<=2;bs[1].disabled=t.scrollLeft>=m;}
+  [].forEach.call(bs,function(b){b.addEventListener("click",function(){t.scrollBy({left:passo()*(+b.dataset.d),behavior:"smooth"});});});
+  t.addEventListener("scroll",function(){window.requestAnimationFrame(estado);},{passive:true});estado();
 })();
 </script>
 </body>

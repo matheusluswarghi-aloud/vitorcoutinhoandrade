@@ -7,7 +7,8 @@
    `d` num caso = o índice do D que ele testa (0 Detectar, 1 Determinar, 2 Diferenciar, 3 Decidir).
    `galho` = o rótulo exato que entra no mapa depois da resposta (copy v5, "O caminho que se desenha"). */
 window.QUIZ = {
-  VERSAO: "2026-12-22a",   // 22/12: casos 1–3 do Vitor (FA a 130 com PA baixa; desfibrilação no 2; sem FC no 3)
+  VERSAO: "2026-12-22b",   // 22/12 (manhã): caso 2 com adenosina; capa B (A/B); tranquilidade depois dos 4 pacientes
+  //   // 22/12: casos 1–3 do Vitor (FA a 130 com PA baixa; desfibrilação no 2; sem FC no 3)
   // 21/12: outra profissão segue o quiz, capa do Vitor, sem "travar", resultado enxuto
   nome: "Desafio do Plantonista",
   // o ponto final do caminho: até a transição do resultado ele é "Seu resultado" (a Imersão só aparece lá; sem "travar",
@@ -48,6 +49,18 @@ window.QUIZ = {
     texto: "Teste seus conhecimentos em situações clínicas e receba a resolução comentada de cada caso por\u00a0um\u00a0cardiologista.",
     botao: "Testar meus conhecimentos",
     assinatura: "Dr. Vitor Coutinho · Cardiologista|InCor\u2011USP · 10 anos de experiência médica"   // "|" = quebra de linha
+  },
+
+  /* 22/12 · capa B do teste A/B da primeira tela: o texto do Vitor no grupo ("parecido com essa conversa com a enfermeira").
+     Metade das visitas vê a A (acima), metade a B; ?capa=a ou ?capa=b força. A variante vai no banco (origem.capa). */
+  capa_b: {
+    nome: "Desafio do Plantonista",
+    titulo: "“Doutor, a frequência está em\u00a0180. O\u00a0que\u00a0eu\u00a0faço?”",
+    destaque: "O\u00a0que\u00a0eu\u00a0faço?”",
+    texto: "Quatro pacientes vão chegar ao seu plantão. Você terá que interpretar os eletros, avaliar cada situação e decidir como conduzir os casos. Ao final, descubra em quais decisões você demonstrou segurança e quais merecem mais atenção.",
+    itens: ["4 casos clínicos", "Eletrocardiogramas para interpretar", "Resolução comentada por um cardiologista"],
+    botao: "Iniciar meu plantão",
+    assinatura: "Gratuito · Dr. Vitor Coutinho · Cardiologista"
   },
 
   /* rótulos simples dos 4 galhos até a revelação (copy v6, "O caminho que se desenha") */
@@ -94,10 +107,10 @@ window.QUIZ = {
       fala: "O acesso já está pego e a equipe olha pra você.",
       titulo: "Qual é a sua conduta agora?",
       opcoes: [
+        { v: "c2_adenosina", t: "Adenosina EV" },   // Vitor, 22/12: "a principal conduta na taquissupra estável é adenosina"
         { v: "c2_amiodarona", t: "Amiodarona EV" },
-        { v: "c2_desfibrilacao", t: "Desfibrilação" },
         { v: "c2_cardioversao", t: "Cardioversão elétrica sincronizada", certo: true },
-        { v: "c2_esperar", t: "Esperar o cardiologista avaliar o eletro" }
+        { v: "c2_desfibrilacao", t: "Desfibrilação" }
       ],
       gabarito: { nome: "TPSV a 190, paciente instável", texto: "Pressão baixa, má perfusão, sonolência, com o coração a 190. Instável por causa da arritmia, o caminho é a cardioversão elétrica sincronizada. Não dá pra perder tempo testando droga nem esperando. Sincronizada porque o choque sai junto com o QRS, longe da onda T, onde ele pode disparar uma fibrilação ventricular. A desfibrilação, sem sincronizar, é para FV e TV sem pulso." } },
     { chave: "caso3", tipo: "caso", d: 2, ecg: "ecg/qz-c3.svg", ecg_wh: [528, 612], ecg_alt: "Eletro do paciente 3: DII, DIII, aVF e V1", derivs: "DII · DIII · aVF · V1",
@@ -122,6 +135,10 @@ window.QUIZ = {
         { v: "c4_cardioversao", t: "Cardioversão elétrica sincronizada", certo: true }
       ],
       gabarito: { nome: "Fibrilação atrial pré-excitada (Wolff-Parkinson-White)", texto: "Irregular, largo e muito rápido. Amiodarona, adenosina e metoprolol bloqueiam o nó AV, o estímulo desce só pela via acessória e a frequência dispara, com risco de virar fibrilação ventricular. A conduta é cardioversão elétrica, mesmo com o paciente estável." } },
+    /* 22/12 · Vitor: "uma pergunta sobre o quão tranquila a pessoa se sentiria… depois dos 4 pacientes" (rascunho à espera do ok do Copywriter) */
+    { chave: "tranquilidade", tipo: "tranquilidade", chapeu: "Antes do resultado",
+      titulo: "De 0 a 10, qual seria a sua tranquilidade se esses 4 pacientes chegassem no seu próximo plantão?",
+      texto: "Arraste a barrinha para dar a sua nota.", rotulo: "Sua tranquilidade", galho: "Tranquilidade", botao: "Continuar" },
     { chave: "plantao", tipo: "escolha", titulo: "Última pergunta: onde você dá plantão hoje?", opcoes: [
       { v: "upa_ps", t: "UPA ou pronto-socorro", galho: "UPA ou PS" },
       { v: "uti", t: "UTI", galho: "UTI" },
@@ -214,6 +231,19 @@ window.QUIZ = {
     fecho: "Você chega na Imersão com {frentes} bem mais {preparada}. E no sábado coloca tudo em prática comigo.",
     fecho_firme: "Você chega na Imersão com os 4 Ds afiados. E no sábado coloca tudo em prática comigo.",
     erro: "Se errar no sábado, ótimo: ali não tem ninguém na maca."
+  },
+
+  /* 22/12 · placar no topo do resultado (mockup do Vitor: "Lucas, você acertou 2 casos"): os acertos e a tranquilidade, e uma frase
+     que cruza as duas. Antes da revelação, então sem o nome dos Ds. Rascunho à espera do ok do Copywriter */
+  placar: {
+    acertos: "Você acertou {A} de 4 pacientes.",
+    tranq: "Tranquilidade: {T}/10",
+    cruza: {
+      alta_baixo: "Você chegaria tranquilo, mas a conduta escapou {onde}.",
+      alta_alto: "A sua tranquilidade tem base: {A} de 4 condutas certas.",
+      baixa_alto: "Você sabe mais do que acha: {A} de 4 condutas certas.",
+      baixa_baixo: "A insegurança tem motivo, e dá pra resolver: veja abaixo onde começa."
+    }
   },
 
   casos_titulo: "Os 4 casos, com a resposta.",

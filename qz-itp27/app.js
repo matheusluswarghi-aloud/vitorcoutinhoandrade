@@ -17,7 +17,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const $ = s => app.querySelector(s);
   const SETA = '<svg class="seta" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
-  const V = "20261222j";
+  const V = "20261222k";
   // a faixa vermelha da página aberta, com as mesmas frases (Matheus, 17/12)
   const FAIXA = ["Do eletro à cardioversão", "Imersão ao vivo", "Caso atrás de caso", "Domine a conduta", "Sábado, 30/01 · 9h"].map(x => `<span>${x}</span>`).join("");
 
@@ -56,8 +56,13 @@
   if (!st) st = { id: (crypto.randomUUID ? crypto.randomUUID() : novoId()), versao: Q.VERSAO, teste: TESTE, r: {}, pos: null };
   function novoId() { return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); }); }
   const guardar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch (e) {} };
+  // teste A/B da primeira tela (Gerente, 22/12): metade vê a capa A, metade a B (texto do Vitor); ?capa=a ou ?capa=b força
+  const capaPedida = (aqui.get("capa") || "").toLowerCase();
+  if (capaPedida === "a" || capaPedida === "b") st.capa = capaPedida;
+  if (st.capa !== "a" && st.capa !== "b") st.capa = Math.random() < 0.5 ? "a" : "b";
+  guardar();
   const origem = (() => {
-    const o = { pagina: PAGINA, referrer: document.referrer.slice(0, 300) };
+    const o = { pagina: PAGINA, referrer: document.referrer.slice(0, 300), capa: st.capa };
     ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "src", "sck"].forEach(k => { if (aqui.get(k)) o[k] = aqui.get(k).slice(0, 300); });
     return o;
   })();
@@ -146,7 +151,7 @@
     st.pos = chave; guardar();
     const t = tela(chave);
     if (!t) return resultado();
-    ({ escolha, reguas, caso, captura })[t.tipo](t, op);
+    ({ escolha, reguas, caso, captura, tranquilidade })[t.tipo](t, op);
   }
   function proxima(chave) {
     const l = telas(), i = l.findIndex(t => t.chave === chave);
@@ -162,6 +167,7 @@
   // ---------- capa ----------
   function capa() {
     st.pos = null; guardar();
+    if (st.capa === "b" && Q.capa_b) return capaB();
     const slot = '<div class="slot-capa" id="slot-capa"></div>';
     mostrar(`<div class="tela capa">
       <i class="mon" aria-hidden="true"></i>
@@ -177,14 +183,28 @@
       $("#comecar").onclick = comecar;
     } });
   }
-  // o mapa sobe da capa para o topo, e a primeira pergunta entra embaixo dele
+  // capa B (teste A/B): o texto do Vitor, com a lista no lugar do mapa
+  function capaB() {
+    const C = Q.capa_b;
+    mostrar(`<div class="tela capa capa-b">
+      <i class="mon" aria-hidden="true"></i>
+      <p class="chapeu">${esc(C.nome)}</p>
+      <h1 data-sem-cola>${esc(C.titulo).replace(esc(C.destaque), "<em>$&</em>")}</h1>
+      <p class="lead">${esc(C.texto)}</p>
+      <ul class="capa-leva">${C.itens.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <button class="bt" id="comecar" type="button"><span>${esc(C.botao)}</span>${SETA}</button>
+      <div class="assina"><img src="img/vitor-perfil.webp?v=${V}" alt="" width="44" height="44" draggable="false"><p>${esc(C.assinatura)}</p></div>
+    </div>`, { classe: "na-capa", volta: false, legenda: ["", ""], depois: () => { $("#comecar").onclick = comecar; } });
+  }
+  // o mapa sobe da capa para o topo, e a primeira pergunta entra embaixo dele (na capa B o mapa só aparece no topo)
   function comecar() {
     if (trocando) return;
     salvar({ etapa: "capa" });
+    const naCapa = !!(caixaMapa.parentNode && caixaMapa.parentNode.id === "slot-capa");
     const r0 = caixaMapa.getBoundingClientRect();
     slotTopo.appendChild(caixaMapa);
     const r1 = caixaMapa.getBoundingClientRect();
-    if (!PARADO) {
+    if (!PARADO && naCapa) {
       caixaMapa.style.transition = "none";
       caixaMapa.style.transform = `translateY(${(r0.top - r1.top).toFixed(1)}px)`;
       requestAnimationFrame(() => requestAnimationFrame(() => { caixaMapa.style.transition = ""; caixaMapa.style.transform = ""; }));
@@ -210,6 +230,33 @@
       trocando = true;
       setTimeout(() => { trocando = false; proxima(t.chave); }, PARADO ? 120 : 520);
     });
+  }
+
+  // ---------- tranquilidade depois dos 4 pacientes (Vitor, 22/12), na mesma régua do começo ----------
+  function tranquilidade(t) {
+    if (typeof st.r[t.chave] !== "number") { st.r[t.chave] = 5; guardar(); }
+    const v = st.r[t.chave];
+    mostrar(`<div class="tela q reg tranq">
+      <p class="chapeu">${esc(t.chapeu)}</p>
+      <h2>${esc(t.titulo)}</h2>
+      <p class="lead">${esc(t.texto)}</p>
+      <ol class="notas"><li class="nota tocada">
+        <div class="cab"><span class="nome"><b>${esc(t.rotulo)}</b></span><output aria-hidden="true">${v}</output></div>
+        <input type="range" min="0" max="10" step="1" value="${v}" aria-label="${esc(t.rotulo)}, de 0 a 10" style="--p:${v * 10}%">
+        <div class="escala" aria-hidden="true"><span>0</span><span>5</span><span>10</span></div>
+      </li></ol>
+      <button class="bt" id="seguir" type="button"><span>${esc(t.botao)}</span>${SETA}</button></div>`,
+      { volta: true, mapa: estadoMapa("quiz"), legenda: [ultimo(), ""], depois: () => {
+        const r = app.querySelector(".nota input"), out = app.querySelector(".nota output");
+        const marca = () => {
+          if (r.step !== "1") r.step = "1";
+          const n = Math.round(+r.value); if (+r.value !== n) r.value = n;
+          st.r[t.chave] = n; out.textContent = n; r.style.setProperty("--p", n * 10 + "%");
+          st.ultimo = t.galho + " " + n + "/10"; guardar(); legenda(st.ultimo, "", false);
+        };
+        ["input", "change", "pointerup", "keyup"].forEach(ev => r.addEventListener(ev, marca));
+        $("#seguir").onclick = () => { if (trocando) return; salvar({ etapa: t.chave }); proxima(t.chave); };
+      } });
   }
 
   // ---------- autoavaliação: as 4 réguas dos Ds ----------
@@ -437,7 +484,8 @@
     const perfil = erros >= 3 ? "tudo" : erros === 2 ? "duas" : erros === 1 ? "uma" : notas.every(v => (v || 0) >= 6) ? "lugar" : "melhor";
     const val = notas.filter(v => typeof v === "number");
     const seguranca = val.length ? Math.round(val.reduce((a, b) => a + b, 0) / val.length * 10) / 10 : 0;
-    return { notas, certo, status, frentes, comeco, perfil, acertos: certo.filter(Boolean).length, seguranca };
+    const tranq = typeof st.r.tranquilidade === "number" ? st.r.tranquilidade : null;
+    return { notas, certo, status, frentes, comeco, perfil, acertos: certo.filter(Boolean).length, seguranca, tranq };
   }
   const juntaNomes = (xs) => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " e " + xs[xs.length - 1];
   function selo() {
@@ -452,7 +500,7 @@
     const R = calcula(); st.resultado = R; guardar();
     const D0 = R.comeco > -1 ? DS[R.comeco].nome : "nenhum";
     salvar({ etapa: "resultado", concluido: true, resultado: {
-      versao: Q.VERSAO, seguranca: R.seguranca, acertos: R.acertos, perfil: R.perfil, comeco: D0, trava: D0,
+      versao: Q.VERSAO, seguranca: R.seguranca, acertos: R.acertos, tranquilidade: R.tranq, capa: st.capa, perfil: R.perfil, comeco: D0, trava: D0,
       frentes: R.frentes.map(i => DS[i].chave),
       ds: Object.fromEntries(DS.map((D, i) => [D.chave, { nota: R.notas[i], acertou: R.certo[i], status: R.status[i] }]))
     } });
@@ -462,6 +510,13 @@
     const titulo = nome ? base.replace("{nome}", nome) : base.replace("{nome}, ", "").replace(/^./, c => c.toUpperCase());
     const tit = esc(titulo).replace(/(se saiu no desafio\.|pelas 4 decisões\.)$/, "<mark>$1</mark>");
     const disse = (Q.voce_disse[st.r.dor] ? Q.voce_disse[st.r.dor] + " " : "") + (st.r.dor === "dor_de_primeira" ? Q.olha_primeira : Q.olha);
+    // placar (mockup do Vitor): os acertos, a tranquilidade e a frase que cruza as duas
+    const PL = Q.placar, AC = R.acertos, TQ = R.tranq;
+    const onde = AC === 0 ? "nos 4 pacientes" : `em ${4 - AC} dos 4 pacientes`;
+    const ch = TQ == null ? null : TQ >= 7 ? (AC <= 2 ? "alta_baixo" : "alta_alto") : (AC >= 3 ? "baixa_alto" : "baixa_baixo");
+    const cruza = ch ? PL.cruza[ch].replace("{A}", AC).replace("{onde}", onde) : "";
+    const placar = `<div class="placar"><div class="anel-p" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="f" cx="32" cy="32" r="27"/><circle class="v" cx="32" cy="32" r="27" style="stroke-dashoffset:${(169.65 * (1 - AC / 4)).toFixed(2)}"/></svg><b>${AC}<small>/4</small></b></div>
+          <div class="pl-t"><p class="pl-a">${esc(PL.acertos.replace("{A}", AC))}</p>${TQ == null ? "" : `<p class="pl-q">${esc(PL.tranq.replace("{T}", TQ))}</p>`}${cruza ? `<p class="pl-c">${esc(cruza)}</p>` : ""}</div></div>`;
     const revT = esc(Q.revela.titulo).replace(/(Método dos 4 Ds\.)$/, "<mark>$1</mark>");
     const C = R.comeco > -1 ? Q.comeco[R.comeco] : Q.comeco_firme;
     const casos = Q.telas.filter(t => t.tipo === "caso");
@@ -509,6 +564,7 @@
     mostrar(`<div class="tela res">
       <section class="r-mapa">
         <h2 class="hc">${tit}</h2><i class="mon" aria-hidden="true"></i>
+        ${placar}
         <p class="sub disse">${esc(disse)}</p>
         <div class="slot-res" id="slot-res"></div>
         <ol class="dcards">${cartoes}</ol>

@@ -190,13 +190,13 @@ window.QUIZ = {
     titulo: "A sua evolução até a Imersão.",
     sub: "Daqui até sábado, as suas frentes a preparar ficam assim.",
     // uma etapa por momento; cada item é um banner da área de membros (quiz/banners/, os mesmos das páginas e da Hotmart),
-    // com a data, o nome e uma linha (a mesma da capa do banner). `d` = as frentes (0–3) que a aula prepara.
+    // com a data, o nome e uma linha (nunca a mesma frase do banner: Matheus, 22/12). `d` = as frentes (0–3) que a aula prepara.
     etapas: [
       { n: 1, quando: "Assim que se inscrever", itens: [
         { b: "boas", qd: "De imediato", nome: "Aula de boas-vindas", um: "O caminho até sábado, passo a passo." },
         { b: "referencia", qd: "De imediato", nome: "Aula bônus · Como se tornar a referência no plantão", um: "Pare de depender de alguém do lado." },
         { b: "desafio1", qd: "De imediato", nome: "Desafio 1", um: "Descubra de onde você parte." },
-        { b: "grupo", qd: "De imediato", nome: "Grupo VIP", um: "Grupo exclusivo no WhatsApp de imediato." }
+        { b: "grupo", qd: "De imediato", nome: "Grupo VIP", um: "Cada aula liberada e o link do sábado chegam direto no seu celular." }
       ] },
       { n: 2, quando: "Segunda a quarta · uma aula por dia", itens: [
         { b: "aula1", qd: "Seg, 25/01", nome: "Aula 1 · Como identificar as taquiarritmias no ECG", um: "Do traçado ao nome do ritmo.", d: [0, 2] },
@@ -204,7 +204,7 @@ window.QUIZ = {
         { b: "aula3", qd: "Qua, 27/01", nome: "Aula 3 · Como prescrever antiarrítmicos no plantão", um: "Qual droga, como prescrever e quando ela não pode.", d: [3] }
       ] },
       { n: 3, quando: "Quinta · Desafio 2", itens: [
-        { b: "desafio2", qd: "Qui, 28/01", nome: "Desafio 2", um: "Teste sua evolução até aqui." }
+        { b: "desafio2", qd: "Qui, 28/01", nome: "Desafio 2", um: "Compare com o Desafio\u00a01 e veja o quanto você evoluiu." }
       ] },
       { n: 4, quando: "Sábado, 30/01 · o\u00a0grande\u00a0dia", vivo: true, itens: [
         { b: "aovivo", qd: "Sáb, 30/01 · 9h às 13h", nome: "Imersão Taquiarritmias na Prática", um: "O sábado em que você domina as taquiarritmias e vira o\u00a0médico que o plantão chama." }

@@ -11,10 +11,10 @@
 <link rel="preload" href="fontes/Archivo-cond68.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/Schibsted-400-800.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches?"js-parado":"js")</script>
-<link rel="stylesheet" href="quiz.css?v=20261222d">
+<link rel="stylesheet" href="quiz.css?v=20261222e">
 <!-- Lote, preço, checkout e pixel: a variável única das páginas da Imersão (itp27/oferta.js). O pixel só liga fora do ?teste=1.
      Eventos do quiz: Lead na captura, ViewContent no resultado, InitiateCheckout no botão. -->
-<script src="../itp27/oferta.js?v=20261222d"></script>
+<script src="../itp27/oferta.js?v=20261222e"></script>
 </head>
 <body class="quiz">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-cadeado" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7.5" rx="1.6" fill="currentColor"/><path d="M5.2 7V5.2a2.8 2.8 0 0 1 5.6 0V7" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol><symbol id="i-agenda" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4" width="15" height="13.5" rx="2"/><path d="M2.5 8.5h15M6.5 2v4M13.5 2v4"/></symbol></svg>
@@ -22,17 +22,17 @@
 <header class="topo"><div class="topo-in">
   <button class="volta" id="volta" type="button" aria-label="Voltar" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button>
   <p class="marca"><span class="m1">Imersão</span><span class="m2">Taquiarritmias <i>na Prática</i></span></p>
-  <p class="quem"><img src="img/vitor-perfil.webp?v=20261222d" alt="" width="34" height="34" draggable="false"><span>Dr. Vitor Coutinho<small>cardiologista</small></span></p>
+  <p class="quem"><img src="img/vitor-perfil.webp?v=20261222e" alt="" width="34" height="34" draggable="false"><span>Dr. Vitor Coutinho<small>cardiologista</small></span></p>
 </div></header>
 <div class="monitor-faixa" aria-hidden="true"><div class="tr-in" id="tira-capa"></div><i class="apaga"></i></div>
 <div class="palco">
-  <div class="foto-capa" aria-hidden="true"><div class="tr-fundo" id="tira-fundo"></div><img src="data:," data-src="img/vitor-hero.webp?v=20261222d" alt="" draggable="false"></div>
+  <div class="foto-capa" aria-hidden="true"><div class="tr-fundo" id="tira-fundo"></div><img src="data:," data-src="img/vitor-hero.webp?v=20261222e" alt="" draggable="false"></div>
   <div id="slot-mapa"><div class="mapa" id="mapa"><p class="mapa-leg" aria-hidden="true"><span id="leg-ev"></span><span id="leg-dir"></span></p></div></div>
   <main id="app" aria-live="polite"></main>
 </div>
 <footer class="qrod">Instituto VC de Ensino Médico LTDA · <span class="nw">CNPJ 62.218.072/0001&#8209;67 · Ubá/MG</span></footer>
 <div class="barra" id="barra" aria-hidden="true"><div class="pr">Ingresso da Imersão<b><i class="vivo" aria-hidden="true"></i>Sábado, 30/01 · ao vivo</b></div><a class="bt" href="#bilhete" tabindex="-1">Garantir ingresso</a></div>
-<script src="tira.js?v=20261222d"></script>
+<script src="tira.js?v=20261222e"></script>
 <script>
 // traçado da capa e, no desktop, a foto do Vitor (só baixa a foto quando a tela é larga)
 document.getElementById("tira-capa").innerHTML = window.TIRA || "";
@@ -41,10 +41,10 @@ if (matchMedia("(min-width:760px)").matches) {
   var f = document.querySelector(".foto-capa img"); f.src = f.dataset.src;
 }
 </script>
-<script src="paises.js?v=20261222d"></script>
-<script src="quiz.js?v=20261222d"></script>
-<script src="mapa.js?v=20261222d"></script>
-<script src="monitor.js?v=20261222d"></script>
-<script src="app.js?v=20261222d"></script>
+<script src="paises.js?v=20261222e"></script>
+<script src="quiz.js?v=20261222e"></script>
+<script src="mapa.js?v=20261222e"></script>
+<script src="monitor.js?v=20261222e"></script>
+<script src="app.js?v=20261222e"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const $ = s => app.querySelector(s);
   const SETA = '<svg class="seta" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
-  const V = "20261222k";
+  const V = "20261222l";
   // a faixa vermelha da página aberta, com as mesmas frases (Matheus, 17/12)
   const FAIXA = ["Do eletro à cardioversão", "Imersão ao vivo", "Caso atrás de caso", "Domine a conduta", "Sábado, 30/01 · 9h"].map(x => `<span>${x}</span>`).join("");
 
@@ -237,7 +237,7 @@
     if (typeof st.r[t.chave] !== "number") { st.r[t.chave] = 5; guardar(); }
     const v = st.r[t.chave];
     mostrar(`<div class="tela q reg tranq">
-      <p class="chapeu">${esc(t.chapeu)}</p>
+      ${t.chapeu ? `<p class="chapeu">${esc(t.chapeu)}</p>` : ""}
       <h2>${esc(t.titulo)}</h2>
       <p class="lead">${esc(t.texto)}</p>
       <ol class="notas"><li class="nota tocada">
@@ -514,7 +514,7 @@
     const PL = Q.placar, AC = R.acertos, TQ = R.tranq;
     const onde = AC === 0 ? "nos 4 pacientes" : `em ${4 - AC} dos 4 pacientes`;
     const ch = TQ == null ? null : TQ >= 7 ? (AC <= 2 ? "alta_baixo" : "alta_alto") : (AC >= 3 ? "baixa_alto" : "baixa_baixo");
-    const cruza = ch ? PL.cruza[ch].replace("{A}", AC).replace("{onde}", onde) : "";
+    const cruza = ch ? PL.cruza[ch].replace("{A}", AC).replace("{T}", TQ).replace("{onde}", onde) : "";
     const placar = `<div class="placar"><div class="anel-p" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="f" cx="32" cy="32" r="27"/><circle class="v" cx="32" cy="32" r="27" style="stroke-dashoffset:${(169.65 * (1 - AC / 4)).toFixed(2)}"/></svg><b>${AC}<small>/4</small></b></div>
           <div class="pl-t"><p class="pl-a">${esc(PL.acertos.replace("{A}", AC))}</p>${TQ == null ? "" : `<p class="pl-q">${esc(PL.tranq.replace("{T}", TQ))}</p>`}${cruza ? `<p class="pl-c">${esc(cruza)}</p>` : ""}</div></div>`;
     const revT = esc(Q.revela.titulo).replace(/(Método dos 4 Ds\.)$/, "<mark>$1</mark>");

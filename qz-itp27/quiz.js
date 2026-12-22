@@ -112,7 +112,7 @@ window.QUIZ = {
         { v: "c2_cardioversao", t: "Cardioversão elétrica sincronizada", certo: true },
         { v: "c2_desfibrilacao", t: "Desfibrilação" }
       ],
-      gabarito: { nome: "TPSV a 190, paciente instável", texto: "Pressão baixa, má perfusão, sonolência, com o coração a 190. Instável por causa da arritmia, o caminho é a cardioversão elétrica sincronizada. Não dá pra perder tempo testando droga nem esperando. Sincronizada porque o choque sai junto com o QRS, longe da onda T, onde ele pode disparar uma fibrilação ventricular. A desfibrilação, sem sincronizar, é para FV e TV sem pulso." } },
+      gabarito: { nome: "TPSV a 190, paciente instável", texto: "Pressão baixa, má perfusão, sonolência, com o coração a 190. Instável por causa da arritmia, o caminho é a cardioversão elétrica sincronizada. Adenosina é a primeira escolha na TPSV estável. Aqui ela está instável: não dá pra perder tempo testando droga. Sincronizada porque o choque sai junto com o QRS, longe da onda T, onde ele pode disparar uma fibrilação ventricular. A desfibrilação, sem sincronizar, é para FV e TV sem pulso." } },
     { chave: "caso3", tipo: "caso", d: 2, ecg: "ecg/qz-c3.svg", ecg_wh: [528, 612], ecg_alt: "Eletro do paciente 3: DII, DIII, aVF e V1", derivs: "DII · DIII · aVF · V1",
       fc: "", pa: "132x84",   // sem FC: o Vitor quer que a pessoa conte no eletro (21/12)
       paciente: "Homem, 66 anos, palpitação desde a manhã. PA 132x84, conversando, sem dor.",
@@ -135,9 +135,10 @@ window.QUIZ = {
         { v: "c4_cardioversao", t: "Cardioversão elétrica sincronizada", certo: true }
       ],
       gabarito: { nome: "Fibrilação atrial pré-excitada (Wolff-Parkinson-White)", texto: "Irregular, largo e muito rápido. Amiodarona, adenosina e metoprolol bloqueiam o nó AV, o estímulo desce só pela via acessória e a frequência dispara, com risco de virar fibrilação ventricular. A conduta é cardioversão elétrica, mesmo com o paciente estável." } },
-    /* 22/12 · Vitor: "uma pergunta sobre o quão tranquila a pessoa se sentiria… depois dos 4 pacientes" (rascunho à espera do ok do Copywriter) */
-    { chave: "tranquilidade", tipo: "tranquilidade", chapeu: "Antes do resultado",
-      titulo: "De 0 a 10, qual seria a sua tranquilidade se esses 4 pacientes chegassem no seu próximo plantão?",
+    /* 22/12 · Vitor: "uma pergunta sobre o quão tranquila a pessoa se sentiria… depois dos 4 pacientes". Texto do Copywriter, sem
+       rótulo em cima do título (o Matheus vetou rótulo pequeno em cima de título) */
+    { chave: "tranquilidade", tipo: "tranquilidade",
+      titulo: "Se esses 4 pacientes chegassem no seu próximo plantão, qual seria a sua tranquilidade de 0 a 10?",
       texto: "Arraste a barrinha para dar a sua nota.", rotulo: "Sua tranquilidade", galho: "Tranquilidade", botao: "Continuar" },
     { chave: "plantao", tipo: "escolha", titulo: "Última pergunta: onde você dá plantão hoje?", opcoes: [
       { v: "upa_ps", t: "UPA ou pronto-socorro", galho: "UPA ou PS" },
@@ -234,15 +235,15 @@ window.QUIZ = {
   },
 
   /* 22/12 · placar no topo do resultado (mockup do Vitor: "Lucas, você acertou 2 casos"): os acertos e a tranquilidade, e uma frase
-     que cruza as duas. Antes da revelação, então sem o nome dos Ds. Rascunho à espera do ok do Copywriter */
+     que cruza as duas. Antes da revelação, então sem o nome dos Ds. Texto do Copywriter, sem gênero (22/12) */
   placar: {
     acertos: "Você acertou {A} de 4 pacientes.",
     tranq: "Tranquilidade: {T}/10",
     cruza: {
-      alta_baixo: "Você chegaria tranquilo, mas a conduta escapou {onde}.",
+      alta_baixo: "Você daria {T} de tranquilidade, mas a conduta escapou {onde}.",
       alta_alto: "A sua tranquilidade tem base: {A} de 4 condutas certas.",
       baixa_alto: "Você sabe mais do que acha: {A} de 4 condutas certas.",
-      baixa_baixo: "A insegurança tem motivo, e dá pra resolver: veja abaixo onde começa."
+      baixa_baixo: "A sua nota tem motivo, e dá pra resolver: veja abaixo por onde começar."
     }
   },
 

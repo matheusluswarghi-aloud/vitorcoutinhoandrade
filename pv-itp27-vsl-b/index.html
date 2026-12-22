@@ -10,8 +10,8 @@
 <meta name="theme-color" content="#120E0D">
 <link rel="preload" href="../itp27/fontes/Archivo-cond68.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../itp27/fontes/Schibsted-400-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../itp27/base.css?v=20261218f">
-<script src="../itp27/oferta.js?v=20261218f"></script>
+<link rel="stylesheet" href="../itp27/base.css?v=20261222f">
+<script src="../itp27/oferta.js?v=20261222f"></script>
 <!-- PIXEL: vem do itp27/oferta.js (`pixels`, os mesmos das outras páginas da Imersão). Não dispara com ?teste=1 nem fora do domínio. -->
 <link rel="dns-prefetch" href="https://scripts.converteai.net">
 <link rel="dns-prefetch" href="https://cdn.converteai.net">
@@ -30,6 +30,11 @@
 .video vturb-smartplayer{display:block;width:100%;border-radius:4px;overflow:hidden}
 .som{text-align:center;font-size:13px;color:var(--texto3);margin-top:8px}
 .oferta-vsl{max-width:520px;margin:26px auto 0;text-align:center}
+/* 22/12 (Gerente): a logo da Imersão (v4-linha, "da ondinha") no alto da oferta, que aparece com o botão no fim do vídeo.
+   Nada acima do título, para o vídeo não descer. Arquivo único, o mesmo das páginas e do quiz */
+.oferta-vsl .logo-of{display:block;width:min(280px,74vw);height:auto;margin:6px auto 24px;-webkit-user-drag:none;user-select:none;pointer-events:none}
+/* 22/12: o botão da oferta numa linha só até 360 px (antes quebrava em "· 1º / lote") */
+@media (max-width:370px){.oferta-vsl .bt{font-size:16px;padding-left:14px;padding-right:14px}}
 .oferta-vsl.esconder{display:none}
 .oferta-vsl .pl{margin-top:12px;font-size:16px;color:var(--texto2)}
 .oferta-vsl .acesso{margin-top:8px;font-size:15px;color:var(--texto2)}
@@ -70,9 +75,10 @@
     <p class="som">Ative o som</p>
   </div>
   <div class="oferta-vsl esconder" id="oferta">
-    <a class="bt ir" href="#oferta"><span>Garantir meu ingresso · <span data-o="lote">1º lote</span></span></a>
+    <img class="logo-of" src="../qz-itp27/img/logo-imersao.svg?v=20261222f" width="1547" height="357" alt="Imersão Taquiarritmias na Prática" draggable="false">
+    <a class="bt ir" href="#oferta"><span>Garantir meu <span style="white-space:nowrap">ingresso · <span data-o="lote">1º lote</span></span></span></a>
     <p class="pl"><b><span data-o="lote">1º lote</span>: R$ <span data-o="preco">97</span> à vista.</b> Não é parcela.<br><span data-o="proximo">No próximo, R$ 127.</span></p>
-    <p class="acesso">O acesso da área de membros chega no seu e-mail e no seu WhatsApp.</p>
+    <p class="acesso">O acesso da área de membros chega no seu e&#8209;mail e no seu WhatsApp.</p>
     <h2>O que vem com o ingresso.</h2>
     <p class="dia-vivo"><b>O dia ao vivo comigo:</b> sábado, 30 de janeiro, das 9h às 13h (horário de Brasília), ao vivo e online. Caso atrás de caso, daqueles que fazem até médico experiente ter dúvida. Você manda a sua conduta antes de eu mostrar a minha. O link chega no seu e-mail e no grupo VIP.</p>
     <h3>Assim que se inscrever</h3>
@@ -91,7 +97,7 @@
       <li>Preparação para a Imersão</li>
     </ul>
     <p class="lotes-l lotes"><span data-lote="1" class="aceso">1º lote R$ 97</span> · <span data-lote="2">2º lote R$ 127</span> · <span data-lote="3">3º lote R$ 147</span></p>
-    <a class="bt ir" href="#oferta"><span>Garantir meu ingresso · <span data-o="lote">1º lote</span></span></a>
+    <a class="bt ir" href="#oferta"><span>Garantir meu <span style="white-space:nowrap">ingresso · <span data-o="lote">1º lote</span></span></span></a>
     <div class="gar"><h3>7 dias de garantia</h3><p>Você garante o ingresso, entra na área de membros, assiste os conteúdos que já estão liberados, entra no grupo VIP e sente como é. Se nesses 7 dias achar que não é pra você, é só pedir que eu devolvo todo o seu dinheiro. Não precisa nem esperar a data do evento.</p></div>
     <div class="perguntas">
       <h3>Perguntas</h3>
@@ -104,7 +110,7 @@
   </div>
 </main>
 <footer class="rod-vsl">Instituto VC de Ensino Médico LTDA · <span style="white-space:nowrap">CNPJ 62.218.072/0001&#8209;67</span> · Ubá/MG</footer>
-<script src="../itp27/paginas.js?v=20261218f"></script>
+<script src="../itp27/paginas.js?v=20261222f"></script>
 <script>
 (function () {
   // A oferta aparece no segundo em que o preço entra no vídeo (modelo da pv-vitalicio-bf26-alunos).

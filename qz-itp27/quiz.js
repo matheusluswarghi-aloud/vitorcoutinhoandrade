@@ -206,8 +206,8 @@ window.QUIZ = {
       { n: 3, quando: "Quinta · Desafio 2", itens: [
         { b: "desafio2", qd: "Qui, 28/01", nome: "Desafio 2", um: "Teste sua evolução até aqui." }
       ] },
-      { n: 4, quando: "Sábado, 30/01 · a Imersão, ao vivo comigo", vivo: true, itens: [
-        { b: "aovivo", qd: "Sáb, 30/01 · 9h às 13h", nome: "A Imersão, ao vivo comigo", um: "Caso atrás de caso, ao vivo comigo." }
+      { n: 4, quando: "Sábado, 30/01 · o\u00a0grande\u00a0dia", vivo: true, itens: [
+        { b: "aovivo", qd: "Sáb, 30/01 · 9h às 13h", nome: "Imersão Taquiarritmias na Prática", um: "O sábado em que você domina as taquiarritmias e vira o\u00a0médico que o plantão chama." }
       ] }
     ],
     fecho: "Você chega na Imersão com {frentes} bem mais {preparada}. E no sábado coloca tudo em prática comigo.",

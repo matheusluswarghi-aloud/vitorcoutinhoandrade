@@ -15,11 +15,11 @@
 <!-- PIXEL: vem do itp27/oferta.js (`pixels`, os mesmos das outras páginas da Imersão). Não dispara com ?teste=1 nem fora do domínio. -->
 <link rel="dns-prefetch" href="https://scripts.converteai.net">
 <link rel="dns-prefetch" href="https://cdn.converteai.net">
-<!-- VTURB-HEAD: player "VSL B · Imersão Taquiarritmias" (conta ECG, 18/12), código de velocidade -->
+<!-- VTURB-HEAD: player "VSL B · Imersão Taquiarritmias · V1 (22-12)" (conta ECG, 22/12), código de velocidade -->
 <script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
-<link rel="preload" href="https://scripts.converteai.net/135cfe07-108d-4275-a884-f7567ee21964/players/6b25b331f1baf71313155be9/v4/player.js" as="script">
+<link rel="preload" href="https://scripts.converteai.net/135cfe07-108d-4275-a884-f7567ee21964/players/6b2af7f95228f522a341ee8d/v4/player.js" as="script">
 <link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">
-<link rel="preload" href="https://cdn.converteai.net/135cfe07-108d-4275-a884-f7567ee21964/6b25b30960e4b91d3c0bea6d/main.m3u8" as="fetch" crossorigin>
+<link rel="preload" href="https://cdn.converteai.net/135cfe07-108d-4275-a884-f7567ee21964/6b2af7d75228f522a341ee88/main.m3u8" as="fetch" crossorigin>
 <link rel="dns-prefetch" href="https://images.converteai.net">
 <link rel="dns-prefetch" href="https://license.vturb.com">
 <style>
@@ -69,10 +69,10 @@
     <p class="apoio">Assista até o fim: eu leio com você três&nbsp;eletros do plantão, e ela está em um deles.</p>
   </div>
   <div class="video">
-    <!-- Vídeo: "VSL B · Imersão Taquiarritmias" (Lead B + corpo, 14:06,80). Para trocar, troque o que está entre VTURB e /VTURB e, no gerar.py, o
+    <!-- Vídeo: "VSL B · Imersão Taquiarritmias · V1 (22-12)" (Lead B + corpo, V1 com banners, 13:54,03). Para trocar, troque o que está entre VTURB e /VTURB e, no gerar.py, o
          player e o botao_em da versão em VSL. -->
     <!-- VTURB -->
-    <vturb-smartplayer id="vid-6b25b331f1baf71313155be9" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/135cfe07-108d-4275-a884-f7567ee21964/players/6b25b331f1baf71313155be9/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
+    <vturb-smartplayer id="vid-6b2af7f95228f522a341ee8d" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/135cfe07-108d-4275-a884-f7567ee21964/players/6b2af7f95228f522a341ee8d/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
     <!-- /VTURB -->
     <p class="som">Ative o som</p>
   </div>
@@ -116,8 +116,8 @@
 <script>
 (function () {
   // A oferta aparece no segundo em que o preço entra no vídeo (modelo da pv-vitalicio-bf26-alunos).
-  var PLAYER = "6b25b331f1baf71313155be9";   // VSL B: id do player da VTurb (sem "vid-")
-  var BOTAO_EM = 715.62;       // 1º quadro com "R$ 97 · 1º lote" na tela
+  var PLAYER = "6b2af7f95228f522a341ee8d";   // VSL B: id do player da VTurb (sem "vid-")
+  var BOTAO_EM = 704.65;       // 1º quadro com "R$ 97 · 1º lote" na tela
   var bloco = document.getElementById("oferta"), teste = new URLSearchParams(location.search).get("teste") === "1";
   var mostrado = false, CHAVE = "pv_itp27_vsl_b_preco_visto";
   function aoMostrar() { if (mostrado) return; mostrado = true; try { localStorage.setItem(CHAVE, "1"); } catch (e) {}

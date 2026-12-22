@@ -17,7 +17,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const $ = s => app.querySelector(s);
   const SETA = '<svg class="seta" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
-  const V = "20261221a";
+  const V = "20261222a";
   // a faixa vermelha da página aberta, com as mesmas frases (Matheus, 17/12)
   const FAIXA = ["Do eletro à cardioversão", "Imersão ao vivo", "Caso atrás de caso", "Domine a conduta", "Sábado, 30/01 · 9h"].map(x => `<span>${x}</span>`).join("");
 
@@ -477,18 +477,20 @@
       </li>`;
     }).join("");
 
-    const telaImg = (nome, foco) => `<img class="mini${foco === false ? " apaga" : foco ? " foco" : ""}" src="img/${nome}.webp?v=${V}" width="840" height="525" alt="" loading="lazy" draggable="false">`;
-    const degraus = Q.evolucao.etapas.map((E, k) => {
-      // 21/12 (80/20): sem os parágrafos por frente; a parte pessoal fica nas aulas acesas e nos galhos da trilha
-      const usadas = E.aulas_d ? new Set([].concat(...frentes.map(i => E.aulas_d[i]))) : null;
-      const imgs = E.telas.map((nm, j) => telaImg(nm, usadas ? usadas.has(j) : null)).join("");
-      return `<li class="degrau dg${E.n}${E.vivo ? " vivo-dg" : ""}">
+    // a jornada (22/12): cada momento com os seus banners; a aula que prepara uma frente da pessoa fica acesa, com o número dela
+    const banner = (it) => {
+      const minhas = (it.d || []).filter(i => R.frentes.indexOf(i) > -1);
+      return `<li class="etapa${minhas.length ? " foco" : ""}">
+        <img class="banner" src="img/banner-${it.b}.webp?v=${V}" width="960" height="540" alt="${esc(it.nome)}" loading="lazy" draggable="false">
+        <p class="qd">${esc(it.qd)}</p><b>${esc(it.nome)}</b><p class="um">${esc(it.um)}</p>
+        ${minhas.length ? `<p class="frs">${minhas.length > 1 ? "Prepara as suas frentes" : "Prepara a sua frente"} ${minhas.map(i => `<span class="fr">${i + 1}</span>`).join("")}</p>` : ""}
+      </li>`;
+    };
+    const degraus = Q.evolucao.etapas.map(E => `<li class="degrau dg${E.n}${E.vivo ? " vivo-dg" : ""}">
         <i class="pino" aria-hidden="true"></i>
         <p class="quando">${E.vivo ? '<i class="vivo" aria-hidden="true"></i>' : ""}${E.n} · ${esc(E.quando)}</p>
-        <div class="telas t${E.telas.length}">${imgs}</div>
-        <p class="o-que">${E.texto}</p>
-      </li>`;
-    }).join("");
+        <ul class="etapas">${E.itens.map(banner).join("")}</ul>
+      </li>`).join("");
 
     const gab = casos.map((t, i) => {
       const sua = t.opcoes.find(o => o.v === st.r[t.chave]), boa = t.opcoes.find(o => o.certo);

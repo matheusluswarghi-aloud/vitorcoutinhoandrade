@@ -598,5 +598,17 @@ body:not(.no-res) .barra{display:none}
   body.na-capa .slot-capa{margin-top:calc(14*var(--u))}
   body.na-capa .capa .bt{margin-top:calc(14*var(--u))}
 }
+/* 22/12 · a jornada em linha vertical com os banners da área de membros (os mesmos das páginas e da Hotmart) */
+.etapas{list-style:none;display:grid;gap:calc(26*var(--u));margin-top:calc(14*var(--u))}
+.etapa{display:flex;flex-direction:column;min-width:0}
+.etapa .banner{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:calc(8*var(--u));border:1px solid var(--linha);background:var(--chao2);-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+.etapa .qd{margin-top:calc(12*var(--u));font:800 calc(13.5*var(--u))/1.2 var(--cond);text-transform:uppercase;letter-spacing:.05em;color:var(--alarme)}
+.etapa b{margin-top:calc(5*var(--u));font:800 calc(17*var(--u))/1.25 var(--sans);letter-spacing:-.01em;text-wrap:balance}
+.etapa .um{margin-top:calc(4*var(--u));font-size:calc(15.5*var(--u));line-height:1.45;color:var(--texto2);text-wrap:pretty}
+.etapa .frs{display:flex;align-items:center;gap:calc(6*var(--u));margin-top:calc(9*var(--u));font:800 calc(13*var(--u))/1 var(--cond);text-transform:uppercase;letter-spacing:.05em;color:var(--texto2)}
+.etapa .frs .fr{width:calc(22*var(--u));height:calc(22*var(--u));border-radius:calc(5*var(--u));background:var(--alarme);color:var(--chao);font:900 calc(14*var(--u))/calc(22*var(--u)) var(--cond);text-align:center}
+.etapa.foco .banner{border-color:var(--alarme);box-shadow:0 0 0 calc(3*var(--u)) rgba(242,85,60,.18)}
+/* o sábado ao vivo é o ponto alto: banner aceso */
+.vivo-dg .etapa .banner{border:calc(2*var(--u)) solid var(--alarme);box-shadow:0 0 0 calc(4*var(--u)) rgba(242,85,60,.16),0 calc(18*var(--u)) calc(40*var(--u)) -18px rgba(242,85,60,.55)}
 
 @media (min-width:760px){:root{--u:clamp(1px,min(calc(100vw / 1300),calc(100vh / 756)),1.6px)}}

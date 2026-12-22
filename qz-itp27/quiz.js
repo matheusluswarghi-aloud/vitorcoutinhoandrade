@@ -189,27 +189,26 @@ window.QUIZ = {
   evolucao: {
     titulo: "A sua evolução até a Imersão.",
     sub: "Daqui até sábado, as suas frentes a preparar ficam assim.",
+    // uma etapa por momento; cada item é um banner da área de membros (quiz/banners/, os mesmos das páginas e da Hotmart),
+    // com a data, o nome e uma linha (a mesma da capa do banner). `d` = as frentes (0–3) que a aula prepara.
     etapas: [
-      { n: 1, quando: "Assim que se inscrever", telas: ["tela-boas", "tela-bonus", "tela-des1", "tela-grupo"],
-        texto: "Aula de boas-vindas, aula bônus <b>Como se tornar a referência no plantão</b>, Desafio&nbsp;1 e grupo VIP.",
-        todas: "Em cada frente a preparar: o Desafio 1 mostra de onde você parte, e a aula da referência no plantão começa a tirar a necessidade de alguém do lado pra confirmar a sua conduta." },
-      { n: 2, quando: "Segunda a quarta · uma aula por dia", telas: ["tela-aula1", "tela-aula2", "tela-aula3"],
-        texto: "Aula 1 · Como identificar as taquiarritmias no ECG. Aula 2 · Quando e como realizar a cardioversão elétrica. Aula 3 · Como prescrever antiarrítmicos no plantão.",
-        por_d: [
-          "na Aula 1, você aprende a separar no eletro a taquicardia sinusal da taquiarritmia de verdade.",
-          "na Aula 2, você aprende quando a instabilidade pede cardioversão e como fazer.",
-          "na Aula 1, QRS estreito ou largo, regular ou irregular, com onda P ou sem, até nomear o ritmo.",
-          "na Aula 3, qual antiarrítmico, como prescrever e quando ele não pode. Na Aula 2, quando a decisão é cardioverter."
-        ],
-        aulas_d: [[0], [1], [0], [2, 1]] },
-      { n: 3, quando: "Quinta · Desafio 2", telas: ["tela-des2"],
-        texto: "Você refaz o teste e compara com o Desafio 1.",
-        // 18/12, Gerente: sem "em número" (não está confirmado que o Desafio 2 dá nota) e sem "desde a compra"
-        // (Matheus: nada do argumento "na hora da compra", memória sem-argumento-na-compra)
-        todas: "Você vê o quanto andou, e as suas frentes a preparar chegam no sábado com uma semana de treino." },
-      { n: 4, quando: "Sábado, 30/01 · a Imersão, ao vivo comigo", telas: ["tela-sala"], vivo: true,
-        texto: "Das 9h às 13h, online. Eu coloco o paciente na tela e você me manda a sua conduta antes de eu mostrar a minha.",
-        todas: "Detectar, Determinar, Diferenciar e Decidir: as quatro perguntas, na ordem, em todo paciente." }
+      { n: 1, quando: "Assim que se inscrever", itens: [
+        { b: "boas", qd: "De imediato", nome: "Aula de boas-vindas", um: "O caminho até sábado, passo a passo." },
+        { b: "referencia", qd: "De imediato", nome: "Aula bônus · Como se tornar a referência no plantão", um: "Pare de depender de alguém do lado." },
+        { b: "desafio1", qd: "De imediato", nome: "Desafio 1", um: "Descubra de onde você parte." },
+        { b: "grupo", qd: "De imediato", nome: "Grupo VIP", um: "O aviso de cada aula e o link do sábado." }
+      ] },
+      { n: 2, quando: "Segunda a quarta · uma aula por dia", itens: [
+        { b: "aula1", qd: "Seg, 25/01", nome: "Aula 1 · Como identificar as taquiarritmias no ECG", um: "Do traçado ao nome do ritmo.", d: [0, 2] },
+        { b: "aula2", qd: "Ter, 26/01", nome: "Aula 2 · Quando e como realizar a cardioversão elétrica", um: "Quando o choque vem antes da droga.", d: [1, 3] },
+        { b: "aula3", qd: "Qua, 27/01", nome: "Aula 3 · Como prescrever antiarrítmicos no plantão", um: "Qual droga, como prescrever e quando ela não pode.", d: [3] }
+      ] },
+      { n: 3, quando: "Quinta · Desafio 2", itens: [
+        { b: "desafio2", qd: "Qui, 28/01", nome: "Desafio 2", um: "Teste de novo e compare com o primeiro." }
+      ] },
+      { n: 4, quando: "Sábado, 30/01 · a Imersão, ao vivo comigo", vivo: true, itens: [
+        { b: "aovivo", qd: "Sáb, 30/01 · 9h às 13h", nome: "A Imersão, ao vivo comigo", um: "Caso atrás de caso, ao vivo comigo." }
+      ] }
     ],
     fecho: "Você chega na Imersão com {frentes} bem mais {preparada}. E no sábado coloca tudo em prática comigo.",
     fecho_firme: "Você chega na Imersão com os 4 Ds afiados. E no sábado coloca tudo em prática comigo.",

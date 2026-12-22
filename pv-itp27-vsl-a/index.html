@@ -33,6 +33,8 @@
 /* 22/12 (Gerente): a logo da Imersão (v4-linha, "da ondinha") no alto da oferta, que aparece com o botão no fim do vídeo.
    Nada acima do título, para o vídeo não descer. Arquivo único, o mesmo das páginas e do quiz */
 .oferta-vsl .logo-of{display:block;width:min(280px,74vw);height:auto;margin:6px auto 24px;-webkit-user-drag:none;user-select:none;pointer-events:none}
+/* 22/12, Matheus: "deixar a logo menor no mobile": no celular, mais ou menos a metade (TAQUIARRITMIAS ainda se lê) */
+@media (max-width:759px){.oferta-vsl .logo-of{width:150px;margin-bottom:18px}}
 /* 22/12: o botão da oferta numa linha só até 360 px (antes quebrava em "· 1º / lote") */
 @media (max-width:370px){.oferta-vsl .bt{font-size:16px;padding-left:14px;padding-right:14px}}
 .oferta-vsl.esconder{display:none}

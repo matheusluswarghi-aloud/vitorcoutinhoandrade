@@ -605,5 +605,10 @@ body:not(.no-res) .barra{display:none}
    mais minimalista", o mesmo efeito das páginas) */
 .capa>.mon{margin:calc(4*var(--u)) auto calc(12*var(--u))}
 @media (min-width:760px){body.na-capa .capa>.mon{margin:calc(6*var(--u)) 0 calc(14*var(--u))}}
+/* 22/12 · a logo do ingresso ("da ondinha", logo-ingresso/v4-linha) na barra do topo e no ingresso do resultado. A logo não se
+   altera: o SVG é o mesmo desenho, só sem o retângulo de fundo e sem a margem */
+.marca img{display:block;height:calc(34*var(--u));width:auto;-webkit-user-drag:none;user-select:none;pointer-events:none}
+@media (min-width:760px){.marca img{height:calc(44*var(--u))}}
+.ing .titulo img{display:block;width:min(calc(270*var(--u)),100%);height:auto;margin-top:calc(4*var(--u));-webkit-user-drag:none;user-select:none;pointer-events:none}
 
 @media (min-width:760px){:root{--u:clamp(1px,min(calc(100vw / 1300),calc(100vh / 756)),1.6px)}}

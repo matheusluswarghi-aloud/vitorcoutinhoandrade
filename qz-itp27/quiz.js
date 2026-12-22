@@ -221,12 +221,12 @@ window.QUIZ = {
      vem o primeiro botão de ingresso e a barra fixa passa a aparecer */
   transicao: {
     titulo: "Esses 4 pacientes foram o seu ponto de partida.",
-    texto: "Pra fechar essas frentes, eu montei a <b>Imersão Taquiarritmias na Prática</b>: uma jornada que começa de imediato e termina num sábado ao vivo comigo."
+    texto: "Pra fechar essas frentes, eu montei a <b>Imersão Taquiarritmias na Prática</b>: uma jornada que começa de imediato e termina no grande dia, um sábado ao vivo comigo em que você vira o\u00a0médico que o plantão chama."
   },
   quando: "Sábado, 30 de janeiro · 9h às 13h (horário de Brasília) · ao vivo e online",
   /* o que vem com o ingresso: os itens do bilhete da página aberta (copy/01, aprovada) */
   leva: [
-    "O dia ao vivo comigo, com os casos na tela",
+    "O grande dia: a Imersão ao vivo comigo",
     "Aula de boas-vindas e a aula bônus <b>Como se tornar a referência no plantão</b>",
     "Desafio&nbsp;1 e o grupo VIP",
     "3 aulas na semana do evento, o Desafio&nbsp;2 e a preparação"

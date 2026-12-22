@@ -17,7 +17,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const $ = s => app.querySelector(s);
   const SETA = '<svg class="seta" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
-  const V = "20261222f";
+  const V = "20261222g";
   // a faixa vermelha da página aberta, com as mesmas frases (Matheus, 17/12)
   const FAIXA = ["Do eletro à cardioversão", "Imersão ao vivo", "Caso atrás de caso", "Domine a conduta", "Sábado, 30/01 · 9h"].map(x => `<span>${x}</span>`).join("");
 
@@ -47,9 +47,12 @@
   };
 
   // ---------- estado (continua se recarregar; versão nova zera o estado velho) ----------
+  // ?novo=1 = "Refazer o desafio" (Vitor, 21/12: "consegue mandar ela novamente no início?"): começa do zero, com id novo
+  const NOVO = aqui.get("novo") === "1";
+  if (NOVO) { aqui.delete("novo"); const qs = aqui.toString(); try { history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash); } catch (e) {} }
   let st;
   try { st = JSON.parse(localStorage.getItem(CHAVE) || "null"); } catch (e) { st = null; }
-  if (!st || st.versao !== Q.VERSAO || st.teste !== TESTE || st.fim) st = null;
+  if (NOVO || !st || st.versao !== Q.VERSAO || st.teste !== TESTE || st.fim) st = null;
   if (!st) st = { id: (crypto.randomUUID ? crypto.randomUUID() : novoId()), versao: Q.VERSAO, teste: TESTE, r: {}, pos: null };
   function novoId() { return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); }); }
   const guardar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch (e) {} };
@@ -554,6 +557,7 @@
         </div>
         <div class="garantia"><div class="selo" aria-hidden="true">${selo()}</div><div><b>${esc(Q.garantia_t)}</b><p>${esc(Q.garantia)}</p></div></div>
         <div class="perg faq">${Q.perguntas.map(([a, b]) => `<details><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join("")}</div>
+        <p class="refazer"><a href="${(() => { const p = new URLSearchParams(location.search); p.set("novo", "1"); return "?" + p.toString(); })()}">Refazer o desafio</a></p>
       </section>
     </div>`, { classe: "no-res", volta: false, depois: () => {
       document.getElementById("slot-res").appendChild(caixaMapa);

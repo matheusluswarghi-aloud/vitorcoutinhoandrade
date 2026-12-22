@@ -610,5 +610,9 @@ body:not(.no-res) .barra{display:none}
 .etapa.foco .banner{border-color:var(--alarme);box-shadow:0 0 0 calc(3*var(--u)) rgba(242,85,60,.18)}
 /* o sábado ao vivo é o ponto alto: banner aceso */
 .vivo-dg .etapa .banner{border:calc(2*var(--u)) solid var(--alarme);box-shadow:0 0 0 calc(4*var(--u)) rgba(242,85,60,.16),0 calc(18*var(--u)) calc(40*var(--u)) -18px rgba(242,85,60,.55)}
+/* 22/12 · "Refazer o desafio" no fim do resultado (pedido do Vitor) */
+.refazer{margin:calc(30*var(--u)) 0 calc(6*var(--u));text-align:center}
+.refazer a{color:var(--texto3);font-size:calc(15*var(--u));text-decoration:underline;text-underline-offset:calc(3*var(--u))}
+.refazer a:hover{color:var(--texto2)}
 
 @media (min-width:760px){:root{--u:clamp(1px,min(calc(100vw / 1300),calc(100vh / 756)),1.6px)}}

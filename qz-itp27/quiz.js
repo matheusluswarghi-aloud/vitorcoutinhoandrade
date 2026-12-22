@@ -196,7 +196,7 @@ window.QUIZ = {
         { b: "boas", qd: "De imediato", nome: "Aula de boas-vindas", um: "O caminho até sábado, passo a passo." },
         { b: "referencia", qd: "De imediato", nome: "Aula bônus · Como se tornar a referência no plantão", um: "Pare de depender de alguém do lado." },
         { b: "desafio1", qd: "De imediato", nome: "Desafio 1", um: "Descubra de onde você parte." },
-        { b: "grupo", qd: "De imediato", nome: "Grupo VIP", um: "O aviso de cada aula e o link do sábado." }
+        { b: "grupo", qd: "De imediato", nome: "Grupo VIP", um: "Grupo exclusivo no WhatsApp de imediato." }
       ] },
       { n: 2, quando: "Segunda a quarta · uma aula por dia", itens: [
         { b: "aula1", qd: "Seg, 25/01", nome: "Aula 1 · Como identificar as taquiarritmias no ECG", um: "Do traçado ao nome do ritmo.", d: [0, 2] },
@@ -204,7 +204,7 @@ window.QUIZ = {
         { b: "aula3", qd: "Qua, 27/01", nome: "Aula 3 · Como prescrever antiarrítmicos no plantão", um: "Qual droga, como prescrever e quando ela não pode.", d: [3] }
       ] },
       { n: 3, quando: "Quinta · Desafio 2", itens: [
-        { b: "desafio2", qd: "Qui, 28/01", nome: "Desafio 2", um: "Teste de novo e compare com o primeiro." }
+        { b: "desafio2", qd: "Qui, 28/01", nome: "Desafio 2", um: "Teste sua evolução até aqui." }
       ] },
       { n: 4, quando: "Sábado, 30/01 · a Imersão, ao vivo comigo", vivo: true, itens: [
         { b: "aovivo", qd: "Sáb, 30/01 · 9h às 13h", nome: "A Imersão, ao vivo comigo", um: "Caso atrás de caso, ao vivo comigo." }

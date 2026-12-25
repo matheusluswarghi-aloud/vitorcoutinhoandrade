@@ -76,7 +76,7 @@
         { chave: "proximas_imersoes", col: "Próximas imersões", tipo: "varios",
           titulo: "Quais outras imersões você gostaria de fazer com o Dr. Vitor?", ajuda: "Pode marcar mais de uma.",
           exclusiva: "Nenhuma",
-          ops: ["ACLS", "Dor torácica", "Drogas vasoativas", "Insuficiência cardíaca", "Bradiarritmias",
+          ops: ["ECG na emergência", "ACLS", "Dor torácica", "Drogas vasoativas", "Insuficiência cardíaca", "Bradiarritmias",
             "Intubação orotraqueal", "Nenhuma"] },
       ],
     },
@@ -86,5 +86,5 @@
     { chave: "contato", tipo: "contato", titulo: "Os seus dados." },
   ];
 
-  return { versao: "2026-12-25c", blocos, fim };
+  return { versao: "2026-12-25d", blocos, fim };
 })());

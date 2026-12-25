@@ -7,7 +7,7 @@
    `d` num caso = o índice do D que ele testa (0 Detectar, 1 Determinar, 2 Diferenciar, 3 Decidir).
    `galho` = o rótulo exato que entra no mapa depois da resposta (copy v5, "O caminho que se desenha"). */
 window.QUIZ = {
-  VERSAO: "2026-12-22b",   // 22/12 (manhã): caso 2 com adenosina; capa B (A/B); tranquilidade depois dos 4 pacientes
+  VERSAO: "2026-12-25a",   // 25/12: PA do caso 1 em 78x54 (Vitor no grupo: "pode colocar 78x54"). 2026-12-22b: caso 2 com adenosina; capa B (A/B); tranquilidade depois dos 4 pacientes
   //   // 22/12: casos 1–3 do Vitor (FA a 130 com PA baixa; desfibrilação no 2; sem FC no 3)
   // 21/12: outra profissão segue o quiz, capa do Vitor, sem "travar", resultado enxuto
   nome: "Desafio do Plantonista",
@@ -90,8 +90,8 @@ window.QUIZ = {
       texto: "Arraste a barrinha para dar a sua nota.",   // Matheus, 19/12
       botao: "Agora, o primeiro paciente" },
     { chave: "caso1", tipo: "caso", d: 0, ecg: "ecg/qz-c1-fa.svg", ecg_wh: [528, 342], ecg_alt: "Eletro do paciente 1: DII e V1", derivs: "DII · V1",
-      fc: "130", pa: "78x68",
-      paciente: "Homem, 70 anos, febre de 38,9 °C e tosse há 3 dias. PA 78x68. FC 130.",
+      fc: "130", pa: "78x54",
+      paciente: "Homem, 70 anos, febre de 38,9 °C e tosse há 3 dias. PA 78x54. FC 130.",
       fala: "A enfermeira chama: “FA no monitor e a pressão caindo. Já pego o cardioversor?”",
       titulo: "O que você responde?",
       opcoes: [

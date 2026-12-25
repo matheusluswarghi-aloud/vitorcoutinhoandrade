@@ -89,7 +89,6 @@
 /* títulos na letra condensada, com a faixa */
 .oferta-vsl h2{margin-top:52px;font:900 34px/1.02 var(--cond);text-transform:uppercase;letter-spacing:.002em;text-wrap:wrap;text-align:center}
 .oferta-vsl h2 mark{background:linear-gradient(var(--alarme),var(--alarme)) no-repeat 0 0/100% 100%;color:var(--chao);padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.oferta-vsl h3{margin-top:32px;font:900 22px/1.05 var(--cond);text-transform:uppercase;letter-spacing:.005em;color:var(--alarme)}
 /* cartão do ingresso */
 .oferta-vsl .ing{margin-top:16px;border:1px solid rgba(242,85,60,.5);border-radius:14px;background:linear-gradient(180deg,#221917,#181211);padding:22px 20px 20px;position:relative;
   box-shadow:0 0 0 4px rgba(242,85,60,.05),0 18px 50px rgba(0,0,0,.45)}
@@ -97,6 +96,8 @@
 .oferta-vsl .ing .l1 span{font:600 15px/1.2 var(--sans);color:var(--texto2)}
 .oferta-vsl .ing .l1 b{font:800 15px/1.2 var(--sans);color:var(--alarme)}
 .oferta-vsl .ing .titulo{font:900 26px/1 var(--cond);text-transform:uppercase}
+/* 25/12: a data e o horário, que só estavam no quadro do dia ao vivo (saiu), numa linha discreta logo abaixo do nome */
+.oferta-vsl .ing .quando{margin-top:10px;font:400 15px/1.4 var(--sans);color:var(--texto2)}
 .oferta-vsl .ing .picote{position:relative;height:1px;margin:16px -16px 16px;border-top:1px dashed var(--borda)}
 .oferta-vsl .ing .picote::before,.oferta-vsl .ing .picote::after{content:"";position:absolute;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--chao);border:1px solid rgba(242,85,60,.5)}
 .oferta-vsl .ing .picote::before{left:-12px;clip-path:inset(0 0 0 50%)}
@@ -127,18 +128,10 @@
 .oferta-vsl .lotes li.esgotado b{text-decoration:line-through}
 .oferta-vsl .lotes li.esgotado i{display:none}
 .oferta-vsl .acesso{margin-top:14px;text-align:center;font-size:14.5px;line-height:1.45;color:var(--texto2);text-wrap:balance}
-/* o dia ao vivo no quadro do "grande dia" das abertas (.vivo-b) */
-.oferta-vsl .vivo-b{margin-top:20px;border:1px solid var(--alarme);border-radius:14px;background:linear-gradient(180deg,rgba(242,85,60,.14),var(--chao2));padding:20px 18px}
-.oferta-vsl .vivo-b p{color:var(--texto2);text-wrap:pretty}
-/* listas com o check verde */
-.oferta-vsl .leva{list-style:none;margin:14px 0 0;display:grid;gap:9px}
-.oferta-vsl .leva li{position:relative;padding-left:28px;font-size:15.5px;line-height:1.45;color:var(--texto2);text-wrap:pretty}
-.oferta-vsl .leva li::before{content:"";position:absolute;left:2px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
-.oferta-vsl .leva + .bt{margin-top:32px}
 /* garantia no cartão com o selo de 7 dias (o base.css centraliza .garantia, a seção das outras páginas do itp27) */
 /* 25/12, Gerente (o texto ficava espremido ao lado do selo, 11 linhas curtas): no celular o selo vai ao lado do título e o
    parágrafo embaixo, na largura toda do cartão; no computador fica como estava (selo à esquerda, título e texto ao lado) */
-.oferta-vsl .garantia{margin-top:16px;text-align:left;display:grid;grid-template-columns:84px 1fr;grid-template-areas:"selo t" "txt txt";gap:14px;align-items:center;border:1px solid var(--linha);border-radius:12px;padding:18px;background:var(--chao2)}
+.oferta-vsl .garantia{margin-top:28px;text-align:left;display:grid;grid-template-columns:84px 1fr;grid-template-areas:"selo t" "txt txt";gap:14px;align-items:center;border:1px solid var(--linha);border-radius:12px;padding:18px;background:var(--chao2)}
 .oferta-vsl .garantia .selo{grid-area:selo;width:84px;height:84px;position:relative}
 .oferta-vsl .garantia .g-t{grid-area:t;margin-top:0}
 .oferta-vsl .garantia .g-txt{grid-area:txt;margin-top:0}
@@ -158,9 +151,10 @@
 .oferta-vsl .perg summary::after{content:"+";position:absolute;right:2px;top:18px;width:24px;height:24px;text-align:center;font:400 26px/24px var(--sans);color:var(--alarme);transition:transform .25s}
 .oferta-vsl .perg details[open] summary::after{transform:rotate(45deg)}
 .oferta-vsl .perg details p{padding:0 0 18px;color:var(--texto2)}
+/* 25/12: o segundo botão fecha a página, depois das perguntas */
+.oferta-vsl .perg + .bt{margin:32px 0 40px}   /* e não encosta na linha do rodapé */
 @media (min-width:760px){
   .oferta-vsl h2{font-size:52px}
-  .oferta-vsl .vivo-b{padding:26px 28px}
   .oferta-vsl .garantia{grid-template-areas:"selo t" "selo txt";align-items:start;align-content:start;row-gap:0}
   .oferta-vsl .garantia .g-t{margin-top:4px}
 }
@@ -196,6 +190,7 @@
     <div class="ing grande">
       <div class="l1"><span>Ingresso</span><b data-o="lote">1º lote</b></div>
       <p class="titulo">Imersão Taquiarritmias na Prática</p>
+      <p class="quando">Sábado, <span class="nw">30 de janeiro</span>, <span class="nw">das 9h às 13h</span>, <span class="nw">ao vivo e online</span></p>
       <div class="picote"></div>
       <!-- a barra do lote: frase e trilho quase cheio, sem número (Matheus, 25/12) -->
       <div class="vagas"><p>O <span data-o="lote">1º lote</span> <b>está acabando</b></p><div class="trilho"><i></i></div></div>
@@ -209,24 +204,9 @@
       </div>
     </div>
     <p class="acesso">O acesso da área de membros chega no seu <span class="nw">e-mail</span> e no seu WhatsApp.</p>
-    <h2>O que vem<br> <mark>com o ingresso.</mark></h2>
-    <div class="vivo-b"><p><b>O dia ao vivo comigo:</b> sábado, 30&nbsp;de&nbsp;janeiro, das 9h às&nbsp;13h (horário de Brasília), ao vivo e online. Caso atrás de caso, daqueles que fazem até médico experiente ter dúvida. Você manda a sua conduta antes de eu mostrar a minha. O link chega no seu <span class="nw">e-mail</span> e no grupo&nbsp;VIP.</p></div>
-    <h3>Assim que se inscrever</h3>
-    <ul class="leva">
-      <li>Aula de boas-vindas, em que eu te explico como vai ser a jornada</li>
-      <li>Aula bônus <b>Como se tornar a referência no plantão</b>: pra parar de precisar de alguém do lado pra confirmar o que tá fazendo</li>
-      <li>Desafio&nbsp;1: “Você está preparado para conduzir uma taquiarritmia?”</li>
-      <li>Grupo VIP, só pra quem está comprometido de verdade em participar</li>
-    </ul>
-    <h3>Na semana antes da Imersão,<br> uma aula por dia</h3>
-    <ul class="leva">
-      <li>Aula&nbsp;1 · <b>Como identificar as taquiarritmias no ECG</b>: o coração a 180 e você sabe o que é</li>
-      <li>Aula&nbsp;2 · <b>Quando e como realizar a cardioversão elétrica</b>: a carga, o sincronismo, o que fazer pro paciente não sentir o choque</li>
-      <li>Aula&nbsp;3 · <b>Como prescrever antiarrítmicos no plantão</b>: pra caneta não ficar parada em cima da prescrição</li>
-      <li>Desafio final, pra comparar com o primeiro e ver o quanto você ganhou de confiança</li>
-      <li>Preparação para a Imersão</li>
-    </ul>
-    <a class="bt ir" href="#oferta"><span>Garantir meu ingresso</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+    <!-- 25/12 (Matheus, com o print de "O que vem com o ingresso": "Pode tirar tudo isso aqui e pula direto pra garantia"):
+         saiu a seção inteira (o dia ao vivo e as duas listas, texto guardado na copy/05); a data e o horário foram para o
+         cartão, e o segundo botão fecha a página, depois das perguntas. -->
     <div class="garantia"><div class="selo" aria-hidden="true"><svg class="anel" viewBox="0 0 80 80"><text x="40" y="10.2" transform="rotate(0 40 40)">G</text><text x="40" y="10.2" transform="rotate(9 40 40)">A</text><text x="40" y="10.2" transform="rotate(18 40 40)">R</text><text x="40" y="10.2" transform="rotate(27 40 40)">A</text><text x="40" y="10.2" transform="rotate(36 40 40)">N</text><text x="40" y="10.2" transform="rotate(45 40 40)">T</text><text x="40" y="10.2" transform="rotate(54 40 40)">I</text><text x="40" y="10.2" transform="rotate(63 40 40)">A</text><text x="40" y="10.2" transform="rotate(81 40 40)">·</text><text x="40" y="10.2" transform="rotate(99 40 40)">7</text><text x="40" y="10.2" transform="rotate(117 40 40)">D</text><text x="40" y="10.2" transform="rotate(126 40 40)">I</text><text x="40" y="10.2" transform="rotate(135 40 40)">A</text><text x="40" y="10.2" transform="rotate(144 40 40)">S</text><text x="40" y="10.2" transform="rotate(162 40 40)">·</text><text x="40" y="10.2" transform="rotate(180 40 40)">G</text><text x="40" y="10.2" transform="rotate(189 40 40)">A</text><text x="40" y="10.2" transform="rotate(198 40 40)">R</text><text x="40" y="10.2" transform="rotate(207 40 40)">A</text><text x="40" y="10.2" transform="rotate(216 40 40)">N</text><text x="40" y="10.2" transform="rotate(225 40 40)">T</text><text x="40" y="10.2" transform="rotate(234 40 40)">I</text><text x="40" y="10.2" transform="rotate(243 40 40)">A</text><text x="40" y="10.2" transform="rotate(261 40 40)">·</text><text x="40" y="10.2" transform="rotate(279 40 40)">7</text><text x="40" y="10.2" transform="rotate(297 40 40)">D</text><text x="40" y="10.2" transform="rotate(306 40 40)">I</text><text x="40" y="10.2" transform="rotate(315 40 40)">A</text><text x="40" y="10.2" transform="rotate(324 40 40)">S</text><text x="40" y="10.2" transform="rotate(342 40 40)">·</text></svg><svg class="miolo" viewBox="0 0 80 80"><circle cx="40" cy="40" r="22" fill="#F2553C"/><text class="n" x="40" y="43" text-anchor="middle">7</text><text class="u" x="40" y="53" text-anchor="middle">dias</text></svg></div><p class="g-t"><b>7 dias de garantia</b></p><p class="g-txt">Você garante o ingresso, entra na área de membros, assiste os conteúdos que já estão liberados, entra no grupo&nbsp;VIP e sente como é. Se nesses 7 dias achar que não é pra você, é só pedir que eu devolvo todo o seu dinheiro. Não precisa nem esperar a data do evento.</p></div>
     <h2><mark>Perguntas</mark></h2>
     <div class="perg">
@@ -236,6 +216,7 @@
       <details><summary>Vai ficar gravado?</summary><p>A Imersão foi feita pra ser vivida ao vivo. Reserve o sábado.</p></details>
       <details><summary>Sou estudante, posso?</summary><p>Pode. É pra médico e pra estudante de medicina. Se você já dá plantão, ou se tá pra começar, é pra você.</p></details>
     </div>
+    <a class="bt ir" href="#oferta"><span>Garantir meu ingresso</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
   </div>
 </main>
 <footer class="rod-vsl">Instituto VC de Ensino Médico LTDA · <span style="white-space:nowrap">CNPJ 62.218.072/0001&#8209;67</span> · Ubá/MG</footer>

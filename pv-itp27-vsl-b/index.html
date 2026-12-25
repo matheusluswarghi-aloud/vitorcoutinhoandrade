@@ -10,8 +10,8 @@
 <meta name="theme-color" content="#120E0D">
 <link rel="preload" href="../itp27/fontes/Archivo-cond68.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../itp27/fontes/Schibsted-400-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../itp27/base.css?v=20261222f">
-<script src="../itp27/oferta.js?v=20261223a"></script>
+<link rel="stylesheet" href="../itp27/base.css?v=20261225a">
+<script src="../itp27/oferta.js?v=20261225a"></script>
 <!-- PIXEL: vem do itp27/oferta.js (`pixels`, os mesmos das outras páginas da Imersão). Não dispara com ?teste=1 nem fora do domínio. -->
 <link rel="dns-prefetch" href="https://scripts.converteai.net">
 <link rel="dns-prefetch" href="https://cdn.converteai.net">
@@ -23,12 +23,45 @@
 <link rel="dns-prefetch" href="https://images.converteai.net">
 <link rel="dns-prefetch" href="https://license.vturb.com">
 <style>
-.vsl-topo{padding:22px 0 0;text-align:center}
-.vsl-topo h1{font:800 23px/1.17 var(--sans);letter-spacing:-.022em;margin:0 auto;max-width:620px;text-wrap:balance}
-.vsl-topo .apoio{margin:10px auto 0;color:var(--texto2);font-size:15px;line-height:1.4;max-width:520px;text-wrap:balance}
-.video{margin:16px auto 0;width:min(420px,100%,calc((100svh - 262px) * 9 / 16))}
+/* 25/12 (Matheus, vendo no iPhone: "O vídeo tem que ficar preenchendo quase a tela toda no mobile. Deixe uma tarja lá em
+   cima com a logo da imersão e coloque a headline na mesma fonte da headline das páginas. E essa subheadline tá bem fraca."):
+   tarja com a logo, como a barra das páginas abertas, sem contador e sem data (esta página não mostra data nem preço antes da
+   hora); H1 no estilo do da V1 (Archivo condensada 900, maiúsculas, o fim na faixa vermelha); no celular o vídeo vai quase de
+   borda a borda (12 px de cada lado) e o "Ative o som" sai (o aviso já aparece dentro do player).
+   2ª rodada (25/12, Matheus: "Deixa a headline maior", com as quebras dele): H1 em 4 linhas no celular ("Descubra em qual /
+   taquiarritmia / a amiodarona pode / piorar o paciente") e 2 no computador; sub nova. A letra do H1 é a maior que cabe na
+   largura e deixa o botão "Toque para ativar o som" do aviso da VTurb (no meio do player) inteiro na primeira tela com o vídeo
+   de borda a borda; nas telas baixas ela para em 24 px e o vídeo encolhe o necessário. No computador o vídeo continua do
+   tamanho de antes. As contas estão no gerar.py, junto de H1_K e VSL_HC. */
+main.lado{--hc:136px;--h1:max(24px,min(calc((100vw - 28px) / 8.7),calc((100svh - 1.043 * (100vw - 24px) - var(--hc)) / 4)))}
+.vsl-tarja{display:flex;align-items:center;justify-content:center;height:48px;background:#120E0D;border-bottom:1px solid var(--linha)}
+.vsl-tarja img{width:158px;height:auto;-webkit-user-drag:none;user-select:none;pointer-events:none}
+.vsl-topo{padding:14px 0 0;text-align:center}
+.vsl-topo h1{font:900 var(--h1)/1 var(--cond);text-transform:uppercase;letter-spacing:.002em;margin:0 -10px}
+.vsl-topo h1 .p,.vsl-topo h1 .l{display:block;white-space:nowrap}
+.vsl-topo h1 mark{background:var(--alarme);color:var(--chao);padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.vsl-topo .apoio{margin:10px auto 0;color:var(--texto2);font-size:15px;line-height:1.4;max-width:520px}
+.video{margin:14px auto 0;width:min(420px,100%,calc((100svh - 262px) * 9 / 16))}
 .video vturb-smartplayer{display:block;width:100%;border-radius:4px;overflow:hidden}
 .som{text-align:center;font-size:13px;color:var(--texto3);margin-top:8px}
+@media (max-width:759px){
+  /* vídeo de borda a borda menos 12 px de cada lado; quando a letra do H1 já está no mínimo, ele encolhe para o botão caber */
+  .video{margin:14px -12px 0;width:auto;max-width:none}
+  .video vturb-smartplayer{width:min(100%,calc((100svh - var(--hc) - 4 * var(--h1)) * 0.959))!important;margin:0 auto!important}
+  .som{display:none}
+}
+@media (max-width:759px) and (max-height:620px){
+  main.lado{--hc:115px}
+  .vsl-tarja{height:42px}.vsl-tarja img{width:140px}
+  .vsl-topo{padding-top:10px}.vsl-topo .apoio{margin-top:7px;font-size:14px;line-height:1.35}.video{margin-top:10px}
+}
+@media (min-width:760px){
+  .vsl-tarja{height:60px}.vsl-tarja img{width:210px}
+  .vsl-topo{padding-top:20px}
+  .vsl-topo h1{font-size:52px;margin:0 auto}
+  .vsl-topo h1 .l{display:inline}   /* 2 linhas: "Descubra em qual taquiarritmia" / "a amiodarona pode piorar o paciente" */
+  .vsl-topo .apoio{font-size:17px;margin-top:10px;max-width:560px}
+}
 .oferta-vsl{max-width:520px;margin:26px auto 0;text-align:center}
 /* 22/12 (Gerente): a logo da Imersão (v4-linha, "da ondinha") no alto da oferta, que aparece com o botão no fim do vídeo.
    Nada acima do título, para o vídeo não descer. Arquivo único, o mesmo das páginas e do quiz */
@@ -62,11 +95,16 @@
 </style>
 </head>
 <body>
+<header class="vsl-tarja"><img src="../qz-itp27/img/logo-imersao.svg?v=20261225a" width="1547" height="357" alt="Imersão Taquiarritmias na Prática" draggable="false"></header>
 <main class="lado">
   <div class="vsl-topo">
-    <!-- 22/12: H1 e sub escolhidos pelo Matheus (copy/05) -->
-    <h1>Você sabe em qual taquiarritmia a amiodarona pode piorar o paciente?</h1>
-    <p class="apoio">Assista até o fim: eu leio com você três&nbsp;eletros do plantão, e ela está em um deles.</p>
+    <!-- 25/12, 2ª rodada: H1 e sub do Matheus, com as quebras dele (copy/05; na sub a Gerente acertou "ao vídeo").
+         Antes, no mesmo dia: "Descubra em qual taquiarritmia a amiodarona pode piorar o paciente" em 3 linhas e a sub "É um erro
+         que pode terminar em parada. Eu te mostro no eletro como reconhecer antes de prescrever." Antes (22/12): "Você sabe em
+         qual taquiarritmia a amiodarona pode piorar o paciente?" / "Assista até o fim: eu leio com você três eletros do plantão,
+         e ela está em um deles." -->
+    <h1><span class="p"><span class="l">Descubra em qual</span> <span class="l">taquiarritmia</span></span><span class="p"><span class="l">a amiodarona pode</span> <span class="l"><mark>piorar o paciente</mark></span></span></h1>
+    <p class="apoio">Assista ao vídeo abaixo para aprender<br> a reconhecer no eletro antes de&nbsp;prescrever</p>
   </div>
   <div class="video">
     <!-- Vídeo: "VSL B · Imersão Taquiarritmias · V1 (22-12)" (Lead B + corpo, V1 com banners, 13:54,03). Para trocar, troque o que está entre VTURB e /VTURB e, no gerar.py, o
@@ -77,7 +115,7 @@
     <p class="som">Ative o som</p>
   </div>
   <div class="oferta-vsl esconder" id="oferta">
-    <img class="logo-of" src="../qz-itp27/img/logo-imersao.svg?v=20261222f" width="1547" height="357" alt="Imersão Taquiarritmias na Prática" draggable="false">
+    <img class="logo-of" src="../qz-itp27/img/logo-imersao.svg?v=20261225a" width="1547" height="357" alt="Imersão Taquiarritmias na Prática" draggable="false">
     <a class="bt ir" href="#oferta"><span>Garantir meu <span style="white-space:nowrap">ingresso · <span data-o="lote">1º lote</span></span></span></a>
     <p class="pl"><b><span data-o="lote">1º lote</span>: R$ <span data-o="preco">97</span> à vista.</b> Não é parcela.<br><span data-o="proximo">No próximo, R$ 127.</span></p>
     <p class="acesso">O acesso da área de membros chega no seu e&#8209;mail e no seu WhatsApp.</p>

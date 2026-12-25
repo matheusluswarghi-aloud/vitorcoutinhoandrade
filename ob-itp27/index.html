@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR" data-pagina="ob-itp27">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Ingresso garantido · Imersão Taquiarritmias na Prática</title>
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#120E0D">
+<link rel="preload" href="../itp27/fontes/Archivo-cond68.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../itp27/fontes/Schibsted-400-800.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../itp27/oferta.js?v=20261223a"></script>
+<style>
+@font-face{font-family:"Archivo Cond";src:url(../itp27/fontes/Archivo-cond68.woff2) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(../itp27/fontes/Schibsted-400-800.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{
+  --chao:#120E0D;--chao2:#1B1513;--linha:#3A2D29;--borda:#4E3E39;
+  --texto:#F3ECE6;--texto2:#C3B6AE;--texto3:#988A82;
+  --alarme:#F2553C;--verde:#17884A;--verde2:#1FA35B;
+  --cond:"Archivo Cond","Arial Narrow",sans-serif;--sans:"Schibsted Grotesk",system-ui,sans-serif;
+  --faixa:132px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--chao)}
+body{min-height:100vh;color:var(--texto);font:400 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background:radial-gradient(110% 340px at 50% 0,rgba(176,38,24,.36),transparent 76%) no-repeat,var(--chao)}
+img,svg{display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+main{max-width:520px;margin:0 auto;padding:30px 20px calc(var(--faixa) + 28px + env(safe-area-inset-bottom))}
+
+.logo{width:208px;height:auto;margin:0 auto}
+h1{margin-top:26px;font:800 30px/1.12 var(--sans);letter-spacing:-.026em;text-align:center;text-wrap:balance}
+h1.reserva{min-height:calc(3 * 1.12em);display:flex;flex-direction:column;justify-content:center}
+h1.espera span{visibility:hidden}
+.sub{margin:12px auto 0;max-width:440px;font-size:17px;line-height:1.45;color:var(--texto2);text-align:center;text-wrap:balance}
+
+.n{flex:none;display:grid;place-items:center;width:44px;font:900 60px/1 var(--cond);color:var(--texto3)}
+.n > *{grid-area:1/1}
+.n svg{width:32px;height:32px;color:var(--verde2);visibility:hidden}
+.feito .n b{visibility:hidden}
+.feito .n svg{visibility:visible}
+
+.grupo{margin-top:26px;padding:20px 18px 22px;border:1px solid rgba(242,85,60,.55);border-radius:10px;
+  background:radial-gradient(130% 80% at 50% 0,rgba(242,85,60,.17),transparent 72%),var(--chao2);transition:border-color .2s}
+.grupo .cab{display:flex;align-items:center;gap:12px}
+.grupo .n{width:40px;height:58px;color:var(--alarme)}
+.grupo h2{font:800 clamp(21px,6.2vw,25px)/1.15 var(--sans);letter-spacing:-.022em;text-wrap:balance}
+.grupo p{margin-top:12px;font-size:17px;line-height:1.45;color:var(--texto2);text-wrap:balance}
+.bt{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;margin-top:18px;padding:14px 18px;
+  border:2px solid var(--verde);border-radius:6px;background:var(--verde);color:#fff;text-decoration:none;text-align:center;
+  font:800 20px/1.15 var(--sans);letter-spacing:-.012em;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);transition:background .15s,border-color .15s,color .15s}
+.bt svg{flex:none;width:24px;height:24px}
+.bt:hover{background:var(--verde2);border-color:var(--verde2)}
+.bt:focus-visible,.bt2:focus-visible,.duvida a:focus-visible{outline:2px solid var(--texto);outline-offset:3px}
+
+.grupo.feito{border-color:var(--linha);background:var(--chao2)}
+.grupo.feito .bt{background:transparent;color:var(--verde2);box-shadow:none}
+.grupo.feito .bt:hover{background:rgba(31,163,91,.1)}
+
+.passos{margin-top:30px;list-style:none;border-top:1px solid var(--linha)}
+.passo{display:grid;grid-template-columns:44px 1fr;column-gap:14px;padding:18px 0 20px;border-bottom:1px solid var(--linha)}
+.passo .n{height:46px;font-size:46px;align-self:start}
+.passo h2{font:800 20px/1.2 var(--sans);letter-spacing:-.016em;padding-top:4px}
+.passo p{margin-top:6px;font-size:16px;line-height:1.45;color:var(--texto2);text-wrap:balance}
+.bt2{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:14px;padding:11px 16px;
+  border:2px solid var(--verde);border-radius:6px;background:transparent;color:var(--verde2);text-decoration:none;text-align:center;
+  font:800 17px/1.15 var(--sans);letter-spacing:-.01em;transition:background .15s,color .15s}
+.bt2:hover{background:rgba(31,163,91,.1)}
+.passo.agora .n{color:var(--alarme)}
+.passo.agora .bt2{background:var(--verde);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.passo.agora .bt2:hover{background:var(--verde2);border-color:var(--verde2)}
+
+footer{margin-top:34px;text-align:center}
+.quando{font:700 17px/1.35 var(--sans)}
+.duvida{margin-top:12px;font-size:16px;color:var(--texto2)}
+.duvida a{font-weight:700;color:var(--texto);text-decoration:underline;text-decoration-color:var(--borda);text-underline-offset:3px}
+.cnpj{margin-top:22px;font-size:13px;line-height:1.5;color:var(--texto3)}
+.nw{white-space:nowrap}
+
+.faixa{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:14px 16px calc(14px + env(safe-area-inset-bottom));
+  background:#1B1513;border-top:1px solid var(--borda);box-shadow:0 -14px 30px rgba(0,0,0,.45);
+  transform:translateY(calc(100% + 20px));transition:transform .3s ease;visibility:hidden}
+.faixa.on{transform:none;visibility:visible}
+.faixa .dentro{max-width:520px;margin:0 auto}
+.faixa p{font-size:15px;line-height:1.38;color:var(--texto2);text-align:center;text-wrap:balance}
+.faixa p b{color:var(--texto)}
+.faixa .bt{min-height:50px;margin-top:10px;padding:10px 16px;font-size:18px}
+.faixa .bt svg{width:21px;height:21px}
+@media (prefers-reduced-motion:reduce){.faixa,.grupo{transition:none}}
+
+@media (min-width:640px){
+  main{padding-top:56px}
+  .logo{width:240px}
+  h1{margin-top:32px;font-size:40px}
+  .sub{font-size:18px}
+  .grupo{margin-top:32px;padding:26px 28px 28px}
+  .grupo h2{font-size:28px}
+  .faixa .dentro{display:flex;align-items:center;gap:20px}
+  .faixa p{flex:1;text-align:left}
+  .faixa .bt{width:auto;flex:none;margin-top:0;padding:10px 22px}
+}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="../qz-itp27/img/logo-imersao.svg?v=20261222g" width="1547" height="357" alt="Imersão Taquiarritmias na Prática" draggable="false">
+
+  <h1 id="titulo"><span>O&nbsp;seu&nbsp;ingresso está&nbsp;garantido.</span></h1>
+  <p class="sub">Falta um passo pra você não ficar de&nbsp;fora de&nbsp;nada: entrar no grupo&nbsp;VIP.</p>
+
+  <section class="grupo" id="grupo" aria-labelledby="g-t">
+    <div class="cab">
+      <span class="n" aria-hidden="true"><b>1</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <h2 id="g-t">Entre no grupo&nbsp;VIP</h2>
+    </div>
+    <p>É por lá que chegam o&nbsp;aviso&nbsp;de&nbsp;cada&nbsp;aula e&nbsp;o&nbsp;link do&nbsp;sábado ao&nbsp;vivo.</p>
+    <a class="bt" id="bt-grupo" data-origem="ob-itp27" href="https://grupo.vitorcoutinhoandrade.com/itp27?origem=ob-itp27"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.1 7.2c.4-.2.8-.1 1 .3l.9 2c.2.4.1.8-.2 1.1l-.6.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.6c.3-.3.7-.4 1.1-.2l2 .9c.4.2.5.6.3 1l-.5.9c-.4.7-1.2 1.1-2 .9-3-.7-5.4-3.1-6.1-6.1-.2-.8.2-1.6.9-2z" fill="currentColor"/></svg>Entrar no grupo VIP</a>
+  </section>
+
+  <ol class="passos">
+    <li class="passo" data-passo="area">
+      <span class="n" aria-hidden="true"><b>2</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div>
+        <h2>Abra a área de membros</h2>
+        <p>A aula de boas&#8209;vindas e&nbsp;a&nbsp;aula&nbsp;bônus “Como&nbsp;se&nbsp;tornar a&nbsp;referência no&nbsp;plantão” já&nbsp;estão liberadas. O&nbsp;acesso&nbsp;chegou no seu e&#8209;mail.</p>
+        <a class="bt2" href="https://hotmart.com/PT_BR/club/vitor-coutinho/products/9380249" target="_blank" rel="noopener">Abrir a área de membros</a>
+      </div>
+    </li>
+    <li class="passo" data-passo="ficha">
+      <span class="n" aria-hidden="true"><b>3</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div>
+        <h2>Preencha a ficha de matrícula</h2>
+        <p>Ela me&nbsp;ajuda a&nbsp;preparar o&nbsp;sábado pra&nbsp;quem vai estar&nbsp;lá.</p>
+        <a class="bt2" data-c="1" href="../ficha-itp27/" target="_blank" rel="noopener">Preencher a ficha</a>
+      </div>
+    </li>
+    <li class="passo" data-passo="desafio">
+      <span class="n" aria-hidden="true"><b>4</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div>
+        <h2>Faça o Desafio 1</h2>
+        <p>15 questões sobre o&nbsp;paciente taquicárdico. Uma tentativa&nbsp;só, e&nbsp;o&nbsp;resultado sai na&nbsp;hora.</p>
+        <a class="bt2" data-c="1" href="../desafio1-itp27/" target="_blank" rel="noopener">Fazer o Desafio 1</a>
+      </div>
+    </li>
+  </ol>
+
+  <footer>
+    <p class="quando">Sábado, 30/01 · 9h · ao vivo e online</p>
+    <p class="duvida">Ficou alguma dúvida? <a href="https://wa.me/5514988099094?text=Oi!%20Comprei%20o%20ingresso%20da%20Imers%C3%A3o%20Taquiarritmias%20na%20Pr%C3%A1tica%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener">Fale com a equipe</a></p>
+    <p class="cnpj">Instituto VC de Ensino Médico LTDA · <span class="nw">CNPJ 62.218.072/0001&#8209;67</span> · Ubá/MG</p>
+  </footer>
+</main>
+
+<div class="faixa" id="faixa" role="region" aria-label="Grupo VIP">
+  <div class="dentro">
+    <p><b>Você ainda não entrou no grupo&nbsp;VIP.</b> É lá que chega o&nbsp;link do&nbsp;sábado.</p>
+    <a class="bt" data-origem="ob-itp27-faixa" href="https://grupo.vitorcoutinhoandrade.com/itp27?origem=ob-itp27-faixa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.1 7.2c.4-.2.8-.1 1 .3l.9 2c.2.4.1.8-.2 1.1l-.6.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.6c.3-.3.7-.4 1.1-.2l2 .9c.4.2.5.6.3 1l-.5.9c-.4.7-1.2 1.1-2 .9-3-.7-5.4-3.1-6.1-6.1-.2-.8.2-1.6.9-2z" fill="currentColor"/></svg>Entrar agora</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  var SUPA = "https://hzpekxhdosiyovimgwfe.supabase.co", ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh6cGVreGhkb3NpeW92aW1nd2ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMDgwMzEsImV4cCI6MjEwNTg4NDAzMX0.G0Hmx_MzX3CF_PuqEQd5g9hlwWATrd3Z8s18i-iF0n8";
+  var q = new URLSearchParams(location.search);
+  var teste = q.get("teste") === "1";
+  var CHAVE = "itp27_ob" + (teste ? ":t" : "");
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  if (q.get("zerar") === "1") {
+    try { localStorage.removeItem(CHAVE); } catch (e) {}
+    q.delete("zerar");
+    try { history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); } catch (e) {}
+  }
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(CHAVE) || "{}") || {}; } catch (e) { st = {}; }
+  var guardar = function () { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch (e) {} };
+
+  var c = (q.get("c") || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 40);
+  $$("a[data-c]").forEach(function (a) {
+    var u = new URL(a.getAttribute("href"), location.href);
+    if (c) u.searchParams.set("c", c);
+    if (teste) u.searchParams.set("teste", "1");
+    a.href = u.toString();
+  });
+
+  $$("a[data-origem]").forEach(function (a) {
+    var u = new URL(a.getAttribute("href"));
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+      var v = q.get(k); if (v) u.searchParams.set(k, v.slice(0, 200));
+    });
+    a.href = u.toString();
+  });
+
+  var titulo = $("#titulo"), span = titulo.firstChild;
+  if (c) {
+    titulo.classList.add("reserva", "espera");
+    var feito = false;
+    var fim = function (nome) {
+      if (feito) return; feito = true;
+      if (nome) {
+        span.textContent = nome + ",";
+        span.appendChild(document.createElement("br"));
+        span.appendChild(document.createTextNode("o\u00a0seu\u00a0ingresso está\u00a0garantido."));
+      }
+      titulo.classList.remove("espera");
+    };
+    setTimeout(function () { fim(null); }, 1500);
+    fetch(SUPA + "/rest/v1/rpc/itp27_aluno?c=" + encodeURIComponent(c) + "&apikey=" + ANON).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
+      var nome = j && j.ok && typeof j.nome === "string" ? j.nome.trim() : "";
+      fim(nome && nome.length <= 16 ? nome : null);
+    }).catch(function () { fim(null); });
+  }
+
+  var grupo = $("#grupo"), faixa = $("#faixa");
+  var passos = $$(".passo");
+  var pintar = function () {
+    grupo.classList.toggle("feito", !!st.grupo);
+    var agora = st.grupo ? passos.filter(function (p) { return !st[p.dataset.passo]; })[0] : null;
+    passos.forEach(function (p) {
+      p.classList.toggle("feito", !!st[p.dataset.passo]);
+      p.classList.toggle("agora", p === agora);
+    });
+    if (st.grupo) faixa.classList.remove("on");
+  };
+  var mostrar = function () { if (!st.grupo) faixa.classList.add("on"); };
+  pintar();
+
+  $$("a[data-origem]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      st.grupo = 1; guardar(); pintar();
+      if (typeof fbq === "function") fbq("trackCustom", "ClicouGrupoVIP", { origem: a.dataset.origem });
+    });
+  });
+  passos.forEach(function (p) {
+    p.querySelector("a").addEventListener("click", function () {
+      if (!st.grupo) mostrar();
+      st[p.dataset.passo] = 1; guardar(); pintar();
+    });
+  });
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (!e.isIntersecting && e.boundingClientRect.bottom < 0) mostrar(); });
+    }).observe(grupo);
+  }
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.addEventListener("mouseout", function (e) { if (!e.relatedTarget && e.clientY <= 0) mostrar(); });
+  }
+  window.addEventListener("pageshow", function () {
+    try { st = JSON.parse(localStorage.getItem(CHAVE) || "{}") || {}; } catch (e) {}
+    pintar();
+  });
+})();
+</script>
+</body>
+</html>

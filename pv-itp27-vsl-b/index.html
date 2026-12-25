@@ -37,7 +37,8 @@ main.lado{--hc:136px;--h1:max(24px,min(calc((100vw - 28px) / 8.7),calc((100svh -
 .vsl-tarja{display:flex;align-items:center;justify-content:center;height:48px;background:#120E0D;border-bottom:1px solid var(--linha)}
 .vsl-tarja img{width:158px;height:auto;-webkit-user-drag:none;user-select:none;pointer-events:none}
 .vsl-topo{padding:14px 0 0;text-align:center}
-.vsl-topo h1{font:900 var(--h1)/1 var(--cond);text-transform:uppercase;letter-spacing:.002em;margin:0 -10px}
+/* --h1 é a letra de referência das contas do vídeo; a do H1 é 87% dela, com mínimo de 22 px (4ª rodada) */
+.vsl-topo h1{font:900 max(22px,calc(var(--h1) * 0.87))/1 var(--cond);text-transform:uppercase;letter-spacing:.002em;margin:0 -10px}
 .vsl-topo h1 .p,.vsl-topo h1 .l{display:block;white-space:nowrap}
 .vsl-topo h1 mark{background:var(--alarme);color:var(--chao);padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .vsl-topo .apoio{margin:10px auto 0;color:var(--texto2);font-size:15px;line-height:1.4;max-width:520px}
@@ -58,7 +59,7 @@ main.lado{--hc:136px;--h1:max(24px,min(calc((100vw - 28px) / 8.7),calc((100svh -
 @media (min-width:760px){
   .vsl-tarja{height:60px}.vsl-tarja img{width:210px}
   .vsl-topo{padding-top:20px}
-  .vsl-topo h1{font-size:52px;margin:0 auto}
+  .vsl-topo h1{font-size:46px;margin:0 auto}
   .vsl-topo h1 .l{display:inline}   /* 2 linhas: "Descubra em qual taquiarritmia" / "a amiodarona pode piorar o paciente" */
   .vsl-topo .apoio{font-size:17px;margin-top:10px;max-width:560px}
 }

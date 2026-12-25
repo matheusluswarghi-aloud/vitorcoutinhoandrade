@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Matrícula · Imersão Taquiarritmias na Prática</title>
+<meta name="description" content="Complete a sua matrícula na Imersão Taquiarritmias na Prática, com o Dr. Vitor Coutinho.">
+<meta name="theme-color" content="#120E0D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Complete a sua matrícula na Imersão">
+<meta property="og:description" content="Falta pouco: complete o seu cadastro de inscrito.">
+<link rel="preload" href="/itp27/fontes/Schibsted-400-800.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url("/itp27/fontes/Schibsted-400-800.woff2") format("woff2");font-weight:400 800;font-display:swap}
+:root{
+  --fundo:#120E0D; --s1:#211917; --s2:#2A201D; --fio:#332824; --borda:#46372F;
+  --marfim:#F3ECE6; --cinza:#BFB2AA; --cinza2:#8E7F76;
+  --vermelho:#F2553C; --brasa:rgba(242,85,60,.18);
+  --verde:#17884A; --verde-h:#12723D; --erro:#F59C8B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--fundo)}
+html,body{max-width:100%;overflow-x:clip}
+body{background:var(--fundo);color:var(--marfim);font-family:"Schibsted Grotesk",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100svh}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--marfim);outline-offset:3px}
+h1,h2{text-wrap:balance}
+
+.app{max-width:560px;margin:0 auto;padding:0 16px calc(20px + env(safe-area-inset-bottom));min-height:100svh;display:flex;flex-direction:column;
+  background:radial-gradient(ellipse 90% 260px at 50% 0,var(--brasa),transparent 72%)}
+
+
+.topo{display:flex;align-items:center;gap:10px;height:64px}
+.volta{width:40px;height:40px;margin-left:-10px;display:none;place-items:center;border-radius:6px;color:var(--cinza)}
+.volta:hover{color:var(--marfim);background:var(--s1)}
+.volta svg{width:22px;height:22px}
+.em-curso .volta{display:grid}
+.marca{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px;letter-spacing:-.02em;line-height:1}
+.marca i{width:9px;height:9px;border-radius:50%;background:var(--vermelho);box-shadow:0 0 0 4px rgba(242,85,60,.18);flex:none}
+.topo-dir{margin-left:auto;font-size:13.5px;color:var(--cinza);font-variant-numeric:tabular-nums}
+
+
+.faixa{display:none}
+.faixa span{position:relative;display:block;flex:1;height:4px;border-radius:2px;background:var(--fio);overflow:hidden}
+.faixa i{position:absolute;inset:0 auto 0 0;width:0;background:var(--marfim);transition:width .45s cubic-bezier(.3,.7,.2,1)}
+
+.tela{flex:1;padding:34px 0 28px;display:flex;flex-direction:column}
+.tela.entra{animation:entra .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+
+.abre h1,.fim h1{font-weight:800;font-size:clamp(34px,9.6vw,48px);line-height:1.02;letter-spacing:-.045em}
+.abre h1 .n{color:var(--vermelho)}
+.abre,.fim{text-align:center}
+.abre .sub,.fim p{margin-top:16px;font-size:18px;line-height:1.45;color:var(--cinza);max-width:28em;text-wrap:pretty}
+.abre .sub,.fim p{margin-left:auto;margin-right:auto;text-wrap:balance}
+.fim p+p{margin-top:10px}
+.itens{list-style:none;margin-top:26px;border-top:1px solid var(--fio)}
+.itens li{display:flex;gap:12px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--fio);font-size:16px;color:var(--marfim)}
+.itens li b{flex:none;width:22px;font-weight:800;color:var(--vermelho);font-variant-numeric:tabular-nums}
+.assina{margin-top:22px;font-size:14.5px;color:var(--cinza)}
+.assina b{color:var(--marfim);font-weight:700}
+
+.acoes{margin-top:auto;padding-top:26px;display:flex;flex-direction:column;gap:12px}
+.acoes.junto{margin-top:0;padding-top:26px}
+
+.bt{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:0 24px;border-radius:6px;background:var(--verde);color:#fff;
+  font-weight:800;font-size:18px;letter-spacing:-.01em;text-decoration:none;box-shadow:0 16px 36px -18px rgba(23,136,74,.8);transition:background .15s,opacity .15s}
+.bt:hover{background:var(--verde-h)}
+.bt[disabled]{opacity:.35;cursor:default;background:var(--verde);box-shadow:none}
+.bt svg{width:18px;height:18px;flex:none}
+.bt.vazado{background:transparent;color:var(--marfim);border:1px solid var(--borda);box-shadow:none;font-weight:700}
+.bt.vazado:hover{background:var(--s1)}
+.bt.carrega{pointer-events:none;opacity:.7}
+.link{align-self:center;padding:8px 12px;font-size:15px;color:var(--cinza);text-decoration:underline;text-underline-offset:3px}
+.link:hover{color:var(--marfim)}
+
+
+.lugar{display:flex;align-items:baseline;gap:9px;font-size:13.5px;color:var(--cinza)}
+.lugar b{font-weight:700;color:var(--marfim)}
+.lugar b::after{content:"·";margin-left:9px;color:var(--cinza2);font-weight:400}
+.lugar.so b::after{content:none}
+.q h2{margin-top:14px;font-weight:800;font-size:clamp(26px,7.2vw,32px);line-height:1.12;letter-spacing:-.035em}
+.ajuda{margin-top:10px;font-size:16px;color:var(--cinza)}
+.ops{margin-top:24px;display:flex;flex-direction:column;gap:8px}
+.op{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:13px 16px;text-align:left;background:var(--s1);
+  border:1px solid var(--fio);border-radius:6px;font-size:16.5px;line-height:1.35;letter-spacing:-.01em;transition:border-color .15s,background .15s}
+.op:hover{border-color:var(--borda)}
+.op.sim{border-color:var(--marfim);background:var(--s2)}
+.op .t{flex:1}
+.op .cx{flex:none;width:22px;height:22px;border:1.5px solid var(--borda);border-radius:4px;display:grid;place-items:center}
+.op .cx svg{width:14px;height:14px;opacity:0}
+.op.sim .cx{background:var(--marfim);border-color:var(--marfim);color:var(--fundo)}
+.op.sim .cx svg{opacity:1}
+.op[aria-disabled="true"]{opacity:.4}
+.ops.radio .op::after{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--borda)}
+.ops.radio .op.sim::after{border:6px solid var(--marfim)}
+
+.ufs{margin-top:24px;display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.ufs .op{justify-content:center;min-height:50px;padding:0;font-weight:700;font-size:15.5px}
+.ufs .op:last-child{grid-column:span 3}
+
+.campo{margin-top:20px;display:block}
+.campo>span{display:block;font-size:14.5px;font-weight:600;color:var(--cinza);margin-bottom:7px}
+.campo small{display:block;margin-top:7px;font-size:13.5px;color:var(--cinza2)}
+.in{display:block;width:100%;background:var(--s1);border:1px solid var(--borda);border-radius:6px;padding:15px 16px;font-size:17px;line-height:1.4;outline:0;transition:border-color .15s}
+.campo>label{display:block;font-size:14.5px;font-weight:600;color:var(--cinza);margin-bottom:7px}
+.tel{position:relative;display:grid;grid-template-columns:auto 1fr;gap:8px}
+.ddi{display:flex;align-items:center;gap:7px;padding:0 12px;background:var(--s1);border:1px solid var(--borda);border-radius:6px;font-size:16px;font-weight:600}
+.ddi img,.paises li img{width:22px;height:16px;border-radius:2px;object-fit:cover}
+.ddi i{font-style:normal;font-size:12px;color:var(--cinza2)}
+.paises{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:5;background:var(--s2);border:1px solid var(--borda);border-radius:8px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.paises ul{list-style:none;max-height:240px;overflow:auto;margin-top:8px}
+.paises li{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:11px 8px;border-radius:4px;font-size:15.5px;cursor:pointer}
+.paises li:hover{background:var(--fio)}
+.paises li b{color:var(--cinza);font-weight:600}
+.in::placeholder{color:var(--cinza2)}
+.in:focus{border-color:var(--cinza)}
+textarea.in{min-height:140px;resize:vertical}
+select.sel{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BFB2AA' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:18px}
+select.sel option{background:#211917;color:#F3ECE6}
+.q .campo:first-of-type{margin-top:24px}
+.outro{margin-top:4px}
+.erro{margin-top:14px;font-size:15px;color:var(--erro)}
+.aviso{margin-top:12px;font-size:14.5px;color:var(--cinza)}
+.priv{margin-top:6px;font-size:13px;line-height:1.45;color:var(--cinza2);text-align:center}
+
+.rod{padding:20px 0 4px;font-size:12.5px;line-height:1.5;color:var(--cinza2);text-align:center}
+
+.oculto{display:none!important}
+@media (min-width:700px){
+  .app{padding:0 24px 24px}
+  .topo{height:80px}
+  .tela{padding-top:44px}
+  .acoes .bt{width:auto;align-self:flex-start;min-width:300px}
+  .acoes .link{align-self:flex-start;padding-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topo">
+    <button class="volta" id="volta" type="button" aria-label="Voltar para a pergunta anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <span class="marca"><i></i>Imersão Taquiarritmias</span>
+    <span class="topo-dir" id="conta">matrícula</span>
+  </header>
+  <div class="faixa" id="faixa" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+
+  <main class="tela" id="tela" aria-live="polite"></main>
+
+  <footer class="rod"><p>© <span id="ano">2026</span> Dr. Vitor Coutinho Andrade · Imersão Taquiarritmias na Prática</p></footer>
+</div>
+<script src="/ficha-itp27/paises.js?v=1"></script>
+<script src="/ficha-itp27/perguntas.js?v=4"></script>
+<script src="/ficha-itp27/app.js?v=5"></script>
+</body>
+</html>

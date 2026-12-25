@@ -222,8 +222,8 @@ window.QUIZ = {
         { b: "aula2", qd: "Ter, 26/01", nome: "Aula 2 · Quando e como realizar a cardioversão elétrica", um: "Quando o choque vem antes da droga.", d: [1, 3] },
         { b: "aula3", qd: "Qua, 27/01", nome: "Aula 3 · Como prescrever antiarrítmicos no plantão", um: "Qual droga, como prescrever e quando ela não pode.", d: [3] }
       ] },
-      { n: 3, quando: "Quinta · Desafio 2", itens: [
-        { b: "desafio2", qd: "Qui, 28/01", nome: "Desafio 2", um: "Compare com o Desafio\u00a01 e veja o quanto você evoluiu." }
+      { n: 3, quando: "Quinta · Desafio final", itens: [
+        { b: "desafio2", qd: "Qui, 28/01", nome: "Desafio final", um: "Compare com o Desafio\u00a01 e veja o quanto você evoluiu." }
       ] },
       { n: 4, quando: "Sábado, 30/01 · o\u00a0grande\u00a0dia", vivo: true, itens: [
         { b: "aovivo", qd: "Sáb, 30/01 · 9h às 13h", nome: "Imersão Taquiarritmias na Prática", um: "O sábado em que você domina as taquiarritmias e vira o\u00a0médico que o plantão chama." }
@@ -261,7 +261,7 @@ window.QUIZ = {
     "O grande dia: a Imersão ao vivo comigo",
     "Aula de boas-vindas e a aula bônus <b>Como se tornar a referência no plantão</b>",
     "Desafio&nbsp;1 e o grupo VIP",
-    "3 aulas na semana do evento, o Desafio&nbsp;2 e a preparação"
+    "3 aulas na semana do evento, o Desafio&nbsp;final e a preparação"
   ],
   preco_apoio: "Menos do que duas horas de plantão.",
   preco_sobe: "Conforme os ingressos vão saindo, o lote vira e o preço sobe.",

@@ -25,6 +25,9 @@
   u.searchParams.set("src", pagina);
   const mc = (q.get("utm_content") || "").toLowerCase();
   u.searchParams.set("sck", q.get("sck") ? q.get("sck").slice(0, 200) : pagina + "_" + (/^[a-z0-9_-]{1,60}$/.test(mc) ? mc : "pagina"));
+  // 25/12 (Gerente): o fbclid vai inteiro para o checkout, sem corte (cortado, o pixel da Hotmart não liga a compra ao clique).
+  // Sem fbclid na URL, o link fica igual ao de antes.
+  const fb = q.get("fbclid"); if (fb) u.searchParams.set("fbclid", fb);
   O.link = (extra) => { const v = new URL(u); if (extra) Object.entries(extra).forEach(([k, x]) => x && v.searchParams.set(k, x)); return v.toString(); };
   document.querySelectorAll("a.ir").forEach(a => { a.href = O.link(); });
   O.provisorio = provisorio;

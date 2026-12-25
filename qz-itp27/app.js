@@ -17,7 +17,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const $ = s => app.querySelector(s);
   const SETA = '<svg class="seta" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
-  const V = "20261222l";
+  const V = "20261225a";
   // a faixa vermelha da página aberta, com as mesmas frases (Matheus, 17/12)
   const FAIXA = ["Do eletro à cardioversão", "Imersão ao vivo", "Caso atrás de caso", "Domine a conduta", "Sábado, 30/01 · 9h"].map(x => `<span>${x}</span>`).join("");
 
@@ -31,6 +31,8 @@
   URLCK.searchParams.set("src", PAGINA);
   const mc = (aqui.get("utm_content") || "").toLowerCase();
   URLCK.searchParams.set("sck", aqui.get("sck") ? aqui.get("sck").slice(0, 200) : PAGINA + "_" + (/^[a-z0-9_-]{1,60}$/.test(mc) ? mc : "pagina"));
+  // 25/12 (Gerente): o fbclid vai inteiro para o checkout, sem corte, como nas páginas (itp27/paginas.js). Sem fbclid, link igual.
+  const FBCLID = aqui.get("fbclid"); if (FBCLID) URLCK.searchParams.set("fbclid", FBCLID);
   const linkCheckout = extra => { const v = new URL(URLCK); if (extra) Object.entries(extra).forEach(([k, x]) => x && v.searchParams.set(k, x)); return v.toString(); };
   const track = (ev, extra) => { if (typeof fbq === "function") fbq("track", ev, Object.assign({ content_name: O.produto.nome, value: L.preco, currency: "BRL" }, extra || {})); };
   let tAviso;
@@ -63,7 +65,8 @@
   guardar();
   const origem = (() => {
     const o = { pagina: PAGINA, referrer: document.referrer.slice(0, 300), capa: st.capa };
-    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "src", "sck"].forEach(k => { if (aqui.get(k)) o[k] = aqui.get(k).slice(0, 300); });
+    // o fbclid vai até 500, o mesmo limite que o banco aplica (itp27_quiz_salvar corta cada campo da origem em 500)
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "src", "sck"].forEach(k => { if (aqui.get(k)) o[k] = aqui.get(k).slice(0, k === "fbclid" ? 500 : 300); });
     return o;
   })();
 

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Imersão Taquiarritmias na Prática · Dr. Vitor Coutinho</title>
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#120E0D">
+<style>html,body{margin:0;min-height:100%;background:#120E0D}</style>
+<script>
+/* Entrada das campanhas do ingresso da Imersão (25/12/2026). Sorteia a versão da página aberta e repassa a URL inteira
+   (utm_*, fbclid, sck, src e o que mais vier, com o #). Mesmo jeito da /pv-itp27-vsl/: script na cabeça, sem nada para
+   carregar, fundo da cor da página, location.replace (a entrada não fica no histórico).
+   HOJE: 100% na V1. Para ligar o teste, mude só os PESOS (em %, ex.: { v1: 34, v2: 33, v3: 33 }) e suba a RODADA em 1:
+   quem já entrou é sorteado de novo. A versão sorteada fica guardada no aparelho (localStorage + cookie, 120 dias). */
+(function () {
+  var PESOS = { v1: 100, v2: 0, v3: 0 };
+  var RODADA = 1;
+  var DESTINO = { v1: "/pv-itp27-aberta/", v2: "/pv-itp27-aberta-v2/", v3: "/pv-itp27-aberta-v3/" };
+  var K = "itp27_pv", v = null, guardado = null, k;
+  try { guardado = localStorage.getItem(K); } catch (e) {}
+  if (!guardado) { var m = document.cookie.match(/(?:^|; )itp27_pv=([^;]+)/); guardado = m ? decodeURIComponent(m[1]) : null; }
+  if (guardado) { var g = guardado.split(":"); if (g[0] === "r" + RODADA && PESOS[g[1]] > 0) v = g[1]; }
+  if (!v) {
+    var total = 0; for (k in PESOS) total += Math.max(0, PESOS[k]);
+    var s = Math.random() * total;
+    for (k in PESOS) { if (!(PESOS[k] > 0)) continue; v = k; if ((s -= PESOS[k]) < 0) break; }
+  }
+  if (!DESTINO[v]) v = "v1";
+  var val = "r" + RODADA + ":" + v;
+  try { localStorage.setItem(K, val); } catch (e) {}
+  document.cookie = K + "=" + encodeURIComponent(val) + "; max-age=10368000; path=/; SameSite=Lax";
+  location.replace(DESTINO[v] + location.search + location.hash);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/pv-itp27-aberta/"></noscript>
+</head>
+<body></body>
+</html>

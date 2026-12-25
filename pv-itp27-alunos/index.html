@@ -785,7 +785,9 @@ h2{font-size:calc(34*var(--u));line-height:1.02}
 .ing.mini .titulo .r{color:var(--alarme)}
 .ing.mini .mon{height:calc(30*var(--u));max-width:none;margin:calc(8*var(--u)) 0 0}
 /* V2 (22/12): a cena no topo, o nome pequeno sobre ela e o texto à esquerda, saindo do escuro da foto */
-.d2 .cena{position:relative;height:clamp(calc(300*var(--u)),50svh,calc(420*var(--u)));margin:0 calc(var(--lado)*-1);overflow:hidden}
+/* 25/12: a altura da cena no celular vai pela largura, não pela altura da janela (50svh): no Chrome do iPhone a altura da janela
+   muda quando as barras recolhem, e a cena mudava junto e empurrava a página. 84vw = os ~330 px que o Safari dava num iPhone 15 */
+.d2 .cena{position:relative;height:clamp(calc(300*var(--u)),84vw,calc(420*var(--u)));margin:0 calc(var(--lado)*-1);overflow:hidden}
 .d2 .cena>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
 .d2 .cena::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,14,13,.6) 0%,rgba(18,14,13,0) 26%,rgba(18,14,13,.2) 55%,var(--chao) 97%)}
 .d2 .cena .logo-ev.mini{position:absolute;z-index:2;left:var(--lado);top:calc(18*var(--u));margin:0;text-align:left}

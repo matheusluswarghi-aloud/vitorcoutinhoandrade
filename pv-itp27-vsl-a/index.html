@@ -66,35 +66,105 @@
   .vsl-topo h1 .l{display:inline}   /* 2 linhas: "Descubra em qual taquiarritmia" / "a amiodarona pode piorar o paciente" */
   .vsl-topo .apoio{font-size:17px;margin-top:10px;max-width:560px}
 }
-.oferta-vsl{max-width:520px;margin:26px auto 0;text-align:center}
-/* 22/12 (Gerente): a logo da Imersão (v4-linha, "da ondinha") no alto da oferta, que aparece com o botão no fim do vídeo.
-   Nada acima do título, para o vídeo não descer. Arquivo único, o mesmo das páginas e do quiz */
-.oferta-vsl .logo-of{display:block;width:min(280px,74vw);height:auto;margin:6px auto 24px;-webkit-user-drag:none;user-select:none;pointer-events:none}
-/* 22/12, Matheus: "deixar a logo menor no mobile": no celular, mais ou menos a metade (TAQUIARRITMIAS ainda se lê) */
-@media (max-width:759px){.oferta-vsl .logo-of{width:150px;margin-bottom:18px}}
-/* 22/12: o botão da oferta numa linha só até 360 px (antes quebrava em "· 1º / lote") */
-@media (max-width:370px){.oferta-vsl .bt{font-size:16px;padding-left:14px;padding-right:14px}}
+/* 25/12 · a oferta (o que abre depois do delay) no acabamento das páginas de vendas. Matheus, com dois prints da pv-itp27-aberta
+   (o botão verde com a seta; o R$ 97 com o rabisco e os 3 lotes): "A página aberta da VSL tá feia. Deixe o botão igual das
+   páginas de vendas. Primeiro o botão e depois desse jeito assim. E com aquela barra de primeiro lote acabando". A barra, decidida
+   por ele: "É só colocar uma barra acabando e uma frase de o primeiro lote está acabando, mas sem falar nenhum número" (sem
+   quantidade e sem o JS de número real; o nome do lote vem do oferta.js, pelo paginas.js).
+   Botão, cartão do ingresso, lotes, listas, garantia e perguntas usam as regras da página aberta (v3.tpl.html), como elas ficam
+   no celular (lá o gerar-v3.py troca cada px por --u, que no celular vale 1px; aqui fica em px, sem conta de altura de janela),
+   presas ao .oferta-vsl e com as cores da aberta onde o base.css difere. Sem animação de entrada: o bloco aparece pronto quando
+   o delay libera e no ?teste=1. */
+.oferta-vsl{--chao2:#1B1513;--linha:#3A2D29;--borda:#4E3E39;max-width:520px;margin:20px auto 0;font-size:16px;line-height:1.6}
 .oferta-vsl.esconder{display:none}
-.oferta-vsl .pl{margin-top:12px;font-size:16px;color:var(--texto2)}
-.oferta-vsl .acesso{margin-top:8px;font-size:15px;color:var(--texto2)}
-.oferta-vsl h2{margin-top:34px}
-.oferta-vsl .dia-vivo{margin-top:14px;color:var(--texto2);font-size:16px;text-wrap:pretty}
-.oferta-vsl h3{margin-top:24px;font:900 22px/1 var(--cond);color:var(--alarme);letter-spacing:.005em}
-.oferta-vsl .leva{list-style:none;margin:10px 0 0;text-align:left;border-top:1px solid var(--linha)}
-.oferta-vsl .leva li{padding:9px 0 9px 22px;border-bottom:1px solid var(--linha);position:relative;font-size:16px;color:var(--texto2)}
-.oferta-vsl .leva li b{color:var(--texto)}
-.oferta-vsl .leva li::before{content:"";position:absolute;left:2px;top:20px;width:10px;height:2px;background:var(--alarme)}
-.oferta-vsl .lotes-l{margin:26px 0 18px}
-.oferta-vsl .gar{margin-top:30px;padding-top:24px;border-top:1px solid var(--linha)}
-.oferta-vsl .gar h3{margin-top:0}
-.oferta-vsl .gar p{margin-top:10px;font-size:15px;color:var(--texto2);text-wrap:pretty}
-.oferta-vsl .perguntas{text-align:left;margin-top:30px}
-.oferta-vsl .perguntas h3{text-align:center;margin-bottom:10px}
-.oferta-vsl summary{list-style:none;cursor:pointer;padding:16px 30px 16px 0;font:700 16px/1.35 var(--sans);position:relative;border-top:1px solid var(--linha)}
-.oferta-vsl summary::-webkit-details-marker{display:none}
-.oferta-vsl summary::after{content:"+";position:absolute;right:2px;top:12px;font:600 24px/1 var(--sans);color:var(--alarme)}
-.oferta-vsl details[open] summary::after{content:"–"}
-.oferta-vsl details p{padding:0 0 16px;color:var(--texto2);font-size:15px}
+.oferta-vsl b{font-weight:700;color:var(--texto)}
+.oferta-vsl svg{max-width:none}
+/* botão (o do base.css tem 440 px de largura máxima, outra letra e outro raio) */
+.oferta-vsl .bt{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:none;min-height:56px;padding:14px 18px;border-radius:8px;background:var(--verde);color:#fff;
+  font:800 17px/1.15 var(--sans);letter-spacing:normal;text-decoration:none;text-align:center;box-shadow:0 8px 24px rgba(23,136,74,.28),inset 0 -2px 0 rgba(0,0,0,.18);transition:background .15s;position:relative;overflow:hidden;isolation:isolate}
+.oferta-vsl .bt:hover{background:var(--verde2)}
+.oferta-vsl .bt svg{width:18px;height:18px;flex:none}
+.oferta-vsl .bt::after{content:"";position:absolute;top:-2px;bottom:-2px;left:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-140%) skewX(-20deg);animation:reluz 4.2s ease-in-out infinite;z-index:-1;pointer-events:none}
+@keyframes reluz{0%,62%{transform:translateX(-140%) skewX(-20deg)}100%{transform:translateX(300%) skewX(-20deg)}}
+/* títulos na letra condensada, com a faixa */
+.oferta-vsl h2{margin-top:52px;font:900 34px/1.02 var(--cond);text-transform:uppercase;letter-spacing:.002em;text-wrap:wrap;text-align:center}
+.oferta-vsl h2 mark{background:linear-gradient(var(--alarme),var(--alarme)) no-repeat 0 0/100% 100%;color:var(--chao);padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.oferta-vsl h3{margin-top:32px;font:900 22px/1.05 var(--cond);text-transform:uppercase;letter-spacing:.005em;color:var(--alarme)}
+/* cartão do ingresso */
+.oferta-vsl .ing{margin-top:16px;border:1px solid rgba(242,85,60,.5);border-radius:14px;background:linear-gradient(180deg,#221917,#181211);padding:22px 20px 20px;position:relative;
+  box-shadow:0 0 0 4px rgba(242,85,60,.05),0 18px 50px rgba(0,0,0,.45)}
+.oferta-vsl .ing .l1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.oferta-vsl .ing .l1 span{font:600 15px/1.2 var(--sans);color:var(--texto2)}
+.oferta-vsl .ing .l1 b{font:800 15px/1.2 var(--sans);color:var(--alarme)}
+.oferta-vsl .ing .titulo{font:900 26px/1 var(--cond);text-transform:uppercase}
+.oferta-vsl .ing .picote{position:relative;height:1px;margin:16px -16px 16px;border-top:1px dashed var(--borda)}
+.oferta-vsl .ing .picote::before,.oferta-vsl .ing .picote::after{content:"";position:absolute;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--chao);border:1px solid rgba(242,85,60,.5)}
+.oferta-vsl .ing .picote::before{left:-12px;clip-path:inset(0 0 0 50%)}
+.oferta-vsl .ing .picote::after{right:-12px;clip-path:inset(0 50% 0 0)}
+/* a barra do lote: frase e trilho, sem número; o trilho fica quase cheio */
+.oferta-vsl .vagas{margin:0 0 16px;--v:84%}
+.oferta-vsl .vagas p{font:600 14.5px/1.3 var(--sans);color:var(--texto2)}
+.oferta-vsl .vagas p b{color:var(--alarme);font-weight:800}
+.oferta-vsl .vagas .trilho{margin-top:8px;height:10px;border-radius:5px;background:var(--linha);overflow:hidden}
+.oferta-vsl .vagas .trilho i{display:block;height:100%;width:var(--v,0%);border-radius:5px;background:linear-gradient(90deg,#C8402B,var(--alarme));box-shadow:0 0 12px rgba(242,85,60,.6)}
+/* preço do lote com o rabisco verde e os 3 lotes com cadeado (o arranjo do celular, em toda largura: a coluna aqui é estreita) */
+.oferta-vsl .precos{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:26px}
+.oferta-vsl .agora{display:flex;justify-content:center}
+.oferta-vsl .agora .n{font:900 78px/.82 var(--cond);letter-spacing:-.01em;color:var(--texto)}
+.oferta-vsl .agora .n small{font-size:.4em;margin-right:4px;vertical-align:1em;color:var(--texto2)}
+.oferta-vsl .agora .num{position:relative;display:inline-block}
+.oferta-vsl .rabisco{position:absolute;left:-6%;right:-8%;width:114%;bottom:-16px;height:18px;overflow:visible}
+.oferta-vsl .rabisco path{fill:none;stroke:var(--verde2);stroke-width:4;stroke-linecap:round}
+.oferta-vsl .lotes{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.oferta-vsl .lotes li{position:relative;border:1px dashed var(--borda);border-radius:9px;padding:8px 8px 9px;background:rgba(0,0,0,.18);color:var(--texto3)}
+.oferta-vsl .lotes li span{display:block;font:600 12px/1.2 var(--sans)}
+.oferta-vsl .lotes li b{display:block;margin-top:4px;font:900 19px/1 var(--cond);color:var(--texto3)}
+.oferta-vsl .lotes li i{position:absolute;right:8px;top:8px;width:13px;height:13px;color:var(--texto3)}
+.oferta-vsl .lotes li i svg{width:100%;height:100%;display:block}
+.oferta-vsl .lotes li.aceso{border:1px solid var(--alarme);background:rgba(242,85,60,.12);color:var(--texto2)}
+.oferta-vsl .lotes li.aceso b{color:var(--texto)}
+.oferta-vsl .lotes li.aceso i{display:none}
+.oferta-vsl .lotes li.esgotado b{text-decoration:line-through}
+.oferta-vsl .lotes li.esgotado i{display:none}
+.oferta-vsl .acesso{margin-top:14px;text-align:center;font-size:14.5px;line-height:1.45;color:var(--texto2);text-wrap:balance}
+/* o dia ao vivo no quadro do "grande dia" das abertas (.vivo-b) */
+.oferta-vsl .vivo-b{margin-top:20px;border:1px solid var(--alarme);border-radius:14px;background:linear-gradient(180deg,rgba(242,85,60,.14),var(--chao2));padding:20px 18px}
+.oferta-vsl .vivo-b p{color:var(--texto2);text-wrap:pretty}
+/* listas com o check verde */
+.oferta-vsl .leva{list-style:none;margin:14px 0 0;display:grid;gap:9px}
+.oferta-vsl .leva li{position:relative;padding-left:28px;font-size:15.5px;line-height:1.45;color:var(--texto2);text-wrap:pretty}
+.oferta-vsl .leva li::before{content:"";position:absolute;left:2px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.oferta-vsl .leva + .bt{margin-top:32px}
+/* garantia no cartão com o selo de 7 dias (o base.css centraliza .garantia, a seção das outras páginas do itp27) */
+/* 25/12, Gerente (o texto ficava espremido ao lado do selo, 11 linhas curtas): no celular o selo vai ao lado do título e o
+   parágrafo embaixo, na largura toda do cartão; no computador fica como estava (selo à esquerda, título e texto ao lado) */
+.oferta-vsl .garantia{margin-top:16px;text-align:left;display:grid;grid-template-columns:84px 1fr;grid-template-areas:"selo t" "txt txt";gap:14px;align-items:center;border:1px solid var(--linha);border-radius:12px;padding:18px;background:var(--chao2)}
+.oferta-vsl .garantia .selo{grid-area:selo;width:84px;height:84px;position:relative}
+.oferta-vsl .garantia .g-t{grid-area:t;margin-top:0}
+.oferta-vsl .garantia .g-txt{grid-area:txt;margin-top:0}
+.oferta-vsl .selo svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.oferta-vsl .selo .anel{animation:gira 22s linear infinite;will-change:transform}
+.oferta-vsl .selo .anel text{font:800 8.6px/1 var(--sans);fill:var(--alarme);text-anchor:middle}
+.oferta-vsl .selo .n{font:900 24px/1 var(--cond);fill:var(--chao)}
+.oferta-vsl .selo .u{font:700 9px/1 var(--sans);fill:var(--chao)}
+.oferta-vsl .garantia b{display:block;font-size:16.5px;text-wrap:balance}
+.oferta-vsl .garantia p{font-size:15px;line-height:1.5;color:var(--texto2);margin-top:4px}
+@keyframes gira{to{transform:rotate(360deg)}}
+/* perguntas */
+.oferta-vsl .perg{margin-top:22px;border-top:1px solid var(--linha)}
+.oferta-vsl .perg details{border-bottom:1px solid var(--linha)}
+.oferta-vsl .perg summary{list-style:none;cursor:pointer;padding:18px 34px 18px 0;position:relative;font:700 16.5px/1.4 var(--sans);-webkit-tap-highlight-color:transparent}
+.oferta-vsl .perg summary::-webkit-details-marker{display:none}
+.oferta-vsl .perg summary::after{content:"+";position:absolute;right:2px;top:18px;width:24px;height:24px;text-align:center;font:400 26px/24px var(--sans);color:var(--alarme);transition:transform .25s}
+.oferta-vsl .perg details[open] summary::after{transform:rotate(45deg)}
+.oferta-vsl .perg details p{padding:0 0 18px;color:var(--texto2)}
+@media (min-width:760px){
+  .oferta-vsl h2{font-size:52px}
+  .oferta-vsl .vivo-b{padding:26px 28px}
+  .oferta-vsl .garantia{grid-template-areas:"selo t" "selo txt";align-items:start;align-content:start;row-gap:0}
+  .oferta-vsl .garantia .g-t{margin-top:4px}
+}
+@media (prefers-reduced-motion:reduce){.oferta-vsl .bt::after,.oferta-vsl .selo .anel{animation:none}}
 .rod-vsl{padding:34px var(--lado) 40px;text-align:center;font-size:13px;color:var(--texto3)}
 </style>
 </head>
@@ -119,32 +189,47 @@
     <p class="som">Ative o som</p>
   </div>
   <div class="oferta-vsl esconder" id="oferta">
-    <img class="logo-of" src="../qz-itp27/img/logo-imersao.svg?v=20261225a" width="1547" height="357" alt="Imersão Taquiarritmias na Prática" draggable="false">
-    <a class="bt ir" href="#oferta"><span>Garantir meu <span style="white-space:nowrap">ingresso · <span data-o="lote">1º lote</span></span></span></a>
-    <p class="pl"><b><span data-o="lote">1º lote</span>: R$ <span data-o="preco">97</span> à vista.</b> Não é parcela.<br><span data-o="proximo">No próximo, R$ 127.</span></p>
-    <p class="acesso">O acesso da área de membros chega no seu e&#8209;mail e no seu WhatsApp.</p>
-    <h2>O que vem com o ingresso.</h2>
-    <p class="dia-vivo"><b>O dia ao vivo comigo:</b> sábado, 30 de janeiro, das 9h às 13h (horário de Brasília), ao vivo e online. Caso atrás de caso, daqueles que fazem até médico experiente ter dúvida. Você manda a sua conduta antes de eu mostrar a minha. O link chega no seu e-mail e no grupo VIP.</p>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-cadeado" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7.5" rx="1.6" fill="currentColor"/><path d="M5.2 7V5.2a2.8 2.8 0 0 1 5.6 0V7" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol></svg>
+    <!-- 25/12 (Matheus: "Primeiro o botão e depois desse jeito assim"): o botão das páginas de vendas logo abaixo do vídeo, sem a
+         logo (já está na tarja); depois o cartão do ingresso com a barra do lote, o preço com o rabisco e os 3 lotes. -->
+    <a class="bt ir" href="#oferta"><span>Garantir meu ingresso</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+    <div class="ing grande">
+      <div class="l1"><span>Ingresso</span><b data-o="lote">1º lote</b></div>
+      <p class="titulo">Imersão Taquiarritmias na Prática</p>
+      <div class="picote"></div>
+      <!-- a barra do lote: frase e trilho quase cheio, sem número (Matheus, 25/12) -->
+      <div class="vagas"><p>O <span data-o="lote">1º lote</span> <b>está acabando</b></p><div class="trilho"><i></i></div></div>
+      <div class="precos">
+        <div class="agora"><span class="n"><small>R$</small><span class="num"><span data-o="preco">97</span><svg class="rabisco" viewBox="0 0 200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17 C 40 9, 90 7, 196 11 M 22 22 C 70 16, 120 15, 178 18"/></svg></span></span></div>
+        <ul class="lotes" aria-label="Preço de cada lote">
+          <li data-lote="1" class="aceso"><span>1º lote</span><b>R$ 97</b><i><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-cadeado"/></svg></i></li>
+          <li data-lote="2"><span>2º lote</span><b>R$ 127</b><i><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-cadeado"/></svg></i></li>
+          <li data-lote="3"><span>3º lote</span><b>R$ 147</b><i><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-cadeado"/></svg></i></li>
+        </ul>
+      </div>
+    </div>
+    <p class="acesso">O acesso da área de membros chega no seu <span class="nw">e-mail</span> e no seu WhatsApp.</p>
+    <h2>O que vem<br> <mark>com o ingresso.</mark></h2>
+    <div class="vivo-b"><p><b>O dia ao vivo comigo:</b> sábado, 30&nbsp;de&nbsp;janeiro, das 9h às&nbsp;13h (horário de Brasília), ao vivo e online. Caso atrás de caso, daqueles que fazem até médico experiente ter dúvida. Você manda a sua conduta antes de eu mostrar a minha. O link chega no seu <span class="nw">e-mail</span> e no grupo&nbsp;VIP.</p></div>
     <h3>Assim que se inscrever</h3>
     <ul class="leva">
       <li>Aula de boas-vindas, em que eu te explico como vai ser a jornada</li>
       <li>Aula bônus <b>Como se tornar a referência no plantão</b>: pra parar de precisar de alguém do lado pra confirmar o que tá fazendo</li>
-      <li>Desafio 1: “Você está preparado para conduzir uma taquiarritmia?”</li>
+      <li>Desafio&nbsp;1: “Você está preparado para conduzir uma taquiarritmia?”</li>
       <li>Grupo VIP, só pra quem está comprometido de verdade em participar</li>
     </ul>
-    <h3>Na semana antes da Imersão, uma aula por dia</h3>
+    <h3>Na semana antes da Imersão,<br> uma aula por dia</h3>
     <ul class="leva">
-      <li>Aula 1 · <b>Como identificar as taquiarritmias no ECG</b>: o coração a 180 e você sabe o que é</li>
-      <li>Aula 2 · <b>Quando e como realizar a cardioversão elétrica</b>: a carga, o sincronismo, o que fazer pro paciente não sentir o choque</li>
-      <li>Aula 3 · <b>Como prescrever antiarrítmicos no plantão</b>: pra caneta não ficar parada em cima da prescrição</li>
+      <li>Aula&nbsp;1 · <b>Como identificar as taquiarritmias no ECG</b>: o coração a 180 e você sabe o que é</li>
+      <li>Aula&nbsp;2 · <b>Quando e como realizar a cardioversão elétrica</b>: a carga, o sincronismo, o que fazer pro paciente não sentir o choque</li>
+      <li>Aula&nbsp;3 · <b>Como prescrever antiarrítmicos no plantão</b>: pra caneta não ficar parada em cima da prescrição</li>
       <li>Desafio final, pra comparar com o primeiro e ver o quanto você ganhou de confiança</li>
       <li>Preparação para a Imersão</li>
     </ul>
-    <p class="lotes-l lotes"><span data-lote="1" class="aceso">1º lote R$ 97</span> · <span data-lote="2">2º lote R$ 127</span> · <span data-lote="3">3º lote R$ 147</span></p>
-    <a class="bt ir" href="#oferta"><span>Garantir meu <span style="white-space:nowrap">ingresso · <span data-o="lote">1º lote</span></span></span></a>
-    <div class="gar"><h3>7 dias de garantia</h3><p>Você garante o ingresso, entra na área de membros, assiste os conteúdos que já estão liberados, entra no grupo VIP e sente como é. Se nesses 7 dias achar que não é pra você, é só pedir que eu devolvo todo o seu dinheiro. Não precisa nem esperar a data do evento.</p></div>
-    <div class="perguntas">
-      <h3>Perguntas</h3>
+    <a class="bt ir" href="#oferta"><span>Garantir meu ingresso</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+    <div class="garantia"><div class="selo" aria-hidden="true"><svg class="anel" viewBox="0 0 80 80"><text x="40" y="10.2" transform="rotate(0 40 40)">G</text><text x="40" y="10.2" transform="rotate(9 40 40)">A</text><text x="40" y="10.2" transform="rotate(18 40 40)">R</text><text x="40" y="10.2" transform="rotate(27 40 40)">A</text><text x="40" y="10.2" transform="rotate(36 40 40)">N</text><text x="40" y="10.2" transform="rotate(45 40 40)">T</text><text x="40" y="10.2" transform="rotate(54 40 40)">I</text><text x="40" y="10.2" transform="rotate(63 40 40)">A</text><text x="40" y="10.2" transform="rotate(81 40 40)">·</text><text x="40" y="10.2" transform="rotate(99 40 40)">7</text><text x="40" y="10.2" transform="rotate(117 40 40)">D</text><text x="40" y="10.2" transform="rotate(126 40 40)">I</text><text x="40" y="10.2" transform="rotate(135 40 40)">A</text><text x="40" y="10.2" transform="rotate(144 40 40)">S</text><text x="40" y="10.2" transform="rotate(162 40 40)">·</text><text x="40" y="10.2" transform="rotate(180 40 40)">G</text><text x="40" y="10.2" transform="rotate(189 40 40)">A</text><text x="40" y="10.2" transform="rotate(198 40 40)">R</text><text x="40" y="10.2" transform="rotate(207 40 40)">A</text><text x="40" y="10.2" transform="rotate(216 40 40)">N</text><text x="40" y="10.2" transform="rotate(225 40 40)">T</text><text x="40" y="10.2" transform="rotate(234 40 40)">I</text><text x="40" y="10.2" transform="rotate(243 40 40)">A</text><text x="40" y="10.2" transform="rotate(261 40 40)">·</text><text x="40" y="10.2" transform="rotate(279 40 40)">7</text><text x="40" y="10.2" transform="rotate(297 40 40)">D</text><text x="40" y="10.2" transform="rotate(306 40 40)">I</text><text x="40" y="10.2" transform="rotate(315 40 40)">A</text><text x="40" y="10.2" transform="rotate(324 40 40)">S</text><text x="40" y="10.2" transform="rotate(342 40 40)">·</text></svg><svg class="miolo" viewBox="0 0 80 80"><circle cx="40" cy="40" r="22" fill="#F2553C"/><text class="n" x="40" y="43" text-anchor="middle">7</text><text class="u" x="40" y="53" text-anchor="middle">dias</text></svg></div><p class="g-t"><b>7 dias de garantia</b></p><p class="g-txt">Você garante o ingresso, entra na área de membros, assiste os conteúdos que já estão liberados, entra no grupo&nbsp;VIP e sente como é. Se nesses 7 dias achar que não é pra você, é só pedir que eu devolvo todo o seu dinheiro. Não precisa nem esperar a data do evento.</p></div>
+    <h2><mark>Perguntas</mark></h2>
+    <div class="perg">
       <details><summary>E se eu tiver dificuldade com ECG?</summary><p>Pode vir. Eu vou te ensinar tudo de eletrocardiograma que você precisa saber pra reconhecer as taquiarritmias.</p></details>
       <details><summary>E se eu tiver plantão no sábado?</summary><p>Abre a sua escala aí no celular e já vê com alguém pra trocar. É um sábado só, das 9h às 13h.</p></details>
       <!-- EM ABERTO (Matheus decide): gravação. -->

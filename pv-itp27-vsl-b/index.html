@@ -31,30 +31,33 @@
    2ª rodada (25/12, Matheus: "Deixa a headline maior", com as quebras dele): H1 em 4 linhas no celular ("Descubra em qual /
    taquiarritmia / a amiodarona pode / piorar o paciente") e 2 no computador; sub nova. A letra do H1 é a maior que cabe na
    largura e deixa o botão "Toque para ativar o som" do aviso da VTurb (no meio do player) inteiro na primeira tela com o vídeo
-   de borda a borda; nas telas baixas ela para em 24 px e o vídeo encolhe o necessário. No computador o vídeo continua do
-   tamanho de antes. As contas estão no gerar.py, junto de H1_K e VSL_HC. */
-main.lado{--hc:136px;--h1:max(24px,min(calc((100vw - 28px) / 8.7),calc((100svh - 1.043 * (100vw - 24px) - var(--hc)) / 4)))}
+   de borda a borda. No computador o vídeo continua do tamanho de antes.
+   4ª rodada (25/12, "Deixe a headline um pouco menor, mas com a mesma formatação"): H1 uns 13% menor, 46 px no computador.
+   5ª rodada (25/12, Chrome do iPhone: "ela fica pequena quando abre a página, aí quando rola um pouco pra baixo ela ajeita.
+   Conserte isso pra ficar fixo certinha"): no celular NADA depende da altura da janela, que no Chrome do iPhone muda quando as
+   barras recolhem. Letra do H1 só pela largura, vídeo sempre de borda a borda, e o aparelho baixo pela altura do aparelho
+   (max-device-height), que não muda. As contas estão no gerar.py, junto de H1_DIV. */
 .vsl-tarja{display:flex;align-items:center;justify-content:center;height:48px;background:#120E0D;border-bottom:1px solid var(--linha)}
 .vsl-tarja img{width:158px;height:auto;-webkit-user-drag:none;user-select:none;pointer-events:none}
 .vsl-topo{padding:14px 0 0;text-align:center}
-/* --h1 é a letra de referência das contas do vídeo; a do H1 é 87% dela, com mínimo de 22 px (4ª rodada) */
-.vsl-topo h1{font:900 max(22px,calc(var(--h1) * 0.87))/1 var(--cond);text-transform:uppercase;letter-spacing:.002em;margin:0 -10px}
+.vsl-topo h1{font:900 calc((100vw - 28px) / 10)/1 var(--cond);text-transform:uppercase;letter-spacing:.002em;margin:0 -10px}
 .vsl-topo h1 .p,.vsl-topo h1 .l{display:block;white-space:nowrap}
 .vsl-topo h1 mark{background:var(--alarme);color:var(--chao);padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .vsl-topo .apoio{margin:10px auto 0;color:var(--texto2);font-size:15px;line-height:1.4;max-width:520px}
-.video{margin:14px auto 0;width:min(420px,100%,calc((100svh - 262px) * 9 / 16))}
+.video{margin:14px auto 0;width:min(420px,100%,calc((100svh - 262px) * 9 / 16))}   /* computador; no celular, de borda a borda */
 .video vturb-smartplayer{display:block;width:100%;border-radius:4px;overflow:hidden}
 .som{text-align:center;font-size:13px;color:var(--texto3);margin-top:8px}
 @media (max-width:759px){
-  /* vídeo de borda a borda menos 12 px de cada lado; quando a letra do H1 já está no mínimo, ele encolhe para o botão caber */
+  /* vídeo sempre de borda a borda menos 12 px de cada lado (100vw - 24px), sem conta de altura */
   .video{margin:14px -12px 0;width:auto;max-width:none}
-  .video vturb-smartplayer{width:min(100%,calc((100svh - var(--hc) - 4 * var(--h1)) * 0.959))!important;margin:0 auto!important}
+  .video vturb-smartplayer{margin:0 auto!important}
   .som{display:none}
 }
-@media (max-width:759px) and (max-height:620px){
-  main.lado{--hc:115px}
-  .vsl-tarja{height:42px}.vsl-tarja img{width:140px}
-  .vsl-topo{padding-top:10px}.vsl-topo .apoio{margin-top:7px;font-size:14px;line-height:1.35}.video{margin-top:10px}
+/* aparelho baixo (iPhone SE, Android antigo): pela altura do APARELHO, que não muda com as barras do navegador */
+@media (max-width:759px) and (max-device-height:700px){
+  .vsl-tarja{height:40px}.vsl-tarja img{width:134px}
+  .vsl-topo{padding-top:8px}.vsl-topo h1{font-size:21px}
+  .vsl-topo .apoio{margin-top:6px;font-size:14px;line-height:1.3}.video{margin-top:8px}
 }
 @media (min-width:760px){
   .vsl-tarja{height:60px}.vsl-tarja img{width:210px}

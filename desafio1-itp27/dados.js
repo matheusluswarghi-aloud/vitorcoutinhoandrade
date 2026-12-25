@@ -3,11 +3,12 @@
    4D "Taquicardial" → "Taquicardia"; 10D "2mg" → "2 mg"; 11B "diferencias" → "diferenciar"; e "O ECG realizado abaixo" /
    "O ECG foi realizado abaixo" / "Realizado ECG abaixo" → "O ECG realizado está abaixo" (6, 11, 12, 13 e 15).
    SEM GABARITO: este repositório é público. A correção acontece no Supabase (itp27_desafio_enviar), que devolve só o total
-   e a faixa. A 6 usa o mesmo traçado da 2, como no arquivo do Vitor. */
+   e a faixa. A 6 usa o mesmo traçado da 2, como no arquivo do Vitor (ele confirmou no grupo em 25/12: "isso, mesmo ECG").
+   25/12: as alternativas da 14 foram reescritas depois da resposta do Vitor no grupo ("Pode ajustar"). */
 window.DESAFIO = {
   desafio: 1,
   passo: 1,   // a etapa deste desafio no passo a passo (tela.passos, contando do 0): Desafio 1
-  VERSAO: "2026-12-23a",
+  VERSAO: "2026-12-25a",   // muda quando o texto muda: o navegador de quem já abriu descarta o que guardou
   titulo: "Desafio 1",
   subtitulo: "Avaliação inicial",
   questoes: [
@@ -52,7 +53,7 @@ window.DESAFIO = {
       opcoes: { A: "A amiodarona intravenosa é a medicação de escolha neste caso.", B: "O metoprolol intravenoso deve ser utilizado para controle da frequência cardíaca.", C: "A adenosina pode ser utilizada para esclarecer o mecanismo da arritmia.", D: "A amiodarona intravenosa deve ser evitada pelo risco de degeneração para fibrilação ventricular." } },
     { n: 14, texto: "Paciente masculino, 67 anos, com antecedente de infarto agudo do miocárdio, procura a emergência por palpitações há aproximadamente 1 hora. PA 115 × 80 mmHg, SatO₂ 97%, consciente, orientado e sem sinais de hipoperfusão. O ECG evidencia taquicardia ventricular monomórfica sustentada. Você opta pelo tratamento farmacológico com amiodarona intravenosa.",
       pergunta: "Considerando a apresentação de 150 mg/3 mL, qual a prescrição inicial adequada, de acordo com o protocolo do ACLS?",
-      opcoes: { A: "Amiodarona 150 a 300 mg IV em bolus rápido.", B: "Amiodarona 150 a 300 mg diluída em 100 mL de SG 5%, administrada em 10 a 30 minutos.", C: "Amiodarona 150 a 300 mg IV em bolus rápido, seguida de flush de SF 0,9%.", D: "Amiodarona 900 mg diluída em 100 mL de SG 5%, administrada em 24 horas." } },
+      opcoes: { A: "Amiodarona 150 mg IV em bolus rápido.", B: "Amiodarona 150 mg diluída em 100 mL de SG 5%, administrada em 10 minutos.", C: "Amiodarona 150 mg IV em bolus rápido, seguida de flush de SF 0,9%.", D: "Amiodarona 900 mg diluída em 100 mL de SG 5%, administrada em 24 horas." } },
     { n: 15, ecg: "q15", texto: "Paciente masculino, 65 anos, hipertenso, procura a emergência por palpitações e cansaço há aproximadamente 5 dias. PA 145 × 85 mmHg, SatO₂ 98% em ar ambiente, ausculta pulmonar sem alterações e extremidades quentes e bem perfundidas. Apresenta ecocardiograma recente com fração de ejeção de 62%. Não faz uso de anticoagulantes. O ECG realizado está abaixo.",
       pergunta: "Considerando o quadro clínico, qual a estratégia inicial mais adequada?",
       opcoes: { A: "Cardioversão elétrica sincronizada imediata para restabelecimento do ritmo sinusal.", B: "Amiodarona intravenosa com objetivo de reversão para ritmo sinusal.", C: "Metoprolol intravenoso para controle da frequência cardíaca.", D: "Deslanosídeo intravenoso para controle da frequência cardíaca." } }

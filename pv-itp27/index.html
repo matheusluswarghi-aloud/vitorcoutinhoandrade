@@ -12,11 +12,11 @@
 /* Entrada das campanhas do ingresso da Imersão (25/12/2026). Sorteia a versão da página aberta e repassa a URL inteira
    (utm_*, fbclid, sck, src e o que mais vier, com o #). Mesmo jeito da /pv-itp27-vsl/: script na cabeça, sem nada para
    carregar, fundo da cor da página, location.replace (a entrada não fica no histórico).
-   HOJE: 100% na V1. Para ligar o teste, mude só os PESOS (em %, ex.: { v1: 34, v2: 33, v3: 33 }) e suba a RODADA em 1:
-   quem já entrou é sorteado de novo. A versão sorteada fica guardada no aparelho (localStorage + cookie, 120 dias). */
+   HOJE (26/12): dividido entre V1, V2 e V3 (Matheus: "Pode dividir o trafego entre as paginas"). Para mudar, mexa só nos
+   PESOS (em %) e suba a RODADA em 1: quem já entrou é sorteado de novo. A versão sorteada fica guardada no aparelho (localStorage + cookie, 120 dias). */
 (function () {
-  var PESOS = { v1: 100, v2: 0, v3: 0 };
-  var RODADA = 1;
+  var PESOS = { v1: 34, v2: 33, v3: 33 };
+  var RODADA = 2;
   var DESTINO = { v1: "/pv-itp27-aberta/", v2: "/pv-itp27-aberta-v2/", v3: "/pv-itp27-aberta-v3/" };
   var K = "itp27_pv", v = null, guardado = null, k;
   try { guardado = localStorage.getItem(K); } catch (e) {}

@@ -73,6 +73,9 @@
           titulo: "Qual paciente com taquicardia mais te deixa em dúvida no plantão?",
           ajuda: "Conte do seu jeito. Uma linha já ajuda, e o Dr. Vitor lê para montar os casos do dia 30.",
           exemplo: "Ex.: QRS largo, paciente conversando, e eu sem saber se é TV" },
+        { chave: "outras_situacoes", col: "Outras situações que teme", tipo: "texto", opcional: true,
+          titulo: "Quais outras situações você teme encontrar durante um plantão?",
+          ajuda: "Pode ser além das taquiarritmias." },
         { chave: "proximas_imersoes", col: "Próximas imersões", tipo: "varios",
           titulo: "Quais outras imersões você gostaria de fazer com o Dr. Vitor?", ajuda: "Pode marcar mais de uma.",
           exclusiva: "Nenhuma",
@@ -86,5 +89,5 @@
     { chave: "contato", tipo: "contato", titulo: "Os seus dados." },
   ];
 
-  return { versao: "2026-12-25d", blocos, fim };
+  return { versao: "2026-12-25e", blocos, fim };
 })());

@@ -114,6 +114,7 @@ const GUIAS = [
   ["04-drogas-vasoativas", "Drogas Vasoativas"],
   ["05-doses-na-emergencia", "Doses na Emergência"],
 ];
+const PDFS = "https://kit-bolso.vitorcoutinho.workers.dev/";
 const pagina = document.getElementById("pagina");
 document.addEventListener("contextmenu", e => { if (e.target.tagName === "IMG" || e.target.closest(".leque,.mini")) e.preventDefault(); });
 document.addEventListener("dragstart", e => { if (e.target.tagName === "IMG") e.preventDefault(); });
@@ -133,26 +134,26 @@ document.addEventListener("dragstart", e => { if (e.target.tagName === "IMG") e.
 
 async function pasta(senha) {
   const limpa = senha.toUpperCase().replace(/[^A-Z0-9]/g, "");
-  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kit-bolso:" + limpa));
-  return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 24);
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kit-bolso-2712:" + limpa));
+  return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
 }
 function liberar(p) {
   const lista = document.getElementById("guias");
   lista.textContent = "";
   for (const [arq, nome] of GUIAS) {
     const li = document.createElement("li"), a = document.createElement("a");
-    a.href = `${p}/${arq}.pdf`; a.target = "_blank"; a.rel = "noopener";
+    a.href = `${PDFS}${p}/${arq}.pdf`; a.target = "_blank"; a.rel = "noopener";
     a.innerHTML = `<div class="mini"><img src="img/folha-${arq}.webp" alt="" draggable="false"></div><div><b></b><span>Abrir o PDF</span></div><i>→</i>`;
     a.querySelector("b").textContent = nome;
     li.appendChild(a); lista.appendChild(li);
   }
   document.getElementById("apoio").textContent = "Liberado. Toque para abrir e salve no celular.";
   pagina.classList.add("liberado");
-  try { localStorage.setItem("kit-bolso", p); } catch (e) {}
+  try { localStorage.setItem("kit-bolso-2712", p); } catch (e) {}
 }
 async function confere(p) {
-  try { const r = await fetch(`${p}/01-checklist-plantao-seguro.pdf`, { method: "HEAD", cache: "no-store" }); return r.ok; }
-  catch (e) { return false; }
+  try { const r = await fetch(`${PDFS}${p}/01-checklist-plantao-seguro.pdf`, { method: "HEAD", cache: "no-store" }); return r.ok; }
+  catch (e) { return null; } // sem internet: não é senha errada
 }
 document.getElementById("form").addEventListener("submit", async e => {
   e.preventDefault();
@@ -160,11 +161,12 @@ document.getElementById("form").addEventListener("submit", async e => {
   erro.textContent = "";
   if (!v.trim()) { erro.textContent = "Digite a senha."; return; }
   const p = await pasta(v);
-  if (await confere(p)) liberar(p);
-  else erro.textContent = "Senha errada.";
+  const ok = await confere(p);
+  if (ok) liberar(p);
+  else erro.textContent = ok === null ? "Sem conexão. Tente de novo." : "Senha errada.";
 });
 (async () => {
-  let p = null; try { p = localStorage.getItem("kit-bolso"); } catch (e) {}
+  let p = null; try { p = localStorage.getItem("kit-bolso-2712"); } catch (e) {}
   if (p && await confere(p)) liberar(p);
 })();
 </script>

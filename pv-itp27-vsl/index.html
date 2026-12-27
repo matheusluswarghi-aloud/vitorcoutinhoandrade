@@ -8,17 +8,7 @@
 <link rel="icon" href="data:,">
 <meta name="theme-color" content="#120E0D">
 <style>html,body{margin:0;min-height:100%;background:#120E0D}</style>
-<script>
-(function () {
-  var K = "itp27_vsl", v = null;
-  try { v = localStorage.getItem(K); } catch (e) {}
-  if (v !== "a" && v !== "b") { var m = document.cookie.match(/(?:^|; )itp27_vsl=([ab])(?:;|$)/); v = m ? m[1] : null; }
-  if (v !== "a" && v !== "b") v = Math.random() < 0.5 ? "a" : "b";
-  try { localStorage.setItem(K, v); } catch (e) {}
-  document.cookie = "itp27_vsl=" + v + "; max-age=10368000; path=/; SameSite=Lax";
-  location.replace("/pv-itp27-vsl-" + v + "/" + location.search + location.hash);
-})();
-</script>
+<script>(function(){var K="itp27_vsl",v=null;try{v=localStorage.getItem(K)}catch(e){}if(v!=="a"&&v!=="b"){var m=document.cookie.match(/(?:^|; )itp27_vsl=([ab])(?:;|$)/);v=m?m[1]:null}if(v!=="a"&&v!=="b")v=Math.random()<.5?"a":"b";try{localStorage.setItem(K,v)}catch(e){}document.cookie="itp27_vsl="+v+"; max-age=10368000; path=/; SameSite=Lax";location.replace("/pv-itp27-vsl-"+v+"/"+location.search+location.hash)})();</script>
 <noscript><meta http-equiv="refresh" content="0; url=/pv-itp27-vsl-a/"></noscript>
 </head>
 <body></body>

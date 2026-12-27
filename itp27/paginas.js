@@ -51,3 +51,48 @@
     setTimeout(() => O.sair(a.href), typeof fbq === "function" ? 300 : 0);
   });
 })();
+
+/* Contador de visitas por página (26/12, pedido da Gerente para a tela de testes do painel). O lpv do Meta é por anúncio e não
+   separa V1, V2 e V3; isto conta "viu a página" e "clicou no botão de comprar" (a.ir) por aparelho, página e dia, na tabela
+   itp27_pagina_eventos (14-dados/supabase/migrations/20261226000000_itp27_paginas.sql). Nada pessoal: id aleatório do
+   aparelho, página, anúncio (do sck) e UTMs cortadas. ?teste=1 e fora do domínio gravam como teste; robô não grava.
+   sendBeacon em texto puro: não espera resposta, não atrasa a página nem o checkout, e qualquer erro é engolido. */
+(function () {
+  try {
+    var URL_ = "https://hzpekxhdosiyovimgwfe.supabase.co/rest/v1/rpc/itp27_pagina_evento?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh6cGVreGhkb3NpeW92aW1nd2ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMDgwMzEsImV4cCI6MjEwNTg4NDAzMX0.G0Hmx_MzX3CF_PuqEQd5g9hlwWATrd3Z8s18i-iF0n8";
+    var nav = navigator, ua = (nav.userAgent || "").toLowerCase();
+    if (nav.webdriver || /bot|crawl|spider|slurp|facebookexternalhit|facebookcatalog|meta-externalagent|headless|lighthouse|pagespeed/.test(ua)) return;
+    var pagina = document.documentElement.dataset.pagina;
+    if (!pagina) return;
+    var q = new URLSearchParams(location.search);
+    var teste = q.get("teste") === "1" || !/(^|\.)vitorcoutinhoandrade\.com$/.test(location.hostname);
+    var guarda = {};
+    try { guarda = window.localStorage || {}; } catch (e) {}
+    var ap = null;
+    try { ap = guarda.getItem && guarda.getItem("itp27_ap"); } catch (e) {}
+    if (!ap || !/^[A-Za-z0-9_-]{8,40}$/.test(ap)) {
+      var b = new Uint8Array(12); (window.crypto || window.msCrypto).getRandomValues(b);
+      ap = Array.prototype.map.call(b, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+      try { guarda.setItem("itp27_ap", ap); } catch (e) {}
+    }
+    var dia = "";
+    try { dia = new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" }); } catch (e) {}
+    var corta = function (k) { var v = q.get(k); return v ? v.slice(0, 120) : undefined; };
+    var envia = function (ev) {
+      try {
+        var k = "itp27_c:" + ev + ":" + pagina + ":" + dia;   // uma vez por dia no aparelho (o banco também barra a repetição)
+        try { if (dia && guarda.getItem && guarda.getItem(k)) return; } catch (e) {}
+        var corpo = JSON.stringify({ e: ev, a: ap, p: pagina, sck: (q.get("sck") || "").slice(0, 60),
+          uc: corta("utm_campaign"), um: corta("utm_medium"), ut: corta("utm_content"), uk: corta("utm_term"), t: teste ? 1 : 0 });
+        var foi = false;
+        if (nav.sendBeacon) foi = nav.sendBeacon(URL_, corpo);
+        if (!foi && window.fetch) fetch(URL_, { method: "POST", body: corpo, keepalive: true, mode: "no-cors" }).catch(function () {});
+        try { if (dia && guarda.setItem) guarda.setItem(k, "1"); } catch (e) {}
+      } catch (e) {}
+    };
+    envia("viu");
+    document.addEventListener("click", function (e) {
+      try { if (e.target.closest && e.target.closest("a.ir")) envia("clicou"); } catch (x) {}
+    }, true);
+  } catch (e) {}
+})();

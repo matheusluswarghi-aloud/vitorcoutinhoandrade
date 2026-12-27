@@ -10,6 +10,11 @@ L = {
  # v5 (04/12, Matheus): a /vsl/ é a página fechada do tráfego; na bio ia a página aberta /v9 (outro time).
  # 09/12 (Matheus: "Pode trocar lá na página de links agora, jogando pra página nova do ECG"): vai a nossa /pv-ecg-bio/.
  'ecg5': 'https://vitorcoutinhoandrade.com/pv-ecg-bio/?' + U + 'ecg-descomplicado',
+ # 25/12 (Gerente, com o ok do Matheus para preparar: "Pode seguir como achar melhor."): botão da Imersão no topo, para quem
+ # vem do "Link na Bio" dos carrosséis de taquiarritmia. Vai direto à V4 (/pv-itp27-aberta-v4/; Matheus, 26/12: "aponta pra página v4"), não
+ # pela /pv-itp27/, para o público da bio não entrar no teste A/B das campanhas. O sck vai no link porque a página é a mesma das
+ # campanhas: sem ele a venda chegaria como pv-itp27-aberta-v4_<utm_content>, sem dizer que veio da bio.
+ 'imersao': 'https://vitorcoutinhoandrade.com/pv-itp27-aberta-v4/?' + U + 'imersao-taquiarritmias&amp;sck=links-bio-ig_imersao-taquiarritmias',
 }
 NOME = 'Dr. Vitor Coutinho Andrade'
 QUEM = 'Cardiologista, doutor pela USP. Dez anos de emergência, ensinando o que o plantão cobra.'
@@ -211,6 +216,11 @@ SELO = '<svg viewBox="0 0 40 40" width="20" height="20" aria-label="Verificado">
 ECG5_T, ECG5_S = 'Curso ECG Descomplicado', 'Domine o eletro e nunca mais fique inseguro sozinho no plantão.'
 CL5_T = 'Lista de espera –<br>Clube do Plantonista'  # quebra fixa depois do travessão (Matheus, 04/12)
 CL5_S = 'Todos os meus cursos de conduta na emergência, junto com uma comunidade fechada de plantonistas.'
+# Imersão (25/12): nome inteiro, quebrado por sentido (a 375 px a coluna tem 175 px e o nome cabe só em 3 linhas: sem a quebra
+# fixa saía "Taquiarritmias na / Prática"). A linha leva o dia e o "do eletro à cardioversão" do subtítulo aprovado (17/12), em
+# 2 linhas, para o botão ficar da altura do do ECG.
+IM5_T = 'Imersão<br>Taquiarritmias<br>na Prática'
+IM5_S = 'Ao vivo no&nbsp;sábado, 30/01,<br>do eletro à&nbsp;cardioversão.'  # nbsp: a 360 px quebra "Ao vivo / no sábado…" e "do eletro / à cardioversão"
 v5css = BASE + '''
 body{background:#0F0E0D;color:#F2ECE4}
 .capa{position:relative;padding:46px 20px 34px;text-align:center;overflow:hidden}
@@ -244,6 +254,7 @@ v5 = HEAD.format(titulo='Opção 5 · Versão final', css=v5css) + f'''<header c
   <div class="pn">Dr. Vitor Coutinho {SELO}</div><div class="pu">@vitorcoutinhoandrade</div>
 </header>
 <main>
+  <a class="it" href="{L['imersao']}"><span class="th">{img('t-imersao.webp','Imersão Taquiarritmias na Prática')}</span><span><b>{IM5_T}</b><span>{IM5_S}</span></span><i class="seta"></i></a>
   <a class="it" href="{L['ecg5']}"><span class="th">{img('t-ecg.webp','ECG Descomplicado')}</span><span><b>{ECG5_T}</b><span>{ECG5_S}</span></span><i class="seta"></i></a>
   <a class="cl" href="{L['clube']}"><figure class="mock"><img class="area" src="../img/mk-area.webp" srcset="../img/mk-area.webp 700w, ../img/mk-area-2x.webp 1200w" sizes="(max-width:460px) 85vw, 400px" alt="Área de membros do Clube do Plantonista" draggable="false"><img class="apps" src="../img/mk-apps.webp" srcset="../img/mk-apps.webp 700w, ../img/mk-apps-2x.webp 1200w" sizes="(max-width:460px) 40vw, 190px" alt="Aplicativos ECG GO e Dose Certa" draggable="false"></figure>
     <span class="rod"><span><b>{CL5_T}</b><span>{CL5_S}</span></span><i class="seta"></i></span></a>
@@ -290,13 +301,13 @@ print('ok')
 import shutil
 REAL = os.path.join(os.path.dirname(R), 'links-bio-ig')
 os.makedirs(os.path.join(REAL, 'img'), exist_ok=True)
-for f in ['vitor-ig.webp', 't-ecg.webp', 'mk-area.webp', 'mk-area-2x.webp', 'mk-apps.webp', 'mk-apps-2x.webp', 'cen-emergencia-monitor-vermelho.webp']:
+for f in ['vitor-ig.webp', 't-imersao.webp', 't-ecg.webp', 'mk-area.webp', 'mk-area-2x.webp', 'mk-apps.webp', 'mk-apps-2x.webp', 'cen-emergencia-monitor-vermelho.webp']:
     shutil.copyfile(os.path.join(R, 'img', f), os.path.join(REAL, 'img', f))
 corpo = v5.split('<body>\n', 1)[1].split('<footer>', 1)[0].replace('../img/', 'img/')
 corpo = corpo.replace('<img src="img/vitor-ig.webp"', '<img src="img/vitor-ig.webp" width="120" height="120" fetchpriority="high"')
-for k, nome in [('ecg5', 'ecg-descomplicado'), ('clube', 'lista-espera-clube'), ('area', 'area-de-membros')]:
+for k, nome in [('imersao', 'imersao-taquiarritmias'), ('ecg5', 'ecg-descomplicado'), ('clube', 'lista-espera-clube'), ('area', 'area-de-membros')]:
     corpo = corpo.replace(f'href="{L[k]}"', f'data-utm="{nome}" href="{L[k]}"')
-assert corpo.count('data-utm=') == 3
+assert corpo.count('data-utm=') == 4
 css_real = v5css.replace('url(../img/', 'url(img/')
 real = f'''<!doctype html>
 <html lang="pt-BR">
@@ -311,12 +322,14 @@ real = f'''<!doctype html>
  nome do link. Se o endereço desta página vier com utm_source/utm_medium/utm_campaign (outro canal), eles passam para os links.
  O ECG vai para a página aberta vitorcoutinhoandrade.com/pv-ecg-bio/ desde 09/12 (antes, a /v9 do outro time; a /vsl/ é a
  página fechada do tráfego).
+ Desde 26/12 o primeiro botão é a Imersão Taquiarritmias na Prática: página aberta /pv-itp27-aberta-v4/ (V4), com as mesmas UTMs
+ e sck=links-bio-ig_imersao-taquiarritmias, para a venda chegar à Hotmart separada como vinda da bio.
 -->
-<meta name="description" content="Os cursos do Dr. Vitor Coutinho Andrade, cardiologista: Curso ECG Descomplicado e a lista de espera do Clube do Plantonista.">
+<meta name="description" content="Os cursos do Dr. Vitor Coutinho Andrade, cardiologista: Imersão Taquiarritmias na Prática, Curso ECG Descomplicado e a lista de espera do Clube do Plantonista.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vitorcoutinhoandrade.com/links-bio-ig/">
 <meta property="og:title" content="Dr. Vitor Coutinho Andrade">
-<meta property="og:description" content="Curso ECG Descomplicado e a lista de espera do Clube do Plantonista.">
+<meta property="og:description" content="Imersão Taquiarritmias na Prática, Curso ECG Descomplicado e a lista de espera do Clube do Plantonista.">
 <meta property="og:image" content="https://vitorcoutinhoandrade.com/links-bio-ig/img/og.jpg">
 <meta name="theme-color" content="#0F0E0D">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
